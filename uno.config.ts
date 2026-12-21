@@ -21,7 +21,6 @@ export default defineConfig({
     },
   },
   shortcuts: {
-    hazard: 'bg-[repeating-linear-gradient(-45deg,#F2B705_0_14px,#16150F_14px_28px)]',
     stencil: 'uppercase tracking-[0.08em] font-800',
   },
 })

@@ -58,12 +58,16 @@ export function useRoomView(code: string, asTable: boolean): RoomView {
     void refresh()
     const realtime = new Ably.Realtime({ authUrl: `/api/ably-token?code=${code}` })
     const channel = realtime.channels.get(roomChannel(code))
-    void channel.subscribe(VERSION_EVENT, message => {
-      const { version } = message.data as { version: number }
-      if (version > latest.current) void refresh()
-    })
+    channel
+      .subscribe(VERSION_EVENT, message => {
+        const { version } = message.data as { version: number }
+        if (version > latest.current) void refresh()
+      })
+      // Closing the connection on unmount rejects a subscribe still in flight; a live failure shows up as a connection state.
+      .catch(() => undefined)
     // After a dropped connection the messages in between are gone: read the state again.
     realtime.connection.on('connected', () => void refresh())
+    realtime.connection.on('failed', change => setError(change.reason?.message ?? 'realtime-failed'))
     return () => realtime.close()
   }, [code, refresh])
 
