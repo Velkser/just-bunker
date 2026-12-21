@@ -201,7 +201,8 @@
     "uncovered": "Not covered",
     "lastWord": "Last words…",
     "goalsOn": "Secret goals",
-    "willOn": "Will"
+    "willOn": "Will",
+    "eventsOn": "Radio events"
   },
   "deck": {
     "profession": "Profession",

@@ -27,6 +27,7 @@ export function LobbyScene({ code, view }: { code: string; view: View }) {
     t('scene.speech', { seconds: settings.speechSeconds }),
     t('scene.discuss', { seconds: settings.discussSeconds }),
     ...(settings.actionCards ? [t('scene.actionsOn')] : []),
+    ...(settings.events ? [t('scene.eventsOn')] : []),
     ...(settings.goals ? [t('scene.goalsOn')] : []),
     ...(settings.will ? [t('scene.willOn')] : []),
     ...(settings.epilogue ? [t('scene.epilogueOn')] : []),

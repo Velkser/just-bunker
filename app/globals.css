@@ -431,9 +431,12 @@ body {
   -webkit-line-clamp: 1;
   overflow: hidden;
 }
-.card[data-size='sheet'] .card-title,
-.card[data-size='spot'] .card-title {
+.card[data-size='sheet'] .card-title {
   -webkit-line-clamp: 5;
+}
+/* The table's big card: its whole line is printed beside it, so the card keeps to what fits its slab. */
+.card[data-size='spot'] .card-title {
+  -webkit-line-clamp: 3;
 }
 .card[data-size='row'] {
   --t: 18px;
