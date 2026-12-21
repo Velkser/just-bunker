@@ -1,0 +1,96 @@
+import type { Trait } from '../content/Card.ts'
+import type { FinaleResult, GameState, LogEntry, Player, Seat, SeatId, VoteRecord } from './GameState.ts'
+
+export type PlayerView = Seat & {
+  exiledInRound: number | null
+  /** Open cards only; a closed one is absent. */
+  open: Partial<Record<Trait, string>>
+  actionsLeft: number
+  /** Shown once the game is decided. */
+  goal: string | null
+}
+
+export type PhaseView =
+  | { kind: 'reveal'; speaker: SeatId; hasRevealed: boolean; deadline: number }
+  | { kind: 'discuss'; deadline: number }
+  | { kind: 'vote'; candidates: SeatId[]; voted: SeatId[]; myBallot: SeatId | null; attempt: 1 | 2; deadline: number }
+  | { kind: 'tiebreak'; candidates: SeatId[]; deadline: number }
+  | { kind: 'exile'; seat: SeatId; willDone: boolean; deadline: number }
+  | { kind: 'finale'; result: FinaleResult }
+  | { kind: 'over'; result: FinaleResult; epilogue: string }
+
+export type GameView = {
+  round: number
+  catastrophe: string
+  /** Rooms opened so far. */
+  rooms: string[]
+  event: string
+  players: PlayerView[]
+  phase: PhaseView
+  votes: VoteRecord[]
+  log: LogEntry[]
+  mine: Pick<Player, 'character' | 'revealed' | 'actions' | 'goal'> | null
+}
+
+export type View = {
+  locale: GameState['locale']
+  hostId: SeatId | null
+  me: SeatId | null
+  seats: Seat[]
+  game: GameView | null
+  /** The server's clock when the view was made: clients count deadlines against it. */
+  serverNow: number
+}
+
+/** What one seat (or the shared table) may see: no closed card, ballot or goal of anyone else. */
+export function viewFor(s: GameState, seat: SeatId | 'table', now: number): View {
+  const me = seat === 'table' ? null : seat
+  const base = { locale: s.locale, hostId: s.hostId, me, seats: s.seats, serverNow: now }
+  const game = s.game
+  if (!game) return { ...base, game: null }
+
+  const decided = game.phase.kind === 'finale' || game.phase.kind === 'over'
+  const players = game.players.map(
+    (player): PlayerView => ({
+      id: player.id,
+      name: player.name,
+      exiledInRound: player.exiledInRound,
+      open: Object.fromEntries(
+        (decided ? (Object.keys(player.character) as Trait[]) : player.revealed).map(trait => [trait, player.character[trait]]),
+      ),
+      actionsLeft: player.actions.filter(action => !action.used).length,
+      goal: decided ? player.goal : null,
+    }),
+  )
+
+  const phase = game.phase
+  const phaseView: PhaseView =
+    phase.kind === 'vote'
+      ? {
+          kind: 'vote',
+          candidates: phase.candidates,
+          voted: Object.keys(phase.ballots),
+          myBallot: (me && phase.ballots[me]) ?? null,
+          attempt: phase.attempt,
+          deadline: phase.deadline,
+        }
+      : phase
+
+  const own = game.players.find(player => player.id === me)
+  return {
+    ...base,
+    game: {
+      round: game.round,
+      catastrophe: game.catastrophe,
+      rooms: game.rooms.slice(0, game.round),
+      event: game.events[game.round - 1]!,
+      players,
+      phase: phaseView,
+      votes: game.votes,
+      log: game.log,
+      mine: own
+        ? { character: own.character, revealed: own.revealed, actions: own.actions, goal: own.goal }
+        : null,
+    },
+  }
+}

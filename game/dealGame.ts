@@ -1,0 +1,34 @@
+import { TRAITS, type Trait } from '../content/Card.ts'
+import { actionCards, catastrophes, events, goals, rooms, traitDecks } from '../content/decks.ts'
+import type { Rng } from './createRng.ts'
+import type { Game, Player, Seat } from './GameState.ts'
+import { ROUNDS } from './GameState.ts'
+
+const ACTIONS_PER_PLAYER = 2
+
+/** Deals characters, action cards and goals, and sets the world: catastrophe, rooms, one event per round. */
+export function dealGame(seats: Seat[], rng: Rng): Omit<Game, 'phase' | 'round'> {
+  const decks = new Map(TRAITS.map(trait => [trait, rng.shuffle(traitDecks[trait])]))
+  const actionDeck = rng.shuffle(actionCards)
+  const goalDeck = rng.shuffle(goals)
+
+  const players: Player[] = rng.shuffle(seats).map((seat, i) => ({
+    ...seat,
+    character: Object.fromEntries(TRAITS.map(trait => [trait, decks.get(trait)![i]!.id])) as Record<Trait, string>,
+    revealed: [],
+    actions: actionDeck
+      .slice(i * ACTIONS_PER_PLAYER, (i + 1) * ACTIONS_PER_PLAYER)
+      .map(card => ({ id: card.id, used: false })),
+    goal: goalDeck[i]!.id,
+    exiledInRound: null,
+  }))
+
+  return {
+    players,
+    catastrophe: rng.pick(catastrophes).id,
+    rooms: rng.shuffle(rooms).slice(0, ROUNDS).map(room => room.id),
+    events: rng.shuffle(events).slice(0, ROUNDS).map(event => event.id),
+    votes: [],
+    log: [],
+  }
+}

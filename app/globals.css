@@ -1,0 +1,32 @@
+@unocss;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #dad6cc;
+  color: #16150f;
+  font-feature-settings: 'tnum';
+}
+
+.stamp-land {
+  animation: stamp-land 160ms ease-out both;
+}
+
+@keyframes stamp-land {
+  from {
+    transform: rotate(-6deg) scale(1.4);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-6deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-land {
+    animation: none;
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "title": "Posledný poklop",
+    "description": "Hra pre partiu 4–8 ľudí: odhaľ, kto si, hádaj sa a hlasuj, kto obsadí tri miesta v bunkri."
+  },
+  "common": {
+    "loading": "Otvárame poklop…"
+  },
+  "errors": {
+    "room-not-found": "Miestnosť s týmto kódom neexistuje. Skontroluj písmená.",
+    "no-seat": "Najprv si sadni za stôl.",
+    "unknown": "Niečo sa pokazilo. Skús to znova.",
+    "bad-request": "Nesprávna požiadavka.",
+    "not-started": "Hra ešte nezačala.",
+    "not-a-player": "Nie si pri tomto stole.",
+    "not-yet": "Ešte nie: časovač stále beží.",
+    "host-only": "To môže len hostiteľ.",
+    "nothing-to-skip": "Teraz nie je čo preskočiť.",
+    "already-started": "Hra už začala.",
+    "room-full": "Plno: najviac 8 hráčov.",
+    "name-required": "Najprv zadaj meno.",
+    "already-seated": "Miesto už máš.",
+    "too-few-players": "Na začiatok treba aspoň 4 hráčov.",
+    "unknown-player": "Taký hráč neexistuje.",
+    "not-your-turn": "Teraz nie si na rade.",
+    "already-revealed": "V tomto ťahu si už kartu otvoril.",
+    "already-open": "Táto karta je už otvorená.",
+    "profession-first": "V prvom kole všetci najprv otvoria povolanie.",
+    "reveal-first": "Najprv otvor kartu.",
+    "not-voting": "Teraz sa nehlasuje.",
+    "no-self-vote": "Za seba hlasovať nemôžeš.",
+    "not-a-candidate": "Tento hráč nie je na hlasovacom lístku.",
+    "not-your-will": "Závet píše len vyhostený hráč.",
+    "will-done": "Závet je už napísaný.",
+    "target-exiled": "Tento hráč je už vonku.",
+    "no-such-card": "Túto kartu už nemáš.",
+    "exiled": "Spoza dverí sa akčné karty nehrajú.",
+    "only-while-voting": "Táto karta funguje len počas hlasovania.",
+    "last-round": "V poslednom kole sa rušiť nedá.",
+    "not-now": "Teraz nie: vo svojom ťahu, v diskusii alebo pri hlasovaní.",
+    "target-self": "Vyber niekoho iného než seba.",
+    "not-finale": "Kontrola bunkra ešte nebola."
+  },
+  "join": {
+    "started": "Hra už beží. Stôl môžeš sledovať.",
+    "watch": "Sledovať stôl",
+    "title": "Sadni si",
+    "lead": "{count, plural, =0 {Zatiaľ tu nikto nie je.} one {Pri stole je # človek.} few {Pri stole sú # ľudia.} other {Pri stole je # ľudí.}}",
+    "name": "Tvoje meno",
+    "submit": "Sadnúť si"
+  },
+  "lobby": {
+    "title": "Pri stole",
+    "host": "hostiteľ",
+    "need": "Hostiteľ začne, keď vás bude aspoň {min}.",
+    "start": "Začať hru",
+    "waitHost": "Čakáme, kým hostiteľ začne.",
+    "invite": "Ostatní naskenujú a pridajú sa",
+    "openTable": "Otvoriť spoločnú obrazovku"
+  },
+  "tabs": {
+    "me": "Moja zložka",
+    "table": "Stôl"
+  },
+  "bar": {
+    "skip": "Preskočiť",
+    "speak": "Hovor: prečo ťa potrebujú?",
+    "revealOne": "Si na rade: otvor jednu kartu nižšie",
+    "professionFirst": "Prvé kolo: najprv povolanie.",
+    "endTurn": "Dohovoril som",
+    "revote": "Nové hlasovanie medzi lídrami",
+    "vote": "Kto zostane vonku?",
+    "fromBehindDoor": "(tvoj hlas spoza dverí)"
+  },
+  "phase": {
+    "reveal": "Hovorí {name}",
+    "discuss": "Spoločná diskusia",
+    "vote": "Hlasovanie: hlasovalo {voted} z {total}",
+    "tiebreak": "Remíza. Obhajoby: {names}",
+    "exile": "{name} je vonku. Posledné slovo a závet.",
+    "finale": "Kontrola bunkra",
+    "over": "Epilóg"
+  },
+  "will": {
+    "title": "Si vonku",
+    "lead": "Povedz posledné slovo. Potom zanechaj závet: daj niekomu akčnú kartu, alebo zaklop a otvor jednu jeho kartu.",
+    "give": "Dať „{card}“",
+    "knock": "Zaklopať: otvoriť {trait}",
+    "done": "Zavrieť dvere"
+  },
+  "finale": {
+    "held": "Bunker vydržal.",
+    "fell": "Bunker padol.",
+    "writing": "Rádio praská…",
+    "tell": "Povedať, čo bolo ďalej",
+    "waitHost": "Príbeh povie hostiteľ.",
+    "player": "Hráč",
+    "base": "Miesto",
+    "goal": "Cieľ",
+    "bonus": "Bonus",
+    "total": "Spolu"
+  },
+  "file": {
+    "open": "otvorená",
+    "tapToOpen": "ťukni a otvor",
+    "closed": "zatvorená",
+    "actions": "Akčné karty",
+    "noActions": "Nezostali žiadne karty.",
+    "goal": "Tajný cieľ",
+    "use": "Zahrať"
+  },
+  "trait": {
+    "profession": "Povolanie",
+    "health": "Zdravie",
+    "biology": "Pohlavie a vek",
+    "hobby": "Koníček",
+    "baggage": "Batožina",
+    "fact": "Fakt"
+  },
+  "table": {
+    "round": "Kolo {round} z {total}",
+    "seats": "Miest: {seats}",
+    "radio": "V rádiu",
+    "rooms": "Otvorené miestnosti: {open} z {total}",
+    "lastVote": "Hlasovanie",
+    "byLot": "Opäť remíza: bunker losoval.",
+    "goal": "Cieľ",
+    "actionsLeft": "{count, plural, =0 {žiadne akčné karty} one {# akčná karta} few {# akčné karty} other {# akčných kariet}}"
+  },
+  "stamp": {
+    "refused": "Zamietnutý",
+    "admitted": "Prijatý"
+  },
+  "tableScreen": {
+    "scan": "Naskenuj telefónom alebo otvor stránku a zadaj kód."
+  },
+  "home": {
+    "plate": "Miest: {seats}",
+    "lead": "Vonku sa niečo stalo. Poklop sa zavrie o 40 minút a miesta sú tri. Presvedč stôl, že jedno patrí tebe.",
+    "fact1": "4 až 8 hráčov, asi 40 minút",
+    "fact2": "Každý telefón má tajnú zložku; notebook alebo TV môže byť stolom",
+    "fact3": "Vyhostení hlasujú spoza dverí až do konca",
+    "create": "Otvoriť miestnosť",
+    "createHint": "Dostaneš kód a QR pre ostatných.",
+    "haveCode": "Máš kód?",
+    "join": "Vstúpiť",
+    "footer": "Pôvodná spoločenská hra. Texty a pravidlá sú naše."
+  }
+}

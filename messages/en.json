@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "title": "The Last Hatch",
+    "description": "A party game for 4–8 friends: reveal who you are, argue, and vote on who gets the three seats in the bunker."
+  },
+  "common": {
+    "loading": "Opening the hatch…"
+  },
+  "errors": {
+    "room-not-found": "No room with this code. Check the letters.",
+    "no-seat": "Take a seat first.",
+    "unknown": "Something went wrong. Try again.",
+    "bad-request": "The request was malformed.",
+    "not-started": "The game has not started yet.",
+    "not-a-player": "You are not at this table.",
+    "not-yet": "Not yet: the timer is still running.",
+    "host-only": "Only the host can do that.",
+    "nothing-to-skip": "There is nothing to skip right now.",
+    "already-started": "The game has already started.",
+    "room-full": "The room is full: 8 players at most.",
+    "name-required": "Type a name first.",
+    "already-seated": "You already have a seat.",
+    "too-few-players": "At least 4 players are needed to start.",
+    "unknown-player": "No such player.",
+    "not-your-turn": "It is not your turn.",
+    "already-revealed": "You already opened a card this turn.",
+    "already-open": "That card is already open.",
+    "profession-first": "In round one everyone opens their profession first.",
+    "reveal-first": "Open a card before you finish.",
+    "not-voting": "No vote is running.",
+    "no-self-vote": "You cannot vote for yourself.",
+    "not-a-candidate": "That player is not on the ballot.",
+    "not-your-will": "Only the exiled player writes this will.",
+    "will-done": "The will is already written.",
+    "target-exiled": "That player is already outside.",
+    "no-such-card": "You do not have that card any more.",
+    "exiled": "Players outside the door cannot play action cards.",
+    "only-while-voting": "This card works only during a vote.",
+    "last-round": "No cancelling in the last round.",
+    "not-now": "Not now: on your turn, during talk, or during a vote.",
+    "target-self": "Pick someone other than yourself.",
+    "not-finale": "The bunker check has not happened yet."
+  },
+  "join": {
+    "started": "This game has already started. You can still watch the table.",
+    "watch": "Watch the table",
+    "title": "Take a seat",
+    "lead": "{count, plural, =0 {No one is here yet.} one {# person is at the table.} other {# people are at the table.}}",
+    "name": "Your name",
+    "submit": "Sit down"
+  },
+  "lobby": {
+    "title": "At the table",
+    "host": "host",
+    "need": "The host starts once there are at least {min}.",
+    "start": "Start the game",
+    "waitHost": "Waiting for the host to start.",
+    "invite": "Others scan this to join",
+    "openTable": "Open the shared screen"
+  },
+  "tabs": {
+    "me": "My file",
+    "table": "Table"
+  },
+  "bar": {
+    "skip": "Skip",
+    "speak": "Talk: why do they need you?",
+    "revealOne": "Your turn: open one card below",
+    "professionFirst": "Round one: profession first.",
+    "endTurn": "Done talking",
+    "revote": "Revote between the leaders",
+    "vote": "Who stays outside?",
+    "fromBehindDoor": "(your voice from behind the door)"
+  },
+  "phase": {
+    "reveal": "{name} is talking",
+    "discuss": "Open discussion",
+    "vote": "Voting: {voted} of {total} have voted",
+    "tiebreak": "A tie. Defence speeches: {names}",
+    "exile": "{name} is outside. Last words and a will.",
+    "finale": "The bunker check",
+    "over": "Epilogue"
+  },
+  "will": {
+    "title": "You are outside",
+    "lead": "Say your last words. Then leave a will: hand an action card to someone, or knock and open one of their cards.",
+    "give": "Give “{card}”",
+    "knock": "Knock: open {trait}",
+    "done": "Close the door"
+  },
+  "finale": {
+    "held": "The bunker held.",
+    "fell": "The bunker fell.",
+    "writing": "The radio is crackling…",
+    "tell": "Tell what happened next",
+    "waitHost": "The host will tell the story.",
+    "player": "Player",
+    "base": "Seat",
+    "goal": "Goal",
+    "bonus": "Bonus",
+    "total": "Total"
+  },
+  "file": {
+    "open": "open",
+    "tapToOpen": "tap to open",
+    "closed": "closed",
+    "actions": "Action cards",
+    "noActions": "No cards left.",
+    "goal": "Secret goal",
+    "use": "Play"
+  },
+  "trait": {
+    "profession": "Profession",
+    "health": "Health",
+    "biology": "Sex & age",
+    "hobby": "Hobby",
+    "baggage": "Baggage",
+    "fact": "Fact"
+  },
+  "table": {
+    "round": "Round {round} of {total}",
+    "seats": "Seats: {seats}",
+    "radio": "On the radio",
+    "rooms": "Rooms open: {open} of {total}",
+    "lastVote": "The vote",
+    "byLot": "A second tie: the bunker drew lots.",
+    "goal": "Goal",
+    "actionsLeft": "{count, plural, =0 {no action cards} one {# action card} other {# action cards}}"
+  },
+  "stamp": {
+    "refused": "Refused",
+    "admitted": "Admitted"
+  },
+  "tableScreen": {
+    "scan": "Scan with your phone, or open the site and type the code."
+  },
+  "home": {
+    "plate": "Seats: {seats}",
+    "lead": "Something happened outside. The hatch closes in 40 minutes and there are three seats. Convince the table it should be you.",
+    "fact1": "4 to 8 players, about 40 minutes",
+    "fact2": "Each phone holds a secret file; a laptop or TV can be the table",
+    "fact3": "Exiled players keep voting from behind the door",
+    "create": "Open a room",
+    "createHint": "You get a code and a QR for the others.",
+    "haveCode": "Have a code?",
+    "join": "Join",
+    "footer": "An original party game. Texts and rules are our own."
+  }
+}
