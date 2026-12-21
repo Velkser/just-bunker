@@ -316,6 +316,7 @@ class Turn {
     if (!owned) throw new GameRuleError('no-such-card')
     const effect = actionCard(owned.id).effect
     const phase = this.game.phase
+    const round = this.game.round
     const myTurn = phase.kind === 'reveal' && phase.speaker === me.id
     const voting = phase.kind === 'vote'
 
@@ -360,7 +361,7 @@ class Turn {
       }
     }
     owned.used = true
-    this.game.log.push({ kind: 'action', round: this.game.round, seat: me.id, card: owned.id, target: a.target, trait: a.trait })
+    this.game.log.push({ kind: 'action', round, seat: me.id, card: owned.id, target: a.target, trait: a.trait })
   }
 
   private aliveOther(me: Player, id: SeatId | undefined) {

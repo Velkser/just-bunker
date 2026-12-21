@@ -177,7 +177,7 @@ function ActionBar({ view, game, room }: { view: View; game: GameView; room: Roo
           <div className="grid gap-2">
             <p className="text-xl font-800">{phase.hasRevealed ? t('bar.speak') : t('bar.revealOne')}</p>
             {game.round === 1 && !phase.hasRevealed && <p className="text-sm">{t('bar.professionFirst')}</p>}
-            <Button disabled={room.busy || !phase.hasRevealed} onClick={() => act({ type: 'endTurn' })}>
+            <Button variant="secondary" disabled={room.busy || !phase.hasRevealed} onClick={() => act({ type: 'endTurn' })}>
               {t('bar.endTurn')}
             </Button>
           </div>
@@ -199,7 +199,7 @@ function ActionBar({ view, game, room }: { view: View; game: GameView; room: Roo
               {options.map(id => (
                 <Button
                   key={id}
-                  variant={phase.myBallot === id ? 'destructive' : 'outline'}
+                  variant={phase.myBallot === id ? 'destructive' : 'secondary'}
                   disabled={room.busy}
                   onClick={() => act({ type: 'vote', target: id })}
                 >
@@ -218,13 +218,9 @@ function ActionBar({ view, game, room }: { view: View; game: GameView; room: Roo
         return (
           <div className="grid gap-2">
             <p className="text-xl font-800">{phase.result.bunkerSurvives ? t('finale.held') : t('finale.fell')}</p>
-            {isHost ? (
-              <Button disabled={room.busy} onClick={() => void room.writeEpilogue()}>
-                {room.busy ? t('finale.writing') : t('finale.tell')}
-              </Button>
-            ) : (
-              <p className="text-sm">{t('finale.waitHost')}</p>
-            )}
+            <Button variant="secondary" disabled={room.busy} onClick={() => void room.writeEpilogue()}>
+              {room.busy ? t('finale.writing') : t('finale.tell')}
+            </Button>
           </div>
         )
       case 'over':
@@ -254,7 +250,8 @@ function Will({ game, room, willDone }: { game: GameView; room: RoomView; willDo
   const t = useTranslations()
   const text = useText()
   const alive = game.players.filter(player => player.exiledInRound === null)
-  const [target, setTarget] = useState(alive[0]?.id ?? '')
+  const [picked, setPicked] = useState('')
+  const target = alive.some(player => player.id === picked) ? picked : (alive[0]?.id ?? '')
   const cards = game.mine?.actions.filter(action => !action.used) ?? []
   const closed = TRAITS.filter(trait => !alive.find(player => player.id === target)?.open[trait])
 
@@ -264,7 +261,7 @@ function Will({ game, room, willDone }: { game: GameView; room: RoomView; willDo
       <p className="text-sm">{t('will.lead')}</p>
       {!willDone && (
         <>
-          <select className="rounded-md p-2 text-ink" value={target} onChange={event => setTarget(event.target.value)}>
+          <select className="rounded-md p-2 text-ink" value={target} onChange={event => setPicked(event.target.value)}>
             {alive.map(player => (
               <option key={player.id} value={player.id}>
                 {player.name}
@@ -274,7 +271,7 @@ function Will({ game, room, willDone }: { game: GameView; room: RoomView; willDo
           {cards.map(card => (
             <Button
               key={card.id}
-              variant="outline"
+              variant="secondary"
               disabled={room.busy}
               onClick={() => void room.act({ type: 'will', will: { kind: 'give', card: card.id, to: target } })}
             >
@@ -285,7 +282,7 @@ function Will({ game, room, willDone }: { game: GameView; room: RoomView; willDo
             {closed.map(trait => (
               <Button
                 key={trait}
-                variant="outline"
+                variant="secondary"
                 size="compact"
                 disabled={room.busy}
                 onClick={() => void room.act({ type: 'will', will: { kind: 'knock', target, trait } })}
@@ -296,7 +293,7 @@ function Will({ game, room, willDone }: { game: GameView; room: RoomView; willDo
           </div>
         </>
       )}
-      <Button disabled={room.busy} onClick={() => void room.act({ type: 'endTurn' })}>
+      <Button variant="secondary" disabled={room.busy} onClick={() => void room.act({ type: 'endTurn' })}>
         {t('will.done')}
       </Button>
     </div>
@@ -359,7 +356,9 @@ function ActionCardRow({ id, used, game, room }: { id: string; used: boolean; ga
   const card = actionCard(id)
   const effect = card.effect
   const others = game.players.filter(player => player.exiledInRound === null && player.id !== room.view?.me)
-  const [target, setTarget] = useState(others[0]?.id ?? '')
+  const [picked, setPicked] = useState('')
+  // The list changes when someone is exiled: a pick that left it falls back to the first still in it.
+  const target = others.some(player => player.id === picked) ? picked : (others[0]?.id ?? '')
   const [trait, setTrait] = useState<Trait>('health')
   const needsTarget = effect.kind === 'swap' || effect.kind === 'reveal'
   const targetPlayer = others.find(player => player.id === target)
@@ -372,7 +371,7 @@ function ActionCardRow({ id, used, game, room }: { id: string; used: boolean; ga
       {!used && (
         <div className="flex flex-wrap gap-2 items-center">
           {needsTarget && (
-            <select className="rounded-md p-2 bg-concrete" value={target} onChange={event => setTarget(event.target.value)}>
+            <select className="rounded-md p-2 bg-concrete" value={target} onChange={event => setPicked(event.target.value)}>
               {others.map(player => (
                 <option key={player.id} value={player.id}>
                   {player.name}

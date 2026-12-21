@@ -77,10 +77,11 @@ export function useRoomView(code: string, asTable: boolean): RoomView {
       setError(null)
       try {
         await call()
-        await refresh()
       } catch (failure) {
         setError(failure instanceof Error ? failure.message : String(failure))
       } finally {
+        // Even a failed request may have changed the room (a write that landed before its publish failed).
+        await refresh()
         setBusy(false)
       }
     },

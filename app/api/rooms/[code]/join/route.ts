@@ -14,8 +14,10 @@ export async function POST(request: Request, { params }: RouteContext<'/api/room
     if (held) return Response.json({ seat: held })
 
     const seat = newSeat(code)
-    await commitAction(code, seat.seatId, { type: 'join', name }, tx => tx.insert(seatsTable).values(seat.row))
+    // The cookie goes first: if the commit lands but the publish after it fails, the player still holds the seat on retry.
+    // A cookie whose commit failed points at no row and reads as no seat.
     await seat.setCookie()
+    await commitAction(code, seat.seatId, { type: 'join', name }, tx => tx.insert(seatsTable).values(seat.row))
     return Response.json({ seat: seat.seatId })
   })
 }

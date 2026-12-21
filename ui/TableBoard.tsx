@@ -179,15 +179,15 @@ function PlayerFile({ player, game, big }: { player: PlayerView; game: GameView;
       className={`relative rounded-xl p-4 ${big ? 'bg-nightpanel' : 'bg-file'} ${out ? 'opacity-75' : ''} ${speaking ? 'outline outline-3 outline-signal' : ''}`}
     >
       <header className="flex items-start justify-between gap-2">
-        <h3 className="text-lg font-800">{player.name}</h3>
+        <h3 className={`${big ? 'text-2xl' : 'text-lg'} font-800`}>{player.name}</h3>
         {out && <Stamp kind="refuse">{t('stamp.refused')}</Stamp>}
         {decided && !out && <Stamp kind="admit">{t('stamp.admitted')}</Stamp>}
       </header>
-      <dl className="mt-2 grid gap-1 text-sm">
+      <dl className={`mt-2 grid gap-1 ${big ? 'text-lg' : 'text-sm'}`}>
         {TRAITS.map(trait => {
           const card = player.open[trait]
           return (
-            <div key={trait} className="grid grid-cols-[6.5rem_1fr] gap-2">
+            <div key={trait} className={`grid gap-2 ${big ? 'grid-cols-[9rem_1fr]' : 'grid-cols-[6.5rem_1fr]'}`}>
               <dt className="opacity-60">{t(`trait.${trait}`)}</dt>
               <dd className={card ? '' : 'opacity-40'}>{card ? text(traitCard(trait, card).text) : '— — —'}</dd>
             </div>
