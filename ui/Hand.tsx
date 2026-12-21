@@ -46,7 +46,7 @@ export function Hand({ game, code, onPick }: { game: GameView; code: string; onP
             style={{ '--i': index } as React.CSSProperties}
             onClick={() => onPick(item.picked)}
           >
-            <Card deck={item.picked.deck} id={item.picked.id} size="hand" className="card-read" width="clamp(136px, 40vw, 168px)" open={item.open} spent={item.spent} />
+            <Card deck={item.picked.deck} id={item.picked.id} size="hand" width="clamp(136px, 40vw, 168px)" open={item.open} spent={item.spent} />
           </button>
           {gaps.has(item.key) && <span className="gap" aria-hidden />}
         </Fragment>

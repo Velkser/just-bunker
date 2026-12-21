@@ -294,9 +294,9 @@ export const health: Card[] = [
   {
     id: 'health-germophobia',
     text: {
-      ru: 'Боязнь микробов: моет руки после каждого рукопожатия. И до',
-      sk: 'Strach z baktérií: umýva si ruky po každom podaní ruky. Aj pred ním',
-      en: 'Germophobia: washes hands after every handshake. And before',
+      ru: 'Боязнь микробов: моет руки после каждого рукопожатия. И до него тоже.',
+      sk: 'Strach z baktérií: umýva si ruky po každom podaní ruky. Aj pred ním.',
+      en: 'Germophobia: washes hands after every handshake. And before it, too.',
     },
     tags: ['sick'],
     art: 'A pair of hands scrubbed in soap foam, with a soap bar worn down to a sliver.',

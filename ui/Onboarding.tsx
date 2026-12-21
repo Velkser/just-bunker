@@ -37,16 +37,16 @@ export function Onboarding({ onSkip, last }: { onSkip: () => void; last: ReactNo
       ))}
     </div>,
     <div key="2" className="flex items-center justify-center gap-3" style={stage('min(150px,40cqw)')}>
-      <Card {...sampleCard('profession', 1)} size="preview" lift open width="var(--cw)" />
+      <Card {...sampleCard('profession', 1)} size="preview" bare lift open width="var(--cw)" />
       <span className="sticker min-w-0 flex-1 -rotate-3 !rounded-[16px] !px-3 !py-2 !text-[15px] !normal-case !tracking-normal">{t('s2Bubble')}</span>
     </div>,
     <div key="3" className="flex items-center justify-center gap-2" style={stage('min(120px,31cqw)')}>
-      <Card {...sampleCard('baggage', 1)} size="preview" width="var(--cw)" />
+      <Card {...sampleCard('baggage', 1)} size="preview" bare width="var(--cw)" />
       <Icon name="arrow-right" size={28} />
-      <Card {...sampleCard('fact', 1)} size="preview" width="var(--cw)" dim />
+      <Card {...sampleCard('fact', 1)} size="preview" bare width="var(--cw)" dim />
     </div>,
     <div key="4" className="flex items-center justify-center gap-4" style={stage('min(150px,42cqw)')}>
-      <Card {...sampleCard('health', 1)} size="preview" lift width="var(--cw)" />
+      <Card {...sampleCard('health', 1)} size="preview" bare lift width="var(--cw)" />
       <div className="grid gap-3">
         {[0, 1, 2].map(index => (
           <span key={index} className="sticker round-sticker !h-11 !w-11 !p-0" data-tone="ok">

@@ -286,23 +286,29 @@ body {
 .card[data-size='hand'] {
   --w: 148px;
 }
-/* The player's own hand is for reading: the card grows to show the whole picture and the whole line. */
-.card.card-read {
-  --t: 16px;
-  --tab: 10px;
+/* A card with words is for reading: it grows to show the whole picture and the whole line, never a cut "…".
+   At least 5:7 so short lines keep the shape; a bare picture, a back and the flip sheet keep exactly 5:7. */
+.card:not([data-bare]):not([data-face]):not([data-size='sheet']):not([data-size='mini']):not([data-size='spot']) {
   aspect-ratio: auto;
+  min-height: calc(var(--w) * 1.4);
 }
-.card.card-read .card-slab {
+.card:not([data-bare]):not([data-face]):not([data-size='sheet']):not([data-size='mini']):not([data-size='spot']) .card-slab {
   flex: 1 0 auto;
   padding-top: calc(var(--tab) + 8px);
   padding-bottom: 10px;
 }
-.card.card-read .card-title {
-  font: 600 var(--t) / 1.25 var(--font-onest), system-ui, sans-serif;
+.card:not([data-bare]):not([data-face]):not([data-size='sheet']):not([data-size='mini']):not([data-size='spot']) .card-title {
   display: block;
 }
-.card.card-read .card-tab {
-  letter-spacing: 0.03em;
+.card[data-size='hand'] {
+  --t: 16px;
+  --tab: 10px;
+}
+.card[data-size='hand'] .card-title,
+.card[data-size='row'] .card-title {
+  font: 600 var(--t) / 1.25 var(--font-onest), system-ui, sans-serif;
+}
+.card .card-tab {
   max-width: calc(100% - 16px);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -425,17 +431,12 @@ body {
   -webkit-line-clamp: 1;
   overflow: hidden;
 }
-.card[data-full='true'] .card-title,
-.card[data-size='spot'] .card-title,
-.card[data-size='sheet'] .card-title {
-  -webkit-line-clamp: 3;
+.card[data-size='sheet'] .card-title,
+.card[data-size='spot'] .card-title {
+  -webkit-line-clamp: 5;
 }
 .card[data-size='row'] {
-  aspect-ratio: 5 / 7.8;
-}
-.card[data-size='row'] .card-title {
-  font: 600 18px / 1.15 var(--font-onest), system-ui, sans-serif;
-  -webkit-line-clamp: 3;
+  --t: 18px;
 }
 .card-text {
   margin: 0;
@@ -709,8 +710,8 @@ body {
 .strip[data-tall] {
   align-items: stretch;
 }
-.strip[data-tall] > button > .card {
-  height: 100%;
+.strip[data-tall] > button {
+  display: flex;
 }
 .steps > li {
   scroll-snap-align: center;
