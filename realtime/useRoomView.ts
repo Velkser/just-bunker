@@ -1,6 +1,6 @@
 'use client'
 
-import Ably from 'ably'
+import { createClient } from '@ably/pubsub-device'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ClientAction } from '../game/Action.ts'
 import type { View } from '../game/viewFor.ts'
@@ -56,7 +56,7 @@ export function useRoomView(code: string, asTable: boolean): RoomView {
 
   useEffect(() => {
     void refresh()
-    const realtime = new Ably.Realtime({ authUrl: `/api/ably-token?code=${code}` })
+    const realtime = createClient({ authUrl: `/api/ably-token?code=${code}` })
     const channel = realtime.channels.get(roomChannel(code))
     channel
       .subscribe(VERSION_EVENT, message => {

@@ -1,4 +1,4 @@
-import Ably from 'ably'
+import { createHttpClient } from '@ably/pubsub-server'
 import { env } from '../env.ts'
 
-export const ably = new Ably.Rest({ key: env.ABLY_API_KEY })
+export const ably = createHttpClient({ key: env.ABLY_API_KEY })
