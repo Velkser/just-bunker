@@ -67,7 +67,8 @@
     "waitHost": "Waiting for the host",
     "count": "{count, plural, one {# player} other {# players}}",
     "need": "{count, plural, one {# more player needed} other {# more players needed}}",
-    "tooManySeats": "Bunker seats ({seats}) must be fewer than players"
+    "tooManySeats": "Bunker seats ({seats}) must be fewer than players",
+    "rules": "Rules"
   },
   "phase": {
     "reveal": "{name} is talking",
@@ -152,19 +153,8 @@
     "tableHint": "A laptop or TV everyone looks at. Phones join by QR.",
     "phoneOption": "I play on my phone",
     "phoneHint": "No table: everything is on the phones.",
-    "howTitle": "How it plays",
-    "skip": "Skip",
-    "stepOf": "Step {n} of 4",
-    "s1Title": "You get a dossier",
-    "s1Body": "Six cards about you, action cards and a secret goal. Only you see them.",
-    "s2Title": "Open one card at a time",
-    "s2Body": "On your turn, open a card and convince the table the bunker is lost without you.",
-    "s2Bubble": "I am a chef!",
-    "s3Title": "Vote in secret",
-    "s3Body": "Who voted for whom only shows on the shared screen, once everyone has voted.",
-    "s4Title": "Cover three threats",
-    "s4Body": "At the end the bunker is audited: the survivors must cover all three threats.",
-    "footer": "An original game in the genre. Texts and rules are our own."
+    "footer": "An original game in the genre. Texts and rules are our own.",
+    "rules": "Rules"
   },
   "scene": {
     "mark": "Mark",
@@ -434,5 +424,127 @@
     "voteCancelled": "The vote was cancelled",
     "voteNobody": "Nobody voted, the lot decides:",
     "byLot": "(by lot)"
+  },
+  "rules": {
+    "title": "How to play",
+    "lead": "An evening game for 4 to 8 people. Read this and you can start: nobody has to explain anything.",
+    "actionsTitle": "Action cards (everyone gets two)",
+    "idea": {
+      "title": "The idea and the goal",
+      "items": [
+        "A disaster happened outside and the bunker has few seats. You are both players and the jury: convince the table the bunker needs you.",
+        "The game runs 5 rounds. Every round each player opens one card about themselves, and it ends with a vote on who leaves.",
+        "The winner is whoever has the most points at the end, not necessarily whoever stays in the bunker. The exiled keep scoring: for a secret goal and for an event bonus.",
+        "At the end the bunker is audited: if the survivors do not cover its threats, they lose points too."
+      ]
+    },
+    "need": {
+      "title": "What you need",
+      "items": [
+        "Everyone's own phone. Dossiers, cards and votes live on the phone only.",
+        "A shared screen (TV or laptop) is optional: on the home page press \"Open a room\" and choose \"This screen is the table\". It shows the code, QR, who is speaking, the radio, the vote and the results.",
+        "Everyone else scans the QR on the screen (or types the 4-character code on the home page), enters a name and sits down. The first to join is the host: they set the rules and start the game. 4 to 8 players."
+      ]
+    },
+    "dossier": {
+      "title": "Your dossier",
+      "items": [
+        "Six cards about you: profession, health, biology (gender and age), hobby, baggage and a fact. They start closed and only you see them.",
+        "Two action cards: swap a card with another player, a double vote, a cancelled vote and the like (full list below). Use them at the right moment.",
+        "A secret goal worth +2 points, for example \"the bunker falls\" or \"a survivor is a doctor\". Do not say it, but play toward it.",
+        "Closed cards open only on your turn. Whatever is open, everyone sees."
+      ]
+    },
+    "round": {
+      "title": "A round step by step",
+      "items": [
+        "Radio: at the start of the round a news item comes in (\"From the radio\"). Some only set the mood, others shorten speeches, change the debate, give +1 point to whoever is exiled that round, or open cards for everyone. Card-opening events come at most once per game, never in round 1, and replace that round's own reveal.",
+        "Each player's turn: first 30 seconds to choose a card, then the speech (60 s by default). End it early with \"Done\". If you do not choose, a card opens by itself.",
+        "Round 1 is calm: gender and age open for everyone by themselves, so your turn is only for talking.",
+        "After all the speeches comes an open debate (2 minutes by default). Then the vote.",
+        "Everything that happens (an opened card, the radio, an action card, a will, a vote) is announced in a banner at the top and written to the event log, so it is always clear what happened."
+      ]
+    },
+    "vote": {
+      "title": "Voting",
+      "items": [
+        "Voting is secret and takes 60 seconds. You cannot vote for yourself. Miss it and you abstain. Who voted for whom is shown on the table only after everyone has voted.",
+        "Two modes (the host chooses). Two marks (default with 4 to 5 players): from round 2 whoever gets the most votes receives a mark, a second mark means out. A marked player is protected in the next vote (immunity).",
+        "Single vote (default from 6 players): whoever has the most votes is out at once. Nobody leaves in round 1; by the end of round 2 half of the surplus must be gone, by the end of round 4 all of it.",
+        "After the last round, if more people remain than seats, those with the most marks leave first; a tie among them is settled by a vote.",
+        "Ties: the tied candidates get 30 s each to defend themselves and the vote is repeated. Still tied: a lot decides. If nobody voted at all, the lot decides at once."
+      ]
+    },
+    "exile": {
+      "title": "Exile",
+      "items": [
+        "The exiled player gets 30 seconds for a last word and all their cards open.",
+        "They write a will: hand one action card to someone who stayed, or knock (open one closed card of another player), or leave nothing.",
+        "They keep voting from behind the door until the end. They score too: the goal and the event bonus stay in play."
+      ]
+    },
+    "finale": {
+      "title": "The finale: three threats",
+      "items": [
+        "The disaster brings three threats. A threat is covered if a survivor's card or an open bunker room deals with it (each round opens one room).",
+        "The bunker survives only if all three threats are covered. Then (if enabled) an AI writes an epilogue: what became of the bunker.",
+        "The most points wins; a tie means everyone tied wins."
+      ],
+      "scoring": [
+        [
+          "Survivor, bunker holds",
+          "3"
+        ],
+        [
+          "Survivor, bunker falls",
+          "1"
+        ],
+        [
+          "Secret goal met",
+          "+2"
+        ],
+        [
+          "Exiled in a round with a radio bonus",
+          "+1"
+        ],
+        [
+          "Exiled player (base)",
+          "0"
+        ]
+      ]
+    },
+    "settings": {
+      "title": "Room settings",
+      "items": [
+        "Bunker seats: how many players make it. Default 2 for 4 to 5 players, 3 for 6 to 7, 4 for 8. Fewer seats, harder fight.",
+        "Exile: two marks or single vote (see voting).",
+        "Pace: quick (45 s speech, 1 min debate), classic (60 s, 2 min), long (90 s, 3 min), or custom timers.",
+        "Action cards: two each. Off means a pure game without surprises.",
+        "Radio events: the round's news. Off means no events.",
+        "AI epilogue: tells at the end what happened. Off means just the results."
+      ]
+    },
+    "tips": {
+      "title": "Tips for a fun game",
+      "items": [
+        "Speak in stories, not lists: \"I am a chef and will feed us for a year\" beats \"chef\".",
+        "Do not open your best card first. Keep it for when the table turns on you.",
+        "Watch each other's behavior: someone acting oddly may have a secret goal that pays off when you lose.",
+        "Agree that phones lie on the table during speeches and you look at each other."
+      ]
+    },
+    "shots": {
+      "table-round": "The shared screen: the round, who is speaking, the open card and the timer",
+      "table-lobby": "The shared screen before the game: code and QR to join",
+      "phone-lobby": "The phone in the lobby: code, players and rules",
+      "phone-dossier": "Your dossier: cards and action cards",
+      "phone-turn": "Your turn: choose a card, then talk and press \"Done\"",
+      "phone-log": "Event log: every change is written down",
+      "phone-vote": "Secret vote on the phone",
+      "table-vote": "Counting the votes: who for whom, and a banner saying what happened",
+      "phone-will": "An exiled player writes a will",
+      "table-finale": "The finale: everyone's points",
+      "phone-settings": "Room settings in the lobby"
+    }
   }
 }

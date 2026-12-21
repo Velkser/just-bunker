@@ -67,7 +67,8 @@
     "waitHost": "Čakáme na vedúceho",
     "count": "{count, plural, one {# hráč} few {# hráči} other {# hráčov}}",
     "need": "Treba ešte {count, plural, one {# hráča} few {# hráčov} other {# hráčov}}",
-    "tooManySeats": "Miest v bunkri ({seats}) musí byť menej ako hráčov"
+    "tooManySeats": "Miest v bunkri ({seats}) musí byť menej ako hráčov",
+    "rules": "Pravidlá"
   },
   "phase": {
     "reveal": "Hovorí {name}",
@@ -152,19 +153,8 @@
     "tableHint": "Notebook alebo TV, všetci pozerajú sem. Telefóny sa pripoja cez QR.",
     "phoneOption": "Hrám z telefónu",
     "phoneHint": "Bez stola: všetko je vidieť na telefónoch.",
-    "howTitle": "Ako sa to hrá",
-    "skip": "Preskočiť",
-    "stepOf": "Krok {n} zo 4",
-    "s1Title": "Dostaneš spis",
-    "s1Body": "Šesť kariet o tebe, akčné karty a tajný cieľ. Vidíš ich len ty.",
-    "s2Title": "Otváraj po jednej karte",
-    "s2Body": "Vo svojom ťahu otvor kartu a presvedč stôl, že bunker bez teba zanikne.",
-    "s2Bubble": "Veď som kuchár!",
-    "s3Title": "Hlasujte tajne",
-    "s3Body": "Kto za koho hlasoval, ukáže až spoločná obrazovka, keď hlasujú všetci.",
-    "s4Title": "Pokry tri hrozby",
-    "s4Body": "Na konci bunker preveria: preživší musia pokryť všetky tri hrozby.",
-    "footer": "Pôvodná hra v žánri. Texty a pravidlá sú naše."
+    "footer": "Pôvodná hra v žánri. Texty a pravidlá sú naše.",
+    "rules": "Pravidlá"
   },
   "scene": {
     "mark": "Značka",
@@ -434,5 +424,127 @@
     "voteCancelled": "Hlasovanie bolo zrušené",
     "voteNobody": "Nikto nehlasoval, rozhoduje žreb:",
     "byLot": "(žrebom)"
+  },
+  "rules": {
+    "title": "Ako sa hrá",
+    "lead": "Hra pre 4 až 8 ľudí na jeden večer. Stačí prečítať toto a môžete začať: nikto nemusí nič vysvetľovať.",
+    "actionsTitle": "Akčné karty (každý dostane dve)",
+    "idea": {
+      "title": "Myšlienka a cieľ",
+      "items": [
+        "Vonku sa stala katastrofa a v bunkri je málo miest. Všetci ste hráči aj porota: presvedčte stôl, že bunker potrebuje práve vás.",
+        "Hrá sa 5 kôl. Každé kolo ukáže jednu kartu o každom hráčovi a končí hlasovaním, kto ide von.",
+        "Vyhráva ten, kto na konci získa najviac bodov, nie nutne ten, kto zostane v bunkri. Vyhnaní body zbierajú ďalej: za tajný cieľ a za bonus udalosti.",
+        "Na konci sa bunker preverí: ak ho preživší nepokryjú, hrozí aj im strata bodov."
+      ]
+    },
+    "need": {
+      "title": "Čo potrebujete",
+      "items": [
+        "Každý hráč svoj telefón. Spis, karty a hlasy sú len na telefóne.",
+        "Spoločná obrazovka (TV alebo notebook) je voliteľná: na hlavnej stránke dáte „Otvoriť miestnosť“ a vyberiete „Táto obrazovka je stôl“. Ukazuje kód, QR, kto hovorí, rádio, hlasovanie a výsledky.",
+        "Ostatní naskenujú QR z obrazovky (alebo zadajú 4-znakový kód na hlavnej stránke), napíšu meno a sadnú si. Prvý je hostiteľ, ten nastaví pravidlá a spustí hru. Najmenej 4, najviac 8 hráčov."
+      ]
+    },
+    "dossier": {
+      "title": "Tvoj spis",
+      "items": [
+        "Šesť kariet o tebe: povolanie, zdravie, biológia (pohlavie a vek), koníček, batožina a fakt. Spočiatku sú zavreté a vidíš ich len ty.",
+        "Dve akčné karty: výmena karty s iným hráčom, zdvojený hlas, zrušené hlasovanie a podobne (zoznam nižšie). Použiješ ich v správny moment.",
+        "Tajný cieľ za +2 body, napríklad „bunker padne“ alebo „preživší má povolanie lekára“. Neprezraď ho, ale hraj podľa neho.",
+        "Zavreté karty sa otvárajú len v tvojom ťahu. Čo je otvorené, vidia všetci."
+      ]
+    },
+    "round": {
+      "title": "Kolo krok za krokom",
+      "items": [
+        "Rádio: na začiatku kola príde správa („Z rádia“). Niektoré len dotvárajú atmosféru, iné skracujú reč, menia diskusiu, dajú +1 bod vyhnanému v tomto kole alebo otvoria karty všetkým. Otváracie udalosti prídu najviac raz za hru, nikdy v 1. kole, a nahradia vlastné odkrytie kola.",
+        "Ťah každého hráča: najprv 30 sekúnd na výber karty, potom reč (štandardne 60 s). Skončíš skôr tlačidlom „Hotovo“. Ak nevyberieš, karta sa otvorí sama.",
+        "Kolo 1 je pokojné: pohlavie a vek sa otvoria všetkým samy, v ťahu len hovoríš.",
+        "Po všetkých rečiach nasleduje spoločná diskusia (štandardne 2 minúty). Potom hlasovanie.",
+        "Všetko, čo sa stane (otvorená karta, rádio, akčná karta, závet, hlasovanie), sa oznámi nápisom hore aj v zázname udalostí, takže vždy viete, čo sa stalo."
+      ]
+    },
+    "vote": {
+      "title": "Hlasovanie",
+      "items": [
+        "Hlasuje sa tajne, 60 sekúnd. Za seba hlasovať nemôžeš. Kto nestihne, sa zdrží. Kto za koho hlasoval, ukáže stôl až keď hlasujú všetci.",
+        "Dva režimy (nastaví hostiteľ). Dve značky (štandardne pri 4 až 5 hráčoch): od 2. kola dostane najviac hlasov značku, druhá značka znamená von. Hráč so značkou je v ďalšom hlasovaní chránený (imunita).",
+        "Jedna hra (štandardne od 6 hráčov): kto má najviac hlasov, je hneď von. V 1. kole sa nevylučuje; po 2. kole musí odísť polovica prebytočných, po 4. kole všetci.",
+        "Po poslednom kole, ak je v bunkri stále viac ľudí než miest, odídu najprv hráči s najviac značkami; remíza medzi nimi sa rozhodne hlasovaním.",
+        "Remíza: remízoví kandidáti dostanú po 30 s na obhajobu a hlasuje sa znova. Ak je znova remíza, rozhodne žreb. Ak nehlasoval nikto, žreb rozhodne hneď."
+      ]
+    },
+    "exile": {
+      "title": "Vyhnanie",
+      "items": [
+        "Vyhnaný hráč má 30 sekúnd na posledné slovo a všetky jeho karty sa otvoria.",
+        "Napíše závet: odovzdá jednu akčnú kartu niekomu, kto zostal, alebo zaklope (otvorí jednu zavretú kartu iného hráča), alebo nenechá nič.",
+        "Hlasovať môže ďalej spoza dverí až do konca. Body zbiera tiež: cieľ a bonus udalosti sú stále v hre."
+      ]
+    },
+    "finale": {
+      "title": "Finále: tri hrozby",
+      "items": [
+        "Katastrofa prináša tri hrozby. Hrozba je pokrytá, ak ju vyrieši karta niektorého preživšieho alebo otvorená miestnosť bunkra (každé kolo odkryje jednu).",
+        "Bunker prežije, len ak sú pokryté všetky tri hrozby. Potom (ak je zapnutý) AI napíše epilóg: čo sa s bunkrom stalo.",
+        "Vyhráva najviac bodov; pri rovnosti vyhrávajú všetci naraz."
+      ],
+      "scoring": [
+        [
+          "Preživší, bunker prežil",
+          "3"
+        ],
+        [
+          "Preživší, bunker padol",
+          "1"
+        ],
+        [
+          "Splnený tajný cieľ",
+          "+2"
+        ],
+        [
+          "Vyhnaný v kole s bonusom z rádia",
+          "+1"
+        ],
+        [
+          "Vyhnaný hráč (základ)",
+          "0"
+        ]
+      ]
+    },
+    "settings": {
+      "title": "Nastavenie miestnosti",
+      "items": [
+        "Miesta v bunkri: koľko hráčov prežije. Štandardne 2 pri 4 až 5 hráčoch, 3 pri 6 až 7, 4 pri 8. Menej miest, tvrdší boj.",
+        "Vyhnanie: dve značky alebo jedna hra (pozri hlasovanie).",
+        "Tempo: rýchle (reč 45 s, diskusia 1 min), klasické (60 s, 2 min), dlhé (90 s, 3 min), alebo vlastné časy.",
+        "Akčné karty: po dve každému. Vypnuté = čistá hra bez prekvapení.",
+        "Z rádia: správy kola. Vypnuté = žiadne udalosti.",
+        "Epilóg AI: na konci rozpráva, čo sa stalo. Vypnutý = len výsledky."
+      ]
+    },
+    "tips": {
+      "title": "Tipy na veselú hru",
+      "items": [
+        "Hovor v príbehoch, nie v zozname: „som kuchár a zaobstarám jedlo na rok“ pôsobí viac než „kuchár“.",
+        "Neotváraj najlepšiu kartu hneď. Nechaj si ju na moment, keď ťa budú obviňovať.",
+        "Sledujte tajné ciele ostatných: kto sa správa zvláštne, môže mať cieľ, čo mu pomáha, keď vy padnete.",
+        "Dohovorte sa, že telefóny počas reči ležia na stole a hovorí sa ľuďom do očí."
+      ]
+    },
+    "shots": {
+      "table-round": "Spoločná obrazovka: kolo, kto hovorí, otvorená karta a časovač",
+      "table-lobby": "Spoločná obrazovka pred hrou: kód a QR na pripojenie",
+      "phone-lobby": "Telefón v predsieni: kód, hráči a pravidlá",
+      "phone-dossier": "Tvoj spis: karty a akčné karty",
+      "phone-turn": "Tvoj ťah: vyber kartu, potom hovor a „Hotovo“",
+      "phone-log": "Záznam udalostí: každá zmena je napísaná",
+      "phone-vote": "Tajné hlasovanie na telefóne",
+      "table-vote": "Sčítanie hlasov: kto za koho a nápis, čo sa stalo",
+      "phone-will": "Vyhnaný hráč píše závet",
+      "table-finale": "Finále: body všetkých hráčov",
+      "phone-settings": "Nastavenie miestnosti v predsieni"
+    }
   }
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import Link from 'next/link'
 import { useState } from 'react'
 import { MAX_PLAYERS, MIN_PLAYERS } from '../game/GameState.ts'
 import type { View } from '../game/viewFor.ts'
@@ -80,6 +81,10 @@ export function Lobby({ view, room, code }: { view: View; room: RoomView; code: 
       <a className="btn w-fit" data-size="dense" href={`/r/${code}/table`} target="_blank" rel="noreferrer">
         {t('table')}
       </a>
+
+      <Link className="btn w-fit" data-size="dense" href="/#rules">
+        {t('rules')}
+      </Link>
 
       <div className="strip -mx-4" aria-hidden>
         {(['profession', 'health', 'biology', 'hobby', 'baggage'] as const).map((trait, index) => (

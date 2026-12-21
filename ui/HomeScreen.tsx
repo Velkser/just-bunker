@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { defaultSettings } from '../game/RoomSettings.ts'
 import { Block } from './Block.tsx'
 import { Card } from './Card.tsx'
@@ -11,7 +11,7 @@ import { type Theme, themeClass } from '../theme/Theme.ts'
 import { LocaleSwitch } from './LocaleSwitch.tsx'
 import { ThemeSwitch } from './ThemeSwitch.tsx'
 import { Pane } from './Pane.tsx'
-import { Onboarding } from './Onboarding.tsx'
+import { Rules } from './Rules.tsx'
 import { sampleCard } from './sampleCards.ts'
 import { useErrorText } from './useErrorText.ts'
 
@@ -28,7 +28,6 @@ export function HomeScreen({ theme }: { theme: Theme }) {
   const [created, setCreated] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const howRef = useRef<HTMLDivElement>(null)
 
   const create = async () => {
     setBusy(true)
@@ -72,6 +71,9 @@ export function HomeScreen({ theme }: { theme: Theme }) {
             <p className="m-0 max-w-[34ch] text-[17px] lg:text-[20px]">{t('lead')}</p>
             <div className="grid gap-4 lg:max-w-[28rem]">
               {createButton}
+              <a className="btn" data-tone="ghost" data-block="true" href="#rules">
+                {t('rules')}
+              </a>
               {error && (
                 <p role="alert" className="m-0 font-600 text-accent">
                   {errorText(error)}
@@ -113,12 +115,7 @@ export function HomeScreen({ theme }: { theme: Theme }) {
           </div>
         </header>
 
-        <div ref={howRef}>
-          <Onboarding
-            onSkip={() => document.getElementById('create-last')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-            last={<div id="create-last">{createButton}</div>}
-          />
-        </div>
+        <Rules last={<div id="create-last">{createButton}</div>} />
 
         <footer className="text-[14px] text-muted">{t('footer')}</footer>
       </div>
