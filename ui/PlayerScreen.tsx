@@ -6,6 +6,7 @@ import { useRoomView } from '../realtime/useRoomView.ts'
 import { type Theme, themeClass } from '../theme/Theme.ts'
 import { LocaleSwitch } from './LocaleSwitch.tsx'
 import { ThemeSwitch } from './ThemeSwitch.tsx'
+import { Announcement, useAnnouncement } from './Announcement.tsx'
 import { PhoneGame } from './PhoneGame.tsx'
 import { JoinForm, Lobby } from './PhoneLobby.tsx'
 import { useErrorText } from './useErrorText.ts'
@@ -17,6 +18,7 @@ export function PlayerScreen({ code, theme }: { code: string; theme: Theme }) {
   const room = useRoomView(code, false)
   const { view } = room
   const inGame = view?.me && view.game
+  const announcement = useAnnouncement(view ? view.game : undefined, view?.me ?? null)
 
   return (
     <main className={`${themeClass(theme)} min-h-dvh bg-ground text-ink`}>
@@ -31,6 +33,7 @@ export function PlayerScreen({ code, theme }: { code: string; theme: Theme }) {
           </div>
         </header>
       )}
+      <Announcement line={announcement} size="phone" />
       {room.error && (
         <p role="alert" className="sticky top-0 z-40 m-0 bg-accent px-4 py-3 text-center font-600 text-accent-ink">
           {errorText(room.error)}

@@ -18,6 +18,7 @@ export type Player = Seat & {
 }
 
 export type Phase =
+  /** `hasRevealed` tells the stage: false is choosing a card, true is speaking; the deadline is that stage's. */
   | { kind: 'reveal'; speaker: SeatId; hasRevealed: boolean; deadline: number }
   | { kind: 'discuss'; deadline: number }
   | {
@@ -52,8 +53,10 @@ export type VoteRecord = {
 
 export type LogEntry =
   | { kind: 'action'; round: number; seat: SeatId; card: string; target?: SeatId; trait?: Trait }
-  /** A card opened without its owner choosing: by the round's event, or because the turn ran out. */
-  | { kind: 'reveal'; round: number; seat: SeatId; trait: Trait; cause: 'event' | 'timeout'; event?: string }
+  /** A card opened without its owner choosing: by round one, by the round's event, or because the time to choose ran out. */
+  | { kind: 'reveal'; round: number; seat: SeatId; trait: Trait; cause: 'round1' | 'event' | 'timeout'; event?: string }
+  /** A round began, with the radio event it brought (none when events are off). */
+  | { kind: 'round'; round: number; event?: string }
   | { kind: 'will'; round: number; seat: SeatId; to: SeatId; card?: string; trait?: Trait }
 
 export type Game = {

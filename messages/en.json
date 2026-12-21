@@ -25,7 +25,6 @@
     "not-your-turn": "It is not your turn.",
     "already-revealed": "You already opened a card this turn.",
     "already-open": "That card is already open.",
-    "profession-first": "In round one everyone opens their profession first.",
     "reveal-first": "Open a card before you finish.",
     "not-voting": "No vote is running.",
     "no-self-vote": "You cannot vote for yourself.",
@@ -180,7 +179,6 @@
     "host": "host",
     "free": "free",
     "need": "We start once at least {min} are here.",
-    "professionFirst": "In round one the profession opens first.",
     "choosing": "Choosing a card to open…",
     "discussTitle": "Debate",
     "closedCount": "{count} closed",
@@ -286,10 +284,9 @@
   },
   "now": {
     "openCard": "Open a card and convince",
-    "professionFirst": "Profession first",
     "openAction": "Open a card",
     "speak": "Speak: why do they need you?",
-    "endTurn": "I am done",
+    "endTurn": "Done",
     "listen": "Listen: {name}",
     "turnOf": "{name} is speaking",
     "discuss": "Debate",
@@ -305,12 +302,13 @@
     "finale": "Bunker audit",
     "tellStory": "Epilogue",
     "telling": "The radio crackles…",
-    "over": "Game over"
+    "over": "Game over",
+    "stageChoose": "Choose a card",
+    "stageSpeak": "Speaking"
   },
   "phoneScene": {
     "yourTurn": "Your turn",
     "yourTurnOpen": "Open one card to everyone and say why you are useful.",
-    "yourTurnProfession": "In round one the profession goes first.",
     "yourTurnSpeak": "The card is open. Speak while the time runs.",
     "thinking": "Still choosing a card…",
     "discuss": "Open debate",
@@ -334,7 +332,6 @@
     "isOpen": "This card is open to everyone.",
     "notYourTurn": "You open cards on your own turn.",
     "alreadyRevealed": "You already opened a card this turn.",
-    "professionFirst": "In round one, profession first.",
     "secretNote": "Only you can see it for now.",
     "goalNote": "Secret goal: only you see it.",
     "used": "Already used.",
@@ -369,19 +366,7 @@
   },
   "log": {
     "empty": "Nothing has happened yet.",
-    "round": "Round {round}",
-    "voteMark": "{name} gets a mark ({votes})",
-    "voteExile": "{name} goes outside ({votes})",
-    "voteNone": "The vote settled nothing",
-    "voteCancelled": "The vote was cancelled",
-    "byLot": "by lot",
-    "action": "{name} played \"{card}\"",
-    "onTarget": " on {name}",
-    "willGive": "{name} handed \"{card}\" to {to}",
-    "willKnock": "{name} knocked: opened {to}'s \"{trait}\" card",
-    "reveal": "{name}'s card \"{trait}\" was opened{cause}",
-    "revealEvent": " by the radio: {title}",
-    "revealTimeout": " because the time ran out"
+    "round": "Round {round}"
   },
   "finalePhone": {
     "held": "The bunker held",
@@ -410,7 +395,7 @@
     "next": "Next",
     "ok": "Let us play",
     "s1": "This is your dossier. Only you see the cards. Tap a card to look at it.",
-    "s2": "On your turn you open one card to everyone. In round one, profession first.",
+    "s2": "On your turn you pick one card within 30 seconds and open it to everyone, then you speak. Round one opens sex and age by itself.",
     "s3": "Below is always the one main action, and its time."
   },
   "theme": {
@@ -419,11 +404,35 @@
     "light": "Light",
     "dark": "Dark"
   },
-  "reveal": {
-    "stamp": "Opened",
-    "event": "{title}: everyone opened a random card — {list}",
-    "timeout": "Time ran out, a random card is open — {list}",
-    "mineEvent": "Your card \"{trait}\" was opened: {title}",
-    "mineTimeout": "Time ran out: your card \"{trait}\" was opened"
+  "announce": {
+    "youNom": "You",
+    "youAcc": "you",
+    "youDat": "you",
+    "youIns": "you",
+    "youShort": "you",
+    "ownerYou": "Your",
+    "ownerOther": "{name}'s",
+    "round": "Round {round}",
+    "roundEvent": "Round {round} · From the radio: {title} — {text}",
+    "round1": "Round 1: everyone's “{trait}” is now open",
+    "event": "From the radio: {title}. Opened: {list}",
+    "timeout": "Time to choose ran out: {name}'s “{trait}” was opened",
+    "timeoutMine": "Time to choose ran out: your “{trait}” was opened",
+    "opened": "{owner} card “{trait}” was opened",
+    "actReveal": "{actor} used “{card}” on {target}: “{trait}” is now open",
+    "actSwap": "{actor} used “{card}”: swapped “{trait}” with {target}",
+    "actShuffle": "{actor} used “{card}”: everyone's “{trait}” cards were shuffled",
+    "actDouble": "{actor} used “{card}”: the vote counts double",
+    "actCancel": "{actor} used “{card}”: the vote is cancelled",
+    "willGive": "{actor} passed “{card}” on to {to}",
+    "willKnock": "{actor} knocked on the way out: {opened}",
+    "voteMark": "{name} gets a mark{votes, plural, =0 {} other { ({votes})}}",
+    "voteMarkMe": "You got a mark{votes, plural, =0 {} other { ({votes})}}",
+    "voteExile": "{name} leaves through the door{votes, plural, =0 {} other { ({votes})}}",
+    "voteExileMe": "You are out the door{votes, plural, =0 {} other { ({votes})}}",
+    "voteTie": "A tie between {names}: they defend themselves and vote again",
+    "voteCancelled": "The vote was cancelled",
+    "voteNobody": "Nobody voted, the lot decides:",
+    "byLot": "(by lot)"
   }
 }

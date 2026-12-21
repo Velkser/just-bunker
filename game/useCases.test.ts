@@ -104,7 +104,7 @@ function noisyMove(s: GameState, rng: Rng): [SeatId, Action] {
       const me = players.find(player => player.id === phase.speaker)!
       const closed = TRAITS.filter(trait => !me.revealed.includes(trait))
       if (!phase.hasRevealed && closed.length > 0) {
-        const trait = game.round === 1 && closed.includes('profession') ? 'profession' : rng.pick(closed)
+        const trait = rng.pick(closed)
         return [me.id, { type: 'reveal', trait }]
       }
       return [me.id, { type: 'endTurn' }]
@@ -195,12 +195,13 @@ describe('2. every timed phase advances on its deadline when nobody acts', () =>
     expect(act(s, { type: 'tick' }, 's0', deadlineOf(s)).game).not.toEqual(s.game)
   })
 
-  test('a speaker who never reveals has a card opened for them (profession first in round 1)', () => {
+  test('round one: everyone has sex and age open at the start and a silent speaker just times out of the turn', () => {
     const s = started()
     const speaker = (s.game!.phase as { speaker: SeatId }).speaker
+    for (const player of s.game!.players) expect(player.revealed).toEqual(['biology'])
     const next = tick(s)
-    expect(handOf(next, speaker).revealed.length).toBeGreaterThan(0)
-    if (!handOf(s, speaker).revealed.includes('profession')) expect(handOf(next, speaker).revealed).toContain('profession')
+    expect(handOf(next, speaker).revealed).toEqual(['biology'])
+    expect((next.game!.phase as { speaker: SeatId }).speaker).not.toBe(speaker)
   })
 
   test('a vote where nobody votes goes straight to a lot (documented): someone is chosen, the record says by lot', () => {
@@ -720,13 +721,16 @@ describe('6. events', () => {
     expect(viewFor(s, 'table', 0).game!.log).toEqual(s.game!.log)
   })
 
-  test('a turn that times out opens a card and says so; a chosen reveal leaves no entry', () => {
-    const s = structuredClone(started(5, { exile: 'twoMarks' }, 'to-log'))
-    s.game!.log = []
-    const speaker = (s.game!.phase as { speaker: SeatId }).speaker
-    const timedOut = tick(s)
-    expect(timedOut.game!.log.filter(entry => entry.kind === 'reveal')).toEqual([{ kind: 'reveal', round: 1, seat: speaker, trait: 'profession', cause: 'timeout' }])
-    const chosen = act(s, { type: 'reveal', trait: 'profession' }, speaker)
+  test('a choose timeout opens a card and says so, the turn goes on; a chosen reveal leaves no entry', () => {
+    let first = structuredClone(started(5, { exile: 'twoMarks', events: false }, 'to-log'))
+    while (first.game!.round === 1) first = tick(first)
+    const speaker = (first.game!.phase as { speaker: SeatId }).speaker
+    first.game!.log = []
+    const timedOut = tick(first)
+    expect(timedOut.game!.phase).toMatchObject({ hasRevealed: true })
+    expect((timedOut.game!.phase as { speaker: SeatId }).speaker).toBe(speaker)
+    expect(timedOut.game!.log.filter(entry => entry.kind === 'reveal')).toMatchObject([{ kind: 'reveal', round: 2, seat: speaker, cause: 'timeout' }])
+    const chosen = act(first, { type: 'reveal', trait: 'profession' }, speaker)
     expect(chosen.game!.log.filter(entry => entry.kind === 'reveal')).toEqual([])
   })
 })

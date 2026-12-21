@@ -20,7 +20,7 @@ export function newestOpen(player: PlayerView): { trait: Trait; id: string } | n
 export type RevealRule = {
   allowed: (trait: Trait) => boolean
   /** Why a card can not be opened now (a key of `sheet`), or null when it can or is already open. */
-  reason: (trait: Trait) => 'notYourTurn' | 'alreadyRevealed' | 'professionFirst' | null
+  reason: (trait: Trait) => 'notYourTurn' | 'alreadyRevealed' | null
   /** The first card the player may open now. */
   first: Trait | null
 }
@@ -29,16 +29,14 @@ export function revealRule(view: View, game: GameView): RevealRule {
   const mine = game.mine
   const phase = game.phase
   const myTurn = phase.kind === 'reveal' && phase.speaker === view.me
-  const mustProfession = game.round === 1 && !mine?.revealed.includes('profession')
   const canReveal = myTurn && !phase.hasRevealed
-  const allowed = (trait: Trait) => canReveal && !mine?.revealed.includes(trait) && (!mustProfession || trait === 'profession')
+  const allowed = (trait: Trait) => canReveal && !mine?.revealed.includes(trait)
   return {
     allowed,
     reason: trait => {
       if (mine?.revealed.includes(trait) || allowed(trait)) return null
       if (!myTurn) return 'notYourTurn'
-      if (phase.hasRevealed) return 'alreadyRevealed'
-      return 'professionFirst'
+      return 'alreadyRevealed'
     },
     first: TRAITS.find(allowed) ?? null,
   }

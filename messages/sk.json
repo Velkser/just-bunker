@@ -25,7 +25,6 @@
     "not-your-turn": "Teraz nie si na rade.",
     "already-revealed": "V tomto ťahu si už kartu otvoril.",
     "already-open": "Táto karta je už otvorená.",
-    "profession-first": "V prvom kole všetci najprv otvoria povolanie.",
     "reveal-first": "Najprv otvor kartu.",
     "not-voting": "Teraz sa nehlasuje.",
     "no-self-vote": "Za seba hlasovať nemôžeš.",
@@ -180,7 +179,6 @@
     "host": "vedúci",
     "free": "voľné",
     "need": "Začneme, keď sa zíde aspoň {min}.",
-    "professionFirst": "V prvom kole sa najprv otvára povolanie.",
     "choosing": "Vyberá, ktorú kartu otvorí…",
     "discussTitle": "Spor",
     "closedCount": "zatvorené: {count}",
@@ -286,10 +284,9 @@
   },
   "now": {
     "openCard": "Otvor kartu a presvedč",
-    "professionFirst": "Najprv povolanie",
     "openAction": "Otvoriť kartu",
     "speak": "Hovor: prečo ťa potrebujú?",
-    "endTurn": "Som hotový",
+    "endTurn": "Hotovo",
     "listen": "Počúvaj: {name}",
     "turnOf": "Hovorí {name}",
     "discuss": "Rozprava",
@@ -305,12 +302,13 @@
     "finale": "Kontrola bunkra",
     "tellStory": "Epilóg",
     "telling": "Rádio praská…",
-    "over": "Koniec hry"
+    "over": "Koniec hry",
+    "stageChoose": "Vyber kartu",
+    "stageSpeak": "Hovorí"
   },
   "phoneScene": {
     "yourTurn": "Tvoj ťah",
     "yourTurnOpen": "Otvor jednu kartu všetkým a povedz, v čom si užitočný.",
-    "yourTurnProfession": "V prvom kole sa najprv otvára povolanie.",
     "yourTurnSpeak": "Karta je otvorená. Hovor, kým beží čas.",
     "thinking": "Ešte vyberá kartu…",
     "discuss": "Spoločný spor",
@@ -334,7 +332,6 @@
     "isOpen": "Táto karta je otvorená pre všetkých.",
     "notYourTurn": "Karty otváraš vo svojom ťahu.",
     "alreadyRevealed": "V tomto ťahu si už kartu otvoril.",
-    "professionFirst": "V prvom kole najprv povolanie.",
     "secretNote": "Zatiaľ ju vidíš len ty.",
     "goalNote": "Tajný cieľ: vidíš ho len ty.",
     "used": "Už použitá.",
@@ -369,19 +366,7 @@
   },
   "log": {
     "empty": "Zatiaľ sa nič nestalo.",
-    "round": "Kolo {round}",
-    "voteMark": "{name} dostáva značku ({votes})",
-    "voteExile": "{name} odchádza za dvere ({votes})",
-    "voteNone": "Hlasovanie nič nerozhodlo",
-    "voteCancelled": "Hlasovanie bolo zrušené",
-    "byLot": "žrebom",
-    "action": "{name} zahral „{card}“",
-    "onTarget": " na hráča {name}",
-    "willGive": "{name} odovzdal „{card}“ hráčovi {to}",
-    "willKnock": "{name} zaklopal: otvorená karta „{trait}“ hráča {to}",
-    "reveal": "Karta „{trait}“ hráča {name} bola odkrytá{cause}",
-    "revealEvent": " z rádia: {title}",
-    "revealTimeout": " lebo vypršal čas"
+    "round": "Kolo {round}"
   },
   "finalePhone": {
     "held": "Bunker obstál",
@@ -410,7 +395,7 @@
     "next": "Ďalej",
     "ok": "Hráme",
     "s1": "Toto je tvoj spis. Karty vidíš len ty. Ťukni na kartu, aby si si ju prezrel.",
-    "s2": "Vo svojom ťahu otvoríš jednu kartu všetkým. V prvom kole najprv povolanie.",
+    "s2": "Vo svojom ťahu do 30 sekúnd vyberieš jednu kartu a otvoríš ju všetkým, potom hovoríš. V prvom kole sa pohlavie a vek otvoria samy.",
     "s3": "Dole je vždy jedna hlavná akcia a čas na ňu."
   },
   "theme": {
@@ -419,11 +404,35 @@
     "light": "Svetlá",
     "dark": "Tmavá"
   },
-  "reveal": {
-    "stamp": "Odkryté",
-    "event": "{title}: každý odkryl náhodnú kartu — {list}",
-    "timeout": "Čas vypršal, odkrytá náhodná karta — {list}",
-    "mineEvent": "Tvoja karta „{trait}“ bola odkrytá: {title}",
-    "mineTimeout": "Čas vypršal: tvoja karta „{trait}“ bola odkrytá"
+  "announce": {
+    "youNom": "Ty si",
+    "youAcc": "teba",
+    "youDat": "tebe",
+    "youIns": "tebou",
+    "youShort": "ty",
+    "ownerYou": "u teba",
+    "ownerOther": "hráča {name}",
+    "round": "Kolo {round}",
+    "roundEvent": "Kolo {round} · Z rádia: {title} — {text}",
+    "round1": "Kolo 1: všetkým sa otvorila karta „{trait}“",
+    "event": "Z rádia: {title}. Otvorené: {list}",
+    "timeout": "Čas na výber vypršal: hráčovi {name} sa otvorila karta „{trait}“",
+    "timeoutMine": "Čas na výber vypršal: tvoja karta „{trait}“ bola odkrytá",
+    "opened": "Odkrytá karta „{trait}“ {owner}",
+    "actReveal": "{actor} použil „{card}“ na {target}: odkrytá karta „{trait}“",
+    "actSwap": "{actor} použil „{card}“: výmena karty „{trait}“ s {target}",
+    "actShuffle": "{actor} použil „{card}“: karty „{trait}“ sa všetkým pomiešali",
+    "actDouble": "{actor} použil „{card}“: hlas sa počíta dvakrát",
+    "actCancel": "{actor} použil „{card}“: hlasovanie je zrušené",
+    "willGive": "{actor} odovzdal „{card}“ — {to}",
+    "willKnock": "{actor} zaklopal na odchode: {opened}",
+    "voteMark": "{name} dostáva značku{votes, plural, =0 {} other { ({votes})}}",
+    "voteMarkMe": "Dostal si značku{votes, plural, =0 {} other { ({votes})}}",
+    "voteExile": "{name} odchádza za dvere{votes, plural, =0 {} other { ({votes})}}",
+    "voteExileMe": "Odchádzaš za dvere{votes, plural, =0 {} other { ({votes})}}",
+    "voteTie": "Remíza medzi {names}: obhajoba a nové hlasovanie",
+    "voteCancelled": "Hlasovanie bolo zrušené",
+    "voteNobody": "Nikto nehlasoval, rozhoduje žreb:",
+    "byLot": "(žrebom)"
   }
 }

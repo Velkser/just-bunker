@@ -13,7 +13,6 @@ import { Hand } from './Hand.tsx'
 import { BUZZ, buzz } from './haptics.ts'
 import { NowBar } from './NowBar.tsx'
 import { PhoneFinale } from './PhoneFinale.tsx'
-import { RevealBanner, useNewReveals } from './RevealBanner.tsx'
 import { PhoneLog } from './PhoneLog.tsx'
 import { ThemeSwitch } from './ThemeSwitch.tsx'
 import { LocaleSwitch } from './LocaleSwitch.tsx'
@@ -62,7 +61,6 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
   const phase = game.phase
   const rule = revealRule(view, game)
   const event = game.event ? eventCard(game.event) : null
-  const reveals = useNewReveals(game)
   const decided = phase.kind === 'finale' || phase.kind === 'over'
 
   if (phase.kind === 'exile' && phase.seat === view.me) return <WillFlow view={view} game={game} phase={phase} room={room} />
@@ -82,8 +80,6 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
         </span>
         <span className="mono text-[13px] text-muted">{code}</span>
       </header>
-
-      <RevealBanner game={game} batch={reveals} me={view.me} size="phone" />
 
       {event && (
         <section className="px-4 pb-2" aria-label={t('radio')}>

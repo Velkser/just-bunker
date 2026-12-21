@@ -25,7 +25,7 @@ export function PhoneScene({ view, game, room }: { view: View; game: GameView; r
           return (
             <>
               <h2 className="display m-0 text-[40px]">{t('yourTurn')}</h2>
-              <p className="m-0 text-[17px]">{phase.hasRevealed ? t('yourTurnSpeak') : game.round === 1 && !game.mine?.revealed.includes('profession') ? t('yourTurnProfession') : t('yourTurnOpen')}</p>
+              <p className="m-0 text-[17px]">{phase.hasRevealed ? t('yourTurnSpeak') : t('yourTurnOpen')}</p>
             </>
           )
         }

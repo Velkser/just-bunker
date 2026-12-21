@@ -26,7 +26,7 @@ export function NowBar({ view, game, room, rule, onReveal, onVote }: Props) {
     case 'reveal':
       if (phase.speaker === view.me) {
         if (!phase.hasRevealed) {
-          text = rule.first && game.round === 1 && !game.mine?.revealed.includes('profession') ? t('professionFirst') : t('openCard')
+          text = t('openCard')
           action = { label: t('openAction'), run: onReveal, disabled: room.busy || !rule.first }
         } else {
           text = t('speak')
@@ -75,7 +75,12 @@ export function NowBar({ view, game, room, rule, onReveal, onVote }: Props) {
           <p className="display m-0 text-[22px] leading-[1.1]" aria-live="polite">
             {text}
           </p>
-          {deadline !== null && <Timer deadline={deadline} clockOffset={room.clockOffset} warn={warn} className="text-[20px]" />}
+          {deadline !== null && (
+            <p className="m-0 flex items-baseline gap-2">
+              {phase.kind === 'reveal' && <span className="label text-muted">{t(phase.hasRevealed ? 'stageSpeak' : 'stageChoose')}</span>}
+              <Timer deadline={deadline} clockOffset={room.clockOffset} warn={warn} className="text-[20px]" />
+            </p>
+          )}
         </div>
         {action ? (
           <div className="grid w-[40vw] max-w-[180px] gap-2">

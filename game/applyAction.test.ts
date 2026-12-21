@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { TRAITS } from '../content/Card.ts'
 import { actionCard } from '../content/decks.ts'
 import type { Action } from './Action.ts'
-import { applyAction } from './applyAction.ts'
+import { applyAction, CHOOSE_SECONDS } from './applyAction.ts'
 import { createRng, type Rng } from './createRng.ts'
 import { GameRuleError } from './GameRuleError.ts'
 import { createLobby, roomSettings, type Game, type GameState, type SeatId } from './GameState.ts'
@@ -40,9 +40,8 @@ function botMove(s: GameState, bot: Rng): [SeatId, Action] | null {
       if (!phase.hasRevealed) {
         const closed = TRAITS.filter(trait => !me.revealed.includes(trait))
         if (closed.length === 0) return [me.id, { type: 'endTurn' }]
-        const mustProfession = game.round === 1 && closed.includes('profession')
         if (bot.next() < 0.1) return [host, { type: 'skip' }]
-        return [me.id, { type: 'reveal', trait: mustProfession ? 'profession' : bot.pick(closed) }]
+        return [me.id, { type: 'reveal', trait: bot.pick(closed) }]
       }
       return [me.id, { type: 'endTurn' }]
     }
@@ -185,14 +184,40 @@ describe('rules', () => {
     expect(rule(() => applyAction(lobby(3), { type: 'start' }, 's0', 0, createRng('x')))).toBe('too-few-players')
   })
 
-  test('the first round opens professions first, on your own turn only', () => {
+  test('round one opens sex and age for everyone by itself; the first turn is for talking', () => {
     const s = started()
     const me = speaker(s)
-    const other = s.game!.players.find(player => player.id !== me)!.id
-    if (s.game!.players.find(player => player.id === me)!.revealed.includes('profession')) return
-    expect(rule(() => applyAction(s, { type: 'reveal', trait: 'health' }, me, 0, createRng('x')))).toBe('profession-first')
-    expect(rule(() => applyAction(s, { type: 'reveal', trait: 'profession' }, other, 0, createRng('x')))).toBe('not-your-turn')
-    expect(rule(() => applyAction(s, { type: 'endTurn' }, me, 0, createRng('x')))).toBe('reveal-first')
+    for (const player of s.game!.players) expect(player.revealed).toEqual(['biology'])
+    expect(s.game!.log.filter(entry => entry.kind === 'reveal' && entry.cause === 'round1')).toHaveLength(s.game!.players.length)
+    expect(s.game!.phase).toMatchObject({ kind: 'reveal', hasRevealed: true, deadline: s.game!.settings.speechSeconds * 1000 })
+    expect(rule(() => applyAction(s, { type: 'reveal', trait: 'health' }, me, 0, createRng('x')))).toBe('already-revealed')
+  })
+
+  test('choosing and speaking have their own timers; the turn ends only after the speech', () => {
+    let s = applyAction(lobby(5, 'seed', { events: false }), { type: 'start' }, 's0', 0, createRng('deal'))
+    let clock = 0
+    while (s.game!.round === 1) {
+      clock = (s.game!.phase as { deadline: number }).deadline
+      s = applyAction(s, { type: 'tick' }, 's1', clock, createRng('x'))
+    }
+    const HOUR = clock
+    const second = speaker(s)
+    expect(s.game!.phase).toMatchObject({ kind: 'reveal', hasRevealed: false, deadline: HOUR + CHOOSE_SECONDS * 1000 })
+    const other = s.game!.players.find(player => player.id !== second)!.id
+    expect(rule(() => applyAction(s, { type: 'endTurn' }, second, HOUR, createRng('x')))).toBe('reveal-first')
+    expect(rule(() => applyAction(s, { type: 'endTurn' }, other, HOUR, createRng('x')))).toBe('not-your-turn')
+
+    const late = HOUR + CHOOSE_SECONDS * 1000
+    const timedOut = applyAction(s, { type: 'tick' }, 's1', late, createRng('x'))
+    expect(timedOut.game!.phase).toMatchObject({ kind: 'reveal', speaker: second, hasRevealed: true, deadline: late + s.game!.settings.speechSeconds * 1000 })
+    expect(timedOut.game!.players.find(player => player.id === second)!.revealed).toHaveLength(2)
+    expect(timedOut.game!.log.at(-1)).toMatchObject({ kind: 'reveal', seat: second, cause: 'timeout' })
+
+    const chosen = applyAction(s, { type: 'reveal', trait: 'health' }, second, HOUR + 5000, createRng('x'))
+    expect(chosen.game!.phase).toMatchObject({ hasRevealed: true, deadline: HOUR + 5000 + s.game!.settings.speechSeconds * 1000 })
+    const done = applyAction(chosen, { type: 'endTurn' }, second, HOUR + 6000, createRng('x'))
+    expect(done.game!.phase).toMatchObject({ kind: 'reveal', hasRevealed: false })
+    expect((done.game!.phase as { speaker: SeatId }).speaker).not.toBe(second)
   })
 
   test('a tick before the deadline is refused; after it the speaker is moved on', () => {
@@ -200,7 +225,6 @@ describe('rules', () => {
     expect(rule(() => applyAction(s, { type: 'tick' }, 's1', 0, createRng('x')))).toBe('not-yet')
     const next = applyAction(s, { type: 'tick' }, 's1', HOUR, createRng('x'))
     const before = speaker(s)
-    expect(next.game!.players.find(player => player.id === before)!.revealed.length).toBeGreaterThan(0)
     expect(next.game!.phase.kind === 'reveal' && next.game!.phase.speaker).not.toBe(before)
   })
 

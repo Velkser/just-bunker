@@ -84,7 +84,7 @@ export function RevealScene({
   const shown = recent && recent.seat === speaker.id && speaker.open[recent.trait] ? recent.trait : (phase.hasRevealed ? opened.at(-1) : undefined)
   const id = shown ? speaker.open[shown] : undefined
   const closed = TRAITS.filter(trait => !speaker.open[trait])
-  const waitingDeck = game.round === 1 ? 'profession' : (closed[0] ?? 'fact')
+  const waitingDeck = closed[0] ?? 'fact'
   const { left } = useCountdown(phase.deadline, clockOffset)
   const content = shown && id ? cardContent({ deck: shown, id }) : null
 
@@ -100,12 +100,15 @@ export function RevealScene({
               {content.text && <p className="font-serif italic text-[28px] leading-[1.35]">{text(content.text)}</p>}
             </>
           ) : (
-            <p className="text-[32px] text-muted">{game.round === 1 ? t('scene.professionFirst') : t('scene.choosing')}</p>
+            <p className="text-[32px] text-muted">{t('scene.choosing')}</p>
           )}
         </div>
-        <p className={`mono text-[160px] leading-[1] shrink-0 ${left <= 10 ? 'text-accent' : ''}`} role="timer">
-          {clock(left)}
-        </p>
+        <div className="shrink-0 grid justify-items-end gap-[8px]">
+          <p className="label text-[32px] text-muted">{t(phase.hasRevealed ? 'now.stageSpeak' : 'now.stageChoose')}</p>
+          <p className={`mono text-[160px] leading-[1] ${left <= 10 ? 'text-accent' : ''}`} role="timer">
+            {clock(left)}
+          </p>
+        </div>
       </div>
       <CardRow player={speaker} w={168} fresh={shown} />
     </div>

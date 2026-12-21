@@ -10,11 +10,14 @@ import { MAX_PLAYERS, MIN_PLAYERS, ROUNDS, roomSettings } from './GameState.ts'
 import { resolveFinale } from './resolveFinale.ts'
 
 const SECOND = 1000
+/** A speaker's time to pick and open a card; the speech timer starts when it opens. */
+export const CHOOSE_SECONDS = 30
 const VOTE_SECONDS = 60
 const DEFENCE_SECONDS = 30
 const LAST_WORD_SECONDS = 30
 const MARKS_TO_EXILE = 2
 const NAME_MAX = 24
+const ROUND_ONE_TRAIT: Trait = 'biology'
 const NO_EVENT = { kind: 'none' } as const
 
 /**
@@ -102,7 +105,7 @@ function start(s: GameState, actor: SeatId, now: number, rng: Rng): GameState {
   return s
 }
 
-type Why = { cause: 'event' | 'timeout'; event?: string }
+type Why = { cause: 'round1' | 'event' | 'timeout'; event?: string }
 type UseAction = Extract<ClientAction, { type: 'useAction' }>
 type Will = Extract<ClientAction, { type: 'will' }>['will']
 
@@ -140,7 +143,13 @@ class Turn {
     game.round = round
     const effect = this.event
     const eventId = game.events[round - 1]
+    game.log.push({ kind: 'round', round, ...(eventId ? { event: eventId } : {}) })
     for (const player of this.alive) {
+      // Round one opens everyone's sex and age by itself, so a turn there is for talking.
+      if (round === 1) {
+        openTrait(player, ROUND_ONE_TRAIT)
+        this.logReveal(player, ROUND_ONE_TRAIT, { cause: 'round1' })
+      }
       if (effect.kind === 'randomReveal') this.revealRandom(player, { cause: 'event', event: eventId })
       if (effect.kind === 'revealTrait' && !player.revealed.includes(effect.trait)) {
         openTrait(player, effect.trait)
@@ -150,11 +159,14 @@ class Turn {
     this.giveTurn(this.alive[0]!.id)
   }
 
+  private get speechSeconds() {
+    return this.event.kind === 'speechSeconds' ? this.event.seconds : this.game.settings.speechSeconds
+  }
+
   private giveTurn(speaker: SeatId) {
-    const seconds = this.event.kind === 'speechSeconds' ? this.event.seconds : this.game.settings.speechSeconds
-    // The radio already opened a card for everyone this round: that was this round's reveal, the turn is for talking.
-    const radioOpened = this.event.kind === 'randomReveal' || this.event.kind === 'revealTrait'
-    this.game.phase = { kind: 'reveal', speaker, hasRevealed: radioOpened, deadline: this.seconds(seconds) }
+    // Round one and the radio already opened a card for everyone: that was this round's reveal, the turn is for talking.
+    const opened = this.game.round === 1 || this.event.kind === 'randomReveal' || this.event.kind === 'revealTrait'
+    this.game.phase = { kind: 'reveal', speaker, hasRevealed: opened, deadline: this.seconds(opened ? this.speechSeconds : CHOOSE_SECONDS) }
   }
 
   private nextSpeaker(after: SeatId) {
@@ -168,10 +180,9 @@ class Turn {
     if (phase.kind !== 'reveal' || phase.speaker !== me.id) throw new GameRuleError('not-your-turn')
     if (phase.hasRevealed) throw new GameRuleError('already-revealed')
     if (me.revealed.includes(trait)) throw new GameRuleError('already-open')
-    const mustOpenProfession = this.game.round === 1 && !me.revealed.includes('profession')
-    if (mustOpenProfession && trait !== 'profession') throw new GameRuleError('profession-first')
     openTrait(me, trait)
     phase.hasRevealed = true
+    phase.deadline = this.seconds(this.speechSeconds)
   }
 
   endTurn(me: Player) {
@@ -206,12 +217,12 @@ class Turn {
     switch (phase.kind) {
       case 'reveal': {
         const speaker = this.player(phase.speaker)
+        // The time to choose ran out: a card opens by itself and the speech begins; only the speech timer ends the turn.
         if (!phase.hasRevealed) {
-          const mustOpenProfession = this.game.round === 1 && !speaker.revealed.includes('profession')
-          if (mustOpenProfession) {
-            openTrait(speaker, 'profession')
-            this.logReveal(speaker, 'profession', { cause: 'timeout' })
-          } else this.revealRandom(speaker, { cause: 'timeout' })
+          this.revealRandom(speaker, { cause: 'timeout' })
+          phase.hasRevealed = true
+          phase.deadline = this.seconds(this.speechSeconds)
+          return
         }
         this.endSpeech(phase.speaker)
         return

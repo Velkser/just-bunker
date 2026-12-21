@@ -42,7 +42,7 @@ const opensCards = (event: (typeof events)[number]) => event.effect.kind === 'ra
 
 /**
  * One event per round. An event that opens cards takes the place of that round's own reveal, so exactly one such event
- * comes per game, never in round 1, which is for the professions.
+ * comes per game, never in round 1, where sex and age open by themselves.
  */
 function dealEvents(rng: Rng): string[] {
   const opener = rng.pick(events.filter(opensCards))
