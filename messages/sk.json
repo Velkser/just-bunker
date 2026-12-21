@@ -124,6 +124,8 @@
   },
   "table": {
     "round": "Kolo {round} z {total}",
+    "threats": "Hrozby",
+    "threatClosed": "Hrozba {n}?",
     "seats": "Miest: {seats}",
     "radio": "V rádiu",
     "rooms": "Otvorené miestnosti: {open} z {total}",
@@ -246,6 +248,8 @@
   },
   "phone": {
     "round": "Kolo {round} z {total}",
+    "threats": "Hrozby",
+    "threatClosed": "Hrozba {n}: zatiaľ zatvorená",
     "radio": "Z rádia",
     "outside": "Vonku",
     "marks": "Značka ×{n}",
@@ -404,6 +408,8 @@
     "ownerOther": "hráča {name}",
     "round": "Kolo {round}",
     "roundEvent": "Kolo {round} · Z rádia: {title} — {text}",
+    "roundThreat": "Kolo {round} · Nová hrozba: {threat}",
+    "roundThreatEvent": "Kolo {round} · Nová hrozba: {threat} · Z rádia: {title} — {text}",
     "round1": "Kolo 1: všetkým sa otvorila karta „{trait}“",
     "event": "Z rádia: {title}. Otvorené: {list}",
     "timeout": "Čas na výber vypršal: hráčovi {name} sa otvorila karta „{trait}“",
@@ -459,6 +465,7 @@
       "title": "Kolo krok za krokom",
       "items": [
         "Rádio: na začiatku kola príde správa („Z rádia“). Niektoré len dotvárajú atmosféru, iné skracujú reč, menia diskusiu, dajú +1 bod vyhnanému v tomto kole alebo otvoria karty všetkým. Otváracie udalosti prídu najviac raz za hru, nikdy v 1. kole, a nahradia vlastné odkrytie kola.",
+        "Hrozby: katastrofa ich má tri, po jednej sa otvorí v kolách 1, 2 a 3 spolu s miestnosťou bunkra. Pri diskusii všetci vedia, čo musí bunker prežiť; vo finále musia byť všetky tri pokryté kartami preživších alebo otvorenými miestnosťami.",
         "Ťah každého hráča: najprv 30 sekúnd na výber karty, potom reč (štandardne 60 s). Skončíš skôr tlačidlom „Hotovo“. Ak nevyberieš, karta sa otvorí sama.",
         "Kolo 1 je pokojné: pohlavie a vek sa otvoria všetkým samy, v ťahu len hovoríš.",
         "Po všetkých rečiach nasleduje spoločná diskusia (štandardne 2 minúty). Potom hlasovanie.",

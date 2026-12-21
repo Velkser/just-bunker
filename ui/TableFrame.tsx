@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
-import { catastropheCard, eventCard } from '../content/decks.ts'
+import { catastropheCard, eventCard, threatCard } from '../content/decks.ts'
 import { ROUNDS } from '../game/GameState.ts'
 import type { GameView } from '../game/viewFor.ts'
 import { QrJoin } from './QrJoin.tsx'
@@ -23,7 +23,16 @@ export function TableFrame({ code, game, children }: { code: string; game: GameV
           <span className="mono text-[32px] tracking-[0.2em]">{code}</span>
         </div>
         <div className="flex-1 min-w-0 grid gap-[4px]">
-          <p className="truncate text-[24px] text-muted font-600 leading-[32px]">{ticker}</p>
+          <div className="flex items-center gap-[16px] min-w-0 text-[24px] leading-[32px] font-600">
+            <p className="truncate text-muted">{ticker}</p>
+            <ol className="m-0 flex shrink-0 list-none gap-[8px] p-0" aria-label={t('table.threats')}>
+              {catastropheCard(game.catastrophe).threats.map((id, index) => (
+                <li key={id} className={`rounded-[8px] border-2 px-[10px] text-[20px] ${game.threats.includes(id) ? 'border-accent bg-accent text-accent-ink' : 'border-[var(--edge)] text-muted'}`}>
+                  {game.threats.includes(id) ? text(threatCard(id).text).split(':')[0] : t('table.threatClosed', { n: index + 1 })}
+                </li>
+              ))}
+            </ol>
+          </div>
           <div className="flex gap-[8px] overflow-hidden">
             {game.players.map((player, index) => (
               <NameTag key={player.id} player={player} number={index + 1} speaking={player.id === speaker} immune={game.immune.includes(player.id)} />

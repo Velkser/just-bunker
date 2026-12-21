@@ -124,6 +124,8 @@
   },
   "table": {
     "round": "Round {round} of {total}",
+    "threats": "Threats",
+    "threatClosed": "Threat {n}?",
     "seats": "Seats: {seats}",
     "radio": "On the radio",
     "rooms": "Rooms open: {open} of {total}",
@@ -246,6 +248,8 @@
   },
   "phone": {
     "round": "Round {round} of {total}",
+    "threats": "Threats",
+    "threatClosed": "Threat {n}: not open yet",
     "radio": "On the radio",
     "outside": "Outside",
     "marks": "Mark ×{n}",
@@ -404,6 +408,8 @@
     "ownerOther": "{name}'s",
     "round": "Round {round}",
     "roundEvent": "Round {round} · From the radio: {title} — {text}",
+    "roundThreat": "Round {round} · New threat: {threat}",
+    "roundThreatEvent": "Round {round} · New threat: {threat} · From the radio: {title} — {text}",
     "round1": "Round 1: everyone's “{trait}” is now open",
     "event": "From the radio: {title}. Opened: {list}",
     "timeout": "Time to choose ran out: {name}'s “{trait}” was opened",
@@ -459,6 +465,7 @@
       "title": "A round step by step",
       "items": [
         "Radio: at the start of the round a news item comes in (\"From the radio\"). Some only set the mood, others shorten speeches, change the debate, give +1 point to whoever is exiled that round, or open cards for everyone. Card-opening events come at most once per game, never in round 1, and replace that round's own reveal.",
+        "Threats: the catastrophe has three of them, and one opens in each of rounds 1, 2 and 3 together with a bunker room. Everyone knows during the debate what the bunker must survive; at the finale all three must be covered by the survivors' cards or open rooms.",
         "Each player's turn: first 30 seconds to choose a card, then the speech (60 s by default). End it early with \"Done\". If you do not choose, a card opens by itself.",
         "Round 1 is calm: gender and age open for everyone by themselves, so your turn is only for talking.",
         "After all the speeches comes an open debate (2 minutes by default). Then the vote.",

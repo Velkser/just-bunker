@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import type { Trait } from '../content/Card.ts'
-import { actionCard, eventCard } from '../content/decks.ts'
+import { actionCard, catastropheCard, eventCard, threatCard } from '../content/decks.ts'
 import type { LogEntry, VoteRecord } from '../game/GameState.ts'
 import type { GameView } from '../game/viewFor.ts'
 import { playerName } from './phoneKit.ts'
@@ -60,9 +60,12 @@ export function useNarrator(game: GameView, me: string | null) {
   }
 
   const round = (entry: Extract<LogEntry, { kind: 'round' }>) => {
-    if (!entry.event) return t('round', { round: entry.round })
+    const opened = catastropheCard(game.catastrophe).threats[entry.round - 1]
+    const threat = opened ? text(threatCard(opened).text) : null
+    if (!entry.event) return threat ? t('roundThreat', { round: entry.round, threat }) : t('round', { round: entry.round })
     const event = eventCard(entry.event)
-    return t('roundEvent', { round: entry.round, title: text(event.title), text: text(event.text) })
+    const radio = { round: entry.round, title: text(event.title), text: text(event.text) }
+    return threat ? t('roundThreatEvent', { ...radio, threat }) : t('roundEvent', radio)
   }
 
   /** One line per entry, except that the cards a single event or round opened for everyone read as one. */

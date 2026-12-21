@@ -1,4 +1,5 @@
 import type { Trait } from '../content/Card.ts'
+import { catastropheCard } from '../content/decks.ts'
 import type { FinaleResult, GameState, LogEntry, Player, Seat, SeatId, VoteRecord, VoteStakes } from './GameState.ts'
 import { roomSettings } from './GameState.ts'
 import type { RoomSettings } from './RoomSettings.ts'
@@ -28,6 +29,8 @@ export type GameView = {
   catastrophe: string
   /** Rooms opened so far. */
   rooms: string[]
+  /** Threat ids opened so far: one per round, the first three rounds; the finale checks all of them. */
+  threats: string[]
   /** The round's radio event; null when the room plays without them. */
   event: string | null
   players: PlayerView[]
@@ -94,6 +97,7 @@ export function viewFor(s: GameState, seat: SeatId | 'table', now: number): View
       round: game.round,
       catastrophe: game.catastrophe,
       rooms: game.rooms.slice(0, game.round),
+      threats: catastropheCard(game.catastrophe).threats.slice(0, game.round),
       event: game.events[game.round - 1] ?? null,
       players,
       immune: game.immune,

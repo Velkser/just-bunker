@@ -3,7 +3,7 @@
 import { Tabs } from '@justanarthur/modo-ui'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
-import { eventCard } from '../content/decks.ts'
+import { catastropheCard, eventCard, threatCard } from '../content/decks.ts'
 import { ROUNDS } from '../game/GameState.ts'
 import type { GameView, View } from '../game/viewFor.ts'
 import type { RoomView } from '../realtime/useRoomView.ts'
@@ -90,6 +90,17 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
         </button>
       </section>
       )}
+
+      <section className="px-4 pb-2" aria-label={t('threats')}>
+        <p className="m-0 text-[14px] leading-[1.35]">
+          <span className="label mr-2 text-muted">{t('threats')}</span>
+          {catastropheCard(game.catastrophe).threats.map((id, index) => (
+            <span key={id} className={`sticker mr-1 ${game.threats.includes(id) ? '' : 'opacity-60'}`} data-tone={game.threats.includes(id) ? 'accent' : undefined}>
+              {game.threats.includes(id) ? text(threatCard(id).text).split(':')[0] : index + 1 + '?'}
+            </span>
+          ))}
+        </p>
+      </section>
 
       <div className="px-4 pb-3">
         <Tabs value={tab} onValueChange={value => setTab(value as Tab)}>

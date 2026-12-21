@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { TRAITS, type Trait } from '../content/Card.ts'
-import { actionCard, actionCards, events, goals } from '../content/decks.ts'
+import { actionCard, actionCards, catastropheCard, events, goals } from '../content/decks.ts'
 import type { Action } from './Action.ts'
 import { applyAction } from './applyAction.ts'
 import { createRng, type Rng } from './createRng.ts'
@@ -862,6 +862,15 @@ describe('8. viewFor never leaks', () => {
         }
       }
     }
+  })
+
+  test('threats open one per round up to three, nothing in the lobby, and the finale still checks all three', () => {
+    expect(viewFor(lobby(5), 's1', 0).game).toBeNull()
+    const open = (round: number) => viewFor(inPhase({ kind: 'discuss', deadline: 1 }, { round }), 's1', 0).game!.threats.length
+    expect([1, 2, 3, 4, 5].map(open)).toEqual([1, 2, 3, 3, 3])
+    const s = inPhase({ kind: 'discuss', deadline: 1 }, { round: 1 })
+    expect(viewFor(s, 'table', 0).game!.threats).toEqual(catastropheCard(s.game!.catastrophe).threats.slice(0, 1))
+    expect(resolveFinale(s.game!).threats.length).toBe(3)
   })
 
   test('the lobby shows names only, and the event of a round not yet reached is not shown', () => {

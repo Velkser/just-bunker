@@ -50,7 +50,7 @@ export function useAnnouncement(game: GameView | null | undefined, me: string | 
   return queue[0]?.line ?? null
 }
 
-const EMPTY: GameView = { round: 0, catastrophe: '', rooms: [], event: null, players: [], immune: [], phase: { kind: 'discuss', deadline: 0 }, votes: [], log: [], mine: null }
+const EMPTY: GameView = { round: 0, catastrophe: '', rooms: [], threats: [], event: null, players: [], immune: [], phase: { kind: 'discuss', deadline: 0 }, votes: [], log: [], mine: null }
 
 /** The announcement on the table (large, bottom of the stage) or on a phone (top). */
 export function Announcement({ line, size }: { line: string | null; size: 'table' | 'phone' }) {
