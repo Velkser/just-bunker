@@ -14,6 +14,7 @@ export const actionCards: ActionCard[] = [
       en: 'Swap your profession card with a player of your choice.',
     },
     effect: { kind: 'swap', trait: 'profession' },
+    art: 'Two rolled-up diplomas with ribbons crossing over each other.',
   },
   {
     id: 'act-swap-health',
@@ -28,6 +29,7 @@ export const actionCards: ActionCard[] = [
       en: 'Swap your health card with a player of your choice.',
     },
     effect: { kind: 'swap', trait: 'health' },
+    art: 'Two medical folders trading places in mid-air with a stethoscope.',
   },
   {
     id: 'act-swap-biology',
@@ -42,6 +44,7 @@ export const actionCards: ActionCard[] = [
       en: 'Swap your biology card with a player of your choice.',
     },
     effect: { kind: 'swap', trait: 'biology' },
+    art: 'Two passports with a tiny paw print and a leaf, swapped by crossed arrows.',
   },
   {
     id: 'act-swap-hobby',
@@ -56,6 +59,7 @@ export const actionCards: ActionCard[] = [
       en: 'Swap your hobby card with a player of your choice.',
     },
     effect: { kind: 'swap', trait: 'hobby' },
+    art: 'A guitar and a tennis racket passing one another on a conveyor belt.',
   },
   {
     id: 'act-swap-baggage',
@@ -70,6 +74,7 @@ export const actionCards: ActionCard[] = [
       en: 'Swap your baggage card with a player of your choice.',
     },
     effect: { kind: 'swap', trait: 'baggage' },
+    art: 'Two identical suitcases with one leaking a rubber chicken and a frying pan.',
   },
   {
     id: 'act-swap-fact',
@@ -84,6 +89,7 @@ export const actionCards: ActionCard[] = [
       en: 'Swap your fact card with a player of your choice.',
     },
     effect: { kind: 'swap', trait: 'fact' },
+    art: 'A closed old book trading places with a framed sepia photograph.',
   },
   {
     id: 'act-shuffle-baggage',
@@ -98,6 +104,7 @@ export const actionCards: ActionCard[] = [
       en: 'The baggage cards of all players still in the game are shuffled and dealt out again.',
     },
     effect: { kind: 'shuffle', trait: 'baggage' },
+    art: 'A storeroom with backpacks, bags and boxes all flying up in the air.',
   },
   {
     id: 'act-shuffle-health',
@@ -112,6 +119,7 @@ export const actionCards: ActionCard[] = [
       en: 'The health cards of all players still in the game are shuffled and dealt out again.',
     },
     effect: { kind: 'shuffle', trait: 'health' },
+    art: 'A tray of test tubes with the labels tangled in a knot of ribbon.',
   },
   {
     id: 'act-shuffle-hobby',
@@ -126,6 +134,7 @@ export const actionCards: ActionCard[] = [
       en: 'The hobby cards of all players still in the game are shuffled and dealt out again.',
     },
     effect: { kind: 'shuffle', trait: 'hobby' },
+    art: 'A circle of different hobby tools: paintbrush, fishing rod, knitting needles, spinning on a carousel.',
   },
   {
     id: 'act-reveal-flashlight',
@@ -140,6 +149,7 @@ export const actionCards: ActionCard[] = [
       en: 'Choose a player and reveal any one of their closed cards.',
     },
     effect: { kind: 'reveal' },
+    art: 'A flashlight beam illuminating a shocked cardboard silhouette against a wall.',
   },
   {
     id: 'act-reveal-diary',
@@ -154,6 +164,7 @@ export const actionCards: ActionCard[] = [
       en: 'Choose a player and reveal any one of their closed cards.',
     },
     effect: { kind: 'reveal' },
+    art: 'An open diary with a padlock on the cover and a magnifying glass.',
   },
   {
     id: 'act-reveal-gossip',
@@ -168,6 +179,7 @@ export const actionCards: ActionCard[] = [
       en: 'Choose a player and reveal any one of their closed cards.',
     },
     effect: { kind: 'reveal' },
+    art: 'Two cups on a string telephone whispering with wavy lines.',
   },
   {
     id: 'act-reveal-xray',
@@ -182,12 +194,13 @@ export const actionCards: ActionCard[] = [
       en: 'Choose a player and reveal any one of their closed cards.',
     },
     effect: { kind: 'reveal' },
+    art: 'An X-ray frame showing a skeleton holding a tin can.',
   },
   {
     id: 'act-reveal-old-friend',
     title: {
-      ru: 'Старый знакомый',
-      sk: 'Starý známy',
+      ru: 'Знакомое лицо',
+      sk: 'Povedomá tvár',
       en: 'Old Acquaintance',
     },
     text: {
@@ -196,6 +209,7 @@ export const actionCards: ActionCard[] = [
       en: '"Hey, I remember you!" Choose a player and reveal any one of their closed cards.',
     },
     effect: { kind: 'reveal' },
+    art: 'A pair of eyes peeking over a raised pointing finger with a tiny spark of recognition.',
   },
   {
     id: 'act-double-vote-loud',
@@ -210,6 +224,7 @@ export const actionCards: ActionCard[] = [
       en: 'Only during a vote: your vote counts twice in the current vote.',
     },
     effect: { kind: 'doubleVote' },
+    art: 'A single ballot with a loudspeaker-shaped shadow doubling it.',
   },
   {
     id: 'act-double-vote-proxy',
@@ -224,6 +239,7 @@ export const actionCards: ActionCard[] = [
       en: 'Only during a vote: you vote for yourself and your "absent uncle". Your vote counts twice.',
     },
     effect: { kind: 'doubleVote' },
+    art: 'A ballot with a stamp and an empty chair wearing a hat and a moustache next to it.',
   },
   {
     id: 'act-double-vote-megaphone',
@@ -238,6 +254,7 @@ export const actionCards: ActionCard[] = [
       en: 'Only during a vote: your vote counts twice in the current vote.',
     },
     effect: { kind: 'doubleVote' },
+    art: 'A megaphone with two ballot slips flying out of it.',
   },
   {
     id: 'act-cancel-vote-fainting',
@@ -252,6 +269,7 @@ export const actionCards: ActionCard[] = [
       en: 'Only during a vote: you faint dramatically. The current vote is cancelled and held again after the next round.',
     },
     effect: { kind: 'cancelVote' },
+    art: 'A dramatic fainting figure falling backward onto a velvet pillow with a ballot box on the floor.',
   },
   {
     id: 'act-cancel-vote-recount',
@@ -266,6 +284,7 @@ export const actionCards: ActionCard[] = [
       en: 'Only during a vote: the current vote is cancelled and held again after the next round.',
     },
     effect: { kind: 'cancelVote' },
+    art: 'A ballot box with a magnifying glass and a calculator turned on its side.',
   },
   {
     id: 'act-cancel-vote-fire-alarm',
@@ -280,5 +299,6 @@ export const actionCards: ActionCard[] = [
       en: 'Only during a vote: you pull the fire alarm. The current vote is cancelled and held again after the next round.',
     },
     effect: { kind: 'cancelVote' },
+    art: 'A red fire alarm pull lever with a ballot slip burning on top.',
   },
 ]

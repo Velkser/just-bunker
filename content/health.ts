@@ -4,20 +4,22 @@ export const health: Card[] = [
   {
     id: 'health-textbook',
     text: {
-      ru: 'Идеально здоров, анализы хоть в рамку вешай',
+      ru: 'Идеальное здоровье, анализы хоть в рамку вешай',
       sk: 'Dokonalé zdravie, výsledky krvi by sa dali zarámovať',
       en: 'Perfectly healthy, blood tests worth framing',
     },
     tags: ['healthy'],
+    art: 'A framed blood-test sheet hanging on a wall, with a tiny glowing halo above the frame.',
   },
   {
     id: 'health-marathoner',
     text: {
-      ru: 'Здоров как бык, пробежал десять марафонов',
+      ru: 'Здоровье как у быка, за плечами десять марафонов',
       sk: 'Zdravie ako z reklamy, za sebou desať maratónov',
       en: 'Fit as a fiddle, has run ten marathons',
     },
     tags: ['healthy'],
+    art: 'A tall stack of worn-out running shoes with ten finish ribbons draped over them.',
   },
   {
     id: 'health-iron-immunity',
@@ -27,15 +29,17 @@ export const health: Card[] = [
       en: 'Iron immune system, last cold was back in primary school',
     },
     tags: ['healthy'],
+    art: 'A cold virus knocking on a riveted iron shield and bouncing off, bent.',
   },
   {
     id: 'health-fully-vaccinated',
     text: {
-      ru: 'Никаких болячек, привит от всего, включая скуку',
+      ru: 'Никаких болячек, прививки от всего, включая скуку',
       sk: 'Žiadne neduhy, očkovanie proti všetkému vrátane nudy',
       en: 'Not a thing wrong, vaccinated against everything including boredom',
     },
     tags: ['healthy'],
+    art: 'A bandaged upper arm covered in rows of adhesive plasters, with a bored yawning clock beside it.',
   },
   {
     id: 'health-cat-allergy',
@@ -45,6 +49,7 @@ export const health: Card[] = [
       en: 'Allergic to cats (the bunker has a cat)',
     },
     tags: ['sick'],
+    art: 'A faceless figure in a gas mask sneezing at a smug cat sitting on a bunker bed.',
   },
   {
     id: 'health-insomnia',
@@ -54,6 +59,7 @@ export const health: Card[] = [
       en: 'Insomnia: awake 20 hours a day, narrating everything',
     },
     tags: ['sick'],
+    art: 'A wide-awake silhouette with propped-open eyelids and a pile of empty coffee cups beside a clock.',
   },
   {
     id: 'health-sleepwalking',
@@ -63,6 +69,7 @@ export const health: Card[] = [
       en: 'Sleepwalking, always heads straight for the food supplies',
     },
     tags: ['sick', 'chaos'],
+    art: 'A sleepwalking silhouette in a nightcap, arms outstretched, tiptoeing toward a shelf of canned food.',
   },
   {
     id: 'health-asthma',
@@ -72,6 +79,7 @@ export const health: Card[] = [
       en: 'Asthma, the inhaler will last about two months',
     },
     tags: ['sick'],
+    art: 'A single inhaler with a tiny countdown of puffs drawn as little cloud wisps.',
   },
   {
     id: 'health-kleptomania',
@@ -80,7 +88,8 @@ export const health: Card[] = [
       sk: 'Kleptománia, niečia lyžička už záhadne zmizla',
       en: 'Kleptomania, someone\'s spoon has already mysteriously vanished',
     },
-    tags: ['sick', 'criminal'],
+    tags: ['sick'],
+    art: 'A hand slipping a spoon into a sleeve while a row of other spoons watches.',
   },
   {
     id: 'health-claustrophobia',
@@ -90,6 +99,7 @@ export const health: Card[] = [
       en: 'Mild claustrophobia — as long as the door stays open',
     },
     tags: ['sick'],
+    art: 'A figure standing frozen in a small bunker doorway, one foot out, with the heavy door propped open.',
   },
   {
     id: 'health-snoring',
@@ -99,6 +109,7 @@ export const health: Card[] = [
       en: 'Snores at jackhammer volume',
     },
     tags: ['sick', 'chaos'],
+    art: 'A sleeping silhouette on a cot with a jackhammer-shaped sound wave cracking the concrete ceiling.',
   },
   {
     id: 'health-lactose-intolerance',
@@ -108,6 +119,7 @@ export const health: Card[] = [
       en: 'Lactose intolerant, and the stores are nothing but condensed milk',
     },
     tags: ['sick'],
+    art: 'A pyramid of condensed milk cans with a nervous cartoon stomach hiding behind it.',
   },
   {
     id: 'health-hay-fever',
@@ -117,6 +129,7 @@ export const health: Card[] = [
       en: 'Hay fever, sneezes even at a pressed-flower album',
     },
     tags: ['sick'],
+    art: 'A sneezing silhouette blowing petals off a pressed-flower album.',
   },
   {
     id: 'health-bad-back',
@@ -126,6 +139,7 @@ export const health: Card[] = [
       en: 'Bad back, can\'t lift anything heavier than a kettle',
     },
     tags: ['sick'],
+    art: 'A bent spine drawn as a crooked tree trunk, a kettle dangling heavily from a branch.',
   },
   {
     id: 'health-diabetes',
@@ -135,6 +149,7 @@ export const health: Card[] = [
       en: 'Type 1 diabetes, insulin for three months',
     },
     tags: ['sick'],
+    art: 'A row of insulin vials lined up in a cool box, three calendar months drawn as three tiny moons.',
   },
   {
     id: 'health-hypochondria',
@@ -144,6 +159,7 @@ export const health: Card[] = [
       en: 'Hypochondria, the self-diagnosis list is up to 14 items',
     },
     tags: ['sick', 'chaos'],
+    art: 'A thermometer, stethoscope and a long scroll of self-diagnoses unrolling across the floor.',
   },
   {
     id: 'health-motion-sickness',
@@ -153,6 +169,7 @@ export const health: Card[] = [
       en: 'Motion sickness, even an office chair is too much',
     },
     tags: ['sick'],
+    art: 'A green-tinged silhouette clutching the armrests of a spinning office chair.',
   },
   {
     id: 'health-broken-leg',
@@ -162,6 +179,7 @@ export const health: Card[] = [
       en: 'Leg in a cast — broken on the bunker stairs',
     },
     tags: ['sick'],
+    art: 'A leg in a plaster cast tangled at the foot of a steep bunker staircase.',
   },
   {
     id: 'health-migraine',
@@ -171,6 +189,7 @@ export const health: Card[] = [
       en: 'Migraines, especially from loud arguments',
     },
     tags: ['sick'],
+    art: 'A head with a lightning bolt drilled through it between two shouting speech bubbles without words.',
   },
   {
     id: 'health-flu',
@@ -180,6 +199,7 @@ export const health: Card[] = [
       en: 'Flu, 38.5 °C and trying to hug everyone',
     },
     tags: ['sick', 'chaos'],
+    art: 'A feverish silhouette wrapped in a blanket with a thermometer in the mouth, arms wide to hug.',
   },
   {
     id: 'health-sugar-addiction',
@@ -189,6 +209,7 @@ export const health: Card[] = [
       en: 'Sugar addiction, turns feral without chocolate',
     },
     tags: ['sick'],
+    art: 'A wild snarling beast in a pile of chocolate wrappers, clutching a giant chocolate bar.',
   },
   {
     id: 'health-fear-of-dark',
@@ -198,6 +219,7 @@ export const health: Card[] = [
       en: 'Afraid of the dark, sleeps with the light on',
     },
     tags: ['sick'],
+    art: 'A small bed with a bare lamp shining bright above it and shadows lurking in the corners.',
   },
   {
     id: 'health-peanut-allergy',
@@ -207,6 +229,7 @@ export const health: Card[] = [
       en: 'Peanut allergy, and everyone\'s backpack is full of peanut bars',
     },
     tags: ['sick'],
+    art: 'A backpack overflowing with peanut bars and one swollen red hand reaching out.',
   },
   {
     id: 'health-short-sighted',
@@ -216,6 +239,7 @@ export const health: Card[] = [
       en: 'Short-sighted at −7, only one pair of glasses',
     },
     tags: ['sick'],
+    art: 'A single pair of thick-lensed round glasses resting on a map, magnifying one tiny ant.',
   },
   {
     id: 'health-hiccups',
@@ -225,6 +249,7 @@ export const health: Card[] = [
       en: 'Chronic hiccups, going on three years',
     },
     tags: ['sick'],
+    art: 'A silhouette with a hiccup bubble popping upward, a calendar with three torn-off years behind.',
   },
   {
     id: 'health-sleep-talking',
@@ -234,6 +259,7 @@ export const health: Card[] = [
       en: 'Talks in their sleep and spills other people\'s secrets',
     },
     tags: ['sick', 'chaos'],
+    art: 'A sleeping silhouette with a huge speech bubble leaking out little padlocks and keys.',
   },
   {
     id: 'health-high-blood-pressure',
@@ -243,6 +269,7 @@ export const health: Card[] = [
       en: 'High blood pressure, spikes at every vote',
     },
     tags: ['sick'],
+    art: 'A blood-pressure gauge with its needle bursting through the glass, next to a ballot box.',
   },
   {
     id: 'health-dust-allergy',
@@ -252,6 +279,7 @@ export const health: Card[] = [
       en: 'Dust allergy, and nobody has cleaned the bunker since 1987',
     },
     tags: ['sick'],
+    art: 'A bunker shelf covered in thick dust with a sneezing nose-shaped cloud rising from it.',
   },
   {
     id: 'health-wisdom-tooth',
@@ -261,6 +289,7 @@ export const health: Card[] = [
       en: 'Aching wisdom tooth, no dentist in sight',
     },
     tags: ['sick'],
+    art: 'A huge aching tooth with a little hammer banging inside and a distant empty dentist chair.',
   },
   {
     id: 'health-germophobia',
@@ -270,5 +299,6 @@ export const health: Card[] = [
       en: 'Germophobia: washes hands after every handshake. And before',
     },
     tags: ['sick'],
+    art: 'A pair of hands scrubbed in soap foam, with a soap bar worn down to a sliver.',
   },
 ]

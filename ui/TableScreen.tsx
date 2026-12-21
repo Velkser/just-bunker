@@ -1,36 +1,68 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { MIN_PLAYERS } from '../game/GameState.ts'
+import type { GameView } from '../game/viewFor.ts'
 import { useRoomView } from '../realtime/useRoomView.ts'
-import { QrJoin } from './QrJoin.tsx'
-import { TableBoard } from './TableBoard.tsx'
+import { FinaleScene } from './TableFinale.tsx'
+import { TableFrame } from './TableFrame.tsx'
+import { DiscussScene, ExileScene, LobbyScene, RevealScene, TiebreakScene, VoteScene } from './TableScenes.tsx'
+import { TableStage } from './TableStage.tsx'
+import { VoteRevealScene } from './TableVoteReveal.tsx'
+import { useNewlyOpened, useVoteReveal } from './tableBits.tsx'
+import { useErrorText } from './useErrorText.ts'
 
 /** The shared screen: a laptop or a TV everyone can read from across the room. It only watches. */
 export function TableScreen({ code }: { code: string }) {
   const t = useTranslations()
-  const { view, error, clockOffset } = useRoomView(code, true)
+  const errorText = useErrorText()
+  const { view, error, clockOffset, tick } = useRoomView(code, true)
+  const recent = useNewlyOpened(view?.game ?? null)
+  const reveal = useVoteReveal(view?.game ?? null)
 
   return (
-    <main className="min-h-dvh bg-night text-file p-6 lg:p-10">
-      {error && <p className="text-stamp text-2xl">{t.has(`errors.${error}`) ? t(`errors.${error}`) : t('errors.unknown')}</p>}
-      {view && !view.game && (
-        <section className="grid gap-10 lg:grid-cols-[auto_1fr] items-center min-h-[80dvh]">
-          <QrJoin code={code} size={320} />
-          <div className="grid gap-6">
-            <p className="stencil text-xl opacity-70">{t('meta.title')}</p>
-            <p className="text-[clamp(4rem,12vw,10rem)] font-900 leading-none tabular-nums">{code}</p>
-            <p className="text-3xl">{t('tableScreen.scan')}</p>
-            <ol className="grid gap-2 text-3xl font-700">
-              {view.seats.map(seat => (
-                <li key={seat.id}>{seat.name}</li>
-              ))}
-            </ol>
-            <p className="text-xl opacity-70">{t('lobby.need', { min: MIN_PLAYERS })}</p>
-          </div>
-        </section>
+    <TableStage>
+      {error && <p role="alert" className="absolute top-[16px] left-[64px] z-[60] text-[32px] text-accent font-800">{errorText(error)}</p>}
+      {!view && !error && <p className="absolute inset-0 grid place-items-center text-[48px] text-muted">{t('common.loading')}</p>}
+      {view && !view.game && <LobbyScene code={code} view={view} />}
+      {view?.game && (
+        <TableFrame code={code} game={view.game}>
+          <Scene game={view.game} clockOffset={clockOffset} onExpire={tick} recent={recent} reveal={reveal} />
+        </TableFrame>
       )}
-      {view?.game && <TableBoard game={view.game} clockOffset={clockOffset} big />}
-    </main>
+    </TableStage>
   )
+}
+
+function Scene({
+  game,
+  clockOffset,
+  onExpire,
+  recent,
+  reveal,
+}: {
+  game: GameView
+  clockOffset: number
+  onExpire: () => void
+  recent: ReturnType<typeof useNewlyOpened>
+  reveal: ReturnType<typeof useVoteReveal>
+}) {
+  const phase = game.phase
+  if (reveal && phase.kind !== 'finale' && phase.kind !== 'over') return <VoteRevealScene record={reveal} game={game} />
+  const common = { game, clockOffset, onExpire }
+  switch (phase.kind) {
+    case 'reveal':
+      return <RevealScene {...common} phase={phase} recent={recent} />
+    case 'discuss':
+      return <DiscussScene {...common} phase={phase} />
+    case 'vote':
+      return <VoteScene {...common} phase={phase} />
+    case 'tiebreak':
+      return <TiebreakScene {...common} phase={phase} />
+    case 'exile':
+      return <ExileScene {...common} phase={phase} />
+    case 'finale':
+      return <FinaleScene result={phase.result} game={game} startAtWinner={false} />
+    case 'over':
+      return <FinaleScene result={phase.result} epilogue={phase.epilogue} game={game} startAtWinner={false} />
+  }
 }

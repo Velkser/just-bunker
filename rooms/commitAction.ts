@@ -39,7 +39,8 @@ export async function commitAction(
       return true
     })
     if (written) {
-      await publishVersion(code, version)
+      // The commit is the operation; the publish only tells screens to refetch. A failed one must not fail a write that happened.
+      await publishVersion(code, version).catch(error => console.error(`room ${code}: publishing version ${version} failed`, error))
       return version
     }
   }

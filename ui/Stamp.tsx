@@ -1,8 +1,13 @@
-/** The rubber stamp on a personal file: ADMITTED or REFUSED. */
-export function Stamp({ kind, children }: { kind: 'admit' | 'refuse'; children: string }) {
-  const color = kind === 'admit' ? 'text-lamp border-lamp' : 'text-stamp border-stamp'
+/** The pressed verdict: Oswald caps at -6deg, a second ink layer off register, it lands with a press. */
+export function Stamp({ children, size, land = false }: { children: string; size?: number; land?: boolean }) {
   return (
-    <span className={`stamp-land inline-block rotate-[-6deg] border-3 rounded-md px-2 py-0.5 stencil text-sm ${color}`}>
+    <span
+      className="stamp"
+      data-text={children}
+      data-sm={size === undefined || size <= 48 ? 'true' : undefined}
+      data-land={land || undefined}
+      style={size ? ({ '--stamp-size': `${size}px` } as React.CSSProperties) : undefined}
+    >
       {children}
     </span>
   )

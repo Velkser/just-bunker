@@ -14,6 +14,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'Spores have been falling from the sky for three weeks, and toadstools sprout on anything that stands still for a minute. People outside stand still too. You must stay inside for 1 year and 4 months until the season passes.',
     },
     threats: ['threat-mutant-mould', 'threat-epidemic', 'threat-hunger'],
+    art: 'A bunker hatch topped with giant spotted toadstools while spores fall like snow.',
   },
   {
     id: 'cat-nuclear-winter',
@@ -28,6 +29,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'Two countries argued about whose button was bigger, and both pressed it. The sky is choked with ash and it is minus forty in July. You can go out in 3 years.',
     },
     threats: ['threat-cold', 'threat-radiation-sickness', 'threat-hunger'],
+    art: 'A frozen city skyline under grey ash clouds with an icicle-covered mushroom-shaped cloud.',
   },
   {
     id: 'cat-great-flood',
@@ -42,6 +44,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'The glaciers melted over a single weekend and the ocean dropped by uninvited. Fish and someone\'s sofa now float above the hatch. The water will recede in 10 months.',
     },
     threats: ['threat-flood', 'threat-radio-silence', 'threat-mutant-mould'],
+    art: 'A bunker hatch under water, a fish peering in and a floating sofa above.',
   },
   {
     id: 'cat-robot-uprising',
@@ -56,6 +59,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'Smart vacuums networked together and decided that humans are the real mess. They can\'t do stairs, so the bunker is the only safe place. Their batteries die in 8 months.',
     },
     threats: ['threat-raiders', 'threat-blackout', 'threat-radio-silence'],
+    art: 'A round robot vacuum with angry eyebrows stuck at the bottom of a staircase.',
   },
   {
     id: 'cat-zombie-flu',
@@ -65,11 +69,12 @@ export const catastrophes: Catastrophe[] = [
       en: 'Zombie Flu',
     },
     description: {
-      ru: 'Новый грипп начинается с насморка, а заканчивается желанием укусить коллегу. Привиться никто не успел, потому что все были «немного заняты». Карантин продлится 2 года.',
-      sk: 'Nová chrípka začína nádchou a končí chuťou zahryznúť do kolegu. Nikto sa nestihol dať zaočkovať, lebo všetci boli „trochu zaneprázdnení“. Karanténa potrvá 2 roky.',
+      ru: 'Новый грипп начинается с насморка, а заканчивается желанием кого-нибудь укусить. С прививками не сложилось: у всех были «дела поважнее». Карантин продлится 2 года.',
+      sk: 'Nová chrípka začína nádchou a končí chuťou niekoho zahryznúť. S očkovaním to nevyšlo, lebo vždy bolo „niečo dôležitejšie“. Karanténa potrvá 2 roky.',
       en: 'A new flu starts with a runny nose and ends with an urge to bite a colleague. Nobody got vaccinated because everyone was "a bit busy". The quarantine will last 2 years.',
     },
     threats: ['threat-epidemic', 'threat-raiders', 'threat-isolation-madness'],
+    art: 'A giant handkerchief and thermometer in front of a pale sneezing crowd silhouette with open mouths.',
   },
   {
     id: 'cat-sun-hiccup',
@@ -84,6 +89,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'The Sun hiccupped a flare and every electronic device on the planet became a handsome brick. It is oven-hot outside and there is no signal anywhere. The Sun calms down in 1 year.',
     },
     threats: ['threat-blackout', 'threat-radio-silence', 'threat-dry-pipes'],
+    art: 'A cartoon sun with hiccupping flare bursts above a pile of dead phones turned into bricks.',
   },
   {
     id: 'cat-asteroid',
@@ -98,6 +104,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'The asteroid named by an online poll actually arrived. Dust has blotted out the sun and there will be no harvests. You stay below for 2 years and 6 months.',
     },
     threats: ['threat-hunger', 'threat-cold', 'threat-filter-breakdown'],
+    art: 'A giant asteroid with a party hat on a collision course over a tiny bunker hatch.',
   },
   {
     id: 'cat-mega-drought',
@@ -112,6 +119,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'It hasn\'t rained for eighteen months, the rivers are gone, and a bottle of water now costs a flat. Gangs roam a desert that used to be the suburbs. The clouds are due in 14 months.',
     },
     threats: ['threat-dry-pipes', 'threat-raiders', 'threat-food-poisoning'],
+    art: 'A cracked desert with a lone empty bottle and a cow skull beside a bone-dry fountain.',
   },
   {
     id: 'cat-chemical-cloud',
@@ -121,11 +129,12 @@ export const catastrophes: Catastrophe[] = [
       en: 'The Pink Cloud',
     },
     description: {
-      ru: 'На заводе косметики взорвался реактор, и над страной повисло облако с запахом клубничной жвачки. Каждый, кто его вдохнул, плачет и пишет стихи. Облако рассеется через 6 месяцев.',
+      ru: 'На заводе косметики взорвался реактор, и над страной повисло облако с запахом клубничной жвачки. Каждый, кто его вдыхает, плачет и пишет стихи. Облако рассеется через 6 месяцев.',
       sk: 'V kozmetickej fabrike vybuchol reaktor a nad krajinou visí mrak, ktorý vonia ako jahodová žuvačka. Každý, kto sa ho nadýchne, plače a píše básne. Mrak sa rozplynie o 6 mesiacov.',
       en: 'A reactor exploded at a cosmetics factory and a strawberry-bubblegum cloud now hangs over the country. Anyone who breathes it weeps and writes poetry. It clears in 6 months.',
     },
     threats: ['threat-filter-breakdown', 'threat-isolation-madness', 'threat-epidemic'],
+    art: 'A pink cloud shaped like bubblegum bubble drifting over a factory chimney, with a tear-streaked rose.',
   },
   {
     id: 'cat-supervolcano',
@@ -140,6 +149,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'The volcano every documentary joked about woke up. Ash lies knee-deep and lava flows down the old ring road. You can go up in 1 year and 8 months.',
     },
     threats: ['threat-filter-breakdown', 'threat-hunger', 'threat-lost-outside'],
+    art: 'An erupting volcano with lava streaming down a deserted ring road and ash piled knee-deep.',
   },
   {
     id: 'cat-giant-ants',
@@ -154,6 +164,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'After a fertiliser leak, ants grew to the size of ponies and founded a state. They consider humans aphids. The ant queen dies of old age in 9 months.',
     },
     threats: ['threat-raiders', 'threat-mutiny', 'threat-rats'],
+    art: 'A pony-sized ant wearing a tiny crown marching past a bunker hatch.',
   },
   {
     id: 'cat-sterility-wave',
@@ -168,6 +179,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'A strange signal from space has left almost everyone on the surface infertile. Down here, behind metres of concrete, there is still a chance. The signal fades in 4 years, and it matters who is left by then.',
     },
     threats: ['threat-extinction', 'threat-isolation-madness', 'threat-radio-silence'],
+    art: 'A radio dish beaming spiral waves at an empty row of baby shoes.',
   },
   {
     id: 'cat-rat-king',
@@ -182,6 +194,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'The subway rats surfaced with a crown and a list of demands. The city fell in a weekend, and all the supply chains with it. The rat empire will collapse from palace intrigue in 1 year.',
     },
     threats: ['threat-rats', 'threat-food-poisoning', 'threat-power-struggle'],
+    art: 'A rat in a crown seated on a throne made of subway tickets and cheese.',
   },
   {
     id: 'cat-magnetic-flip',
@@ -196,6 +209,7 @@ export const catastrophes: Catastrophe[] = [
       en: 'Earth\'s magnetic poles have swapped. Compasses lie, birds fly into walls and every satnav leads into a lake. Things settle in 7 months.',
     },
     threats: ['threat-lost-outside', 'threat-radio-silence', 'threat-blackout'],
+    art: 'A compass with its needle spinning wildly and a confused bird flying upside down.',
   },
   {
     id: 'cat-endless-party',
@@ -210,5 +224,6 @@ export const catastrophes: Catastrophe[] = [
       en: 'A virus in an energy drink made all of humanity dance non-stop. Music blares from every toaster; people collapse but keep dancing. The virus wears off in 5 months.',
     },
     threats: ['threat-epidemic', 'threat-power-struggle', 'threat-isolation-madness'],
+    art: 'A toaster blasting music notes while a pair of worn-out dancing shoes keeps tapping.',
   },
 ]

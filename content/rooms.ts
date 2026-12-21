@@ -9,6 +9,7 @@ export const rooms: Card[] = [
       en: 'A greenhouse with grow lights and one lonely cactus',
     },
     tags: ['food'],
+    art: 'A glass greenhouse interior with glowing grow lamps overhead and a single lonely cactus in a pot on an empty table.',
   },
   {
     id: 'room-infirmary',
@@ -18,6 +19,7 @@ export const rooms: Card[] = [
       en: 'An infirmary: a cot, a cabinet of bandages and a "Wash your hands" poster',
     },
     tags: ['medic'],
+    art: 'A bunker infirmary with a narrow cot, a cabinet stuffed with rolled bandages and a hand-washing poster on the wall.',
   },
   {
     id: 'room-workshop',
@@ -27,6 +29,7 @@ export const rooms: Card[] = [
       en: 'A workshop with a workbench, a vice and the smell of machine oil',
     },
     tags: ['craft', 'engineer'],
+    art: 'A cluttered workshop with a heavy workbench, a vice clamping a teapot and drips of oil on the concrete floor.',
   },
   {
     id: 'room-armory',
@@ -36,6 +39,7 @@ export const rooms: Card[] = [
       en: 'An armoury: two rifles, a crate of ammo and a sword from a fantasy shop',
     },
     tags: ['defense'],
+    art: 'A weapon room with two rifles on a rack, a crate of ammunition and a sparkly fantasy sword leaning crookedly in the corner.',
   },
   {
     id: 'room-radio',
@@ -45,6 +49,7 @@ export const rooms: Card[] = [
       en: 'A radio room with a console, headphones and a mug of coffee from 1991',
     },
     tags: ['comms'],
+    art: 'A cramped radio room with a knobby console, big headphones on a hook and an ancient coffee mug furred with mould.',
   },
   {
     id: 'room-water-tank',
@@ -54,6 +59,7 @@ export const rooms: Card[] = [
       en: 'A 10,000-litre water tank. Something floats in it, but never mind',
     },
     tags: ['water'],
+    art: 'A huge steel water tank with a ladder, a porthole window and a rubber duck and something unidentifiable floating inside.',
   },
   {
     id: 'room-generator',
@@ -63,6 +69,7 @@ export const rooms: Card[] = [
       en: 'A generator room: the diesel growls like an angry bear',
     },
     tags: ['power'],
+    art: 'A generator room with a roaring diesel engine, a bear-shaped shadow on the wall and thick pipes snaking overhead.',
   },
   {
     id: 'room-library',
@@ -72,6 +79,7 @@ export const rooms: Card[] = [
       en: 'A library: manuals, textbooks and the complete collection of romance novels',
     },
     tags: ['science', 'morale'],
+    art: 'A bunker library with tall shelves of manuals and textbooks and one overflowing shelf of heart-covered romance novels.',
   },
   {
     id: 'room-karaoke',
@@ -81,6 +89,7 @@ export const rooms: Card[] = [
       en: 'A soundproof karaoke booth. Praise be to soundproofing',
     },
     tags: ['morale'],
+    art: 'A small soundproofed karaoke booth lined with egg-carton foam, a microphone on a stand and a disco ball spinning.',
   },
   {
     id: 'room-mannequins',
@@ -90,6 +99,7 @@ export const rooms: Card[] = [
       en: 'A room full of mannequins. At night they stand slightly differently',
     },
     tags: ['chaos'],
+    art: 'A dim room full of shop mannequins in slightly different poses, some turned toward the door, one missing an arm.',
   },
   {
     id: 'room-lab',
@@ -99,6 +109,7 @@ export const rooms: Card[] = [
       en: 'A lab with test tubes, a centrifuge and a suspicious fridge',
     },
     tags: ['science'],
+    art: 'A laboratory bench with test tubes, a centrifuge and a mini fridge with a padlock and green glow seeping through.',
   },
   {
     id: 'room-pantry',
@@ -108,6 +119,7 @@ export const rooms: Card[] = [
       en: 'A pantry: tinned meat, buckwheat and condensed milk up to the ceiling',
     },
     tags: ['food'],
+    art: 'A pantry with shelves of tinned meat, sacks of buckwheat and towers of condensed milk cans stacked to the ceiling.',
   },
   {
     id: 'room-mushroom-farm',
@@ -117,6 +129,7 @@ export const rooms: Card[] = [
       en: 'A mushroom farm in a former toilet. The mushrooms are thriving',
     },
     tags: ['food', 'chaos'],
+    art: 'A tiled former bathroom with mushrooms sprouting from the toilet bowl, the sink and trays on the floor.',
   },
   {
     id: 'room-gym',
@@ -126,6 +139,7 @@ export const rooms: Card[] = [
       en: 'A gym with one dumbbell and a punchbag with the boss\'s face on it',
     },
     tags: ['defense', 'morale'],
+    art: 'A bare gym with one lonely dumbbell and a punchbag with a cartoon boss face drawn on it, covered in dents.',
   },
   {
     id: 'room-control-center',
@@ -135,6 +149,7 @@ export const rooms: Card[] = [
       en: 'A command post with a world map and a button best left untouched',
     },
     tags: ['leader', 'comms'],
+    art: 'A command post with a wall world map, pins on it and a big red button under a dusty glass cover.',
   },
   {
     id: 'room-water-recycler',
@@ -144,6 +159,7 @@ export const rooms: Card[] = [
       en: 'A water recycler. Don\'t ask where the water comes from',
     },
     tags: ['water', 'engineer'],
+    art: 'A tangle of tubes, tanks and gurgling pumps forming a water recycler, with one suspicious dripping hose into a bucket.',
   },
   {
     id: 'room-battery-vault',
@@ -153,6 +169,7 @@ export const rooms: Card[] = [
       en: 'A battery vault: rows of cells hum and give off heat like a stove',
     },
     tags: ['power'],
+    art: 'A vault with long rows of humming battery cells with glowing coils and a small kettle warming on top of them.',
   },
   {
     id: 'room-chapel',
@@ -162,6 +179,7 @@ export const rooms: Card[] = [
       en: 'A chapel for every religion at once, plus one atheist',
     },
     tags: ['morale'],
+    art: 'A tiny chapel with benches facing mixed symbols on the wall and one chair facing away, with a coffee mug on it.',
   },
   {
     id: 'room-isolation-ward',
@@ -171,6 +189,7 @@ export const rooms: Card[] = [
       en: 'An isolation ward with a sealed door and a little hatch for meals',
     },
     tags: ['medic', 'science'],
+    art: 'A tiny isolation room with a thick sealed round door, a little meal hatch and a lonely folding chair behind glass.',
   },
   {
     id: 'room-ball-pit',
@@ -180,5 +199,6 @@ export const rooms: Card[] = [
       en: 'A children\'s ball pit. Nobody has ever measured how deep it goes',
     },
     tags: ['chaos', 'morale'],
+    art: 'A children\'s ball pit full of colorful balls with a periscope, a flag and a lost shoe sticking out of it.',
   },
 ]

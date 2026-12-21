@@ -1,11 +1,13 @@
 import { z } from 'zod'
 import { TRAITS } from '../content/Card.ts'
+import { RoomSettingsPatchSchema } from './RoomSettings.ts'
 
 const trait = z.enum(TRAITS)
 const seat = z.string().min(1).max(64)
 
 /** What a phone may send. */
 export const ActionSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('configure'), settings: RoomSettingsPatchSchema }),
   z.object({ type: z.literal('start') }),
   z.object({ type: z.literal('reveal'), trait }),
   z.object({ type: z.literal('endTurn') }),

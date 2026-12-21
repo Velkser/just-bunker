@@ -1,19 +1,19 @@
 import { TRAITS, type Trait } from '../content/Card.ts'
 import { actionCard, eventCard } from '../content/decks.ts'
 import type { Action, ClientAction } from './Action.ts'
+import type { RoomSettings } from './RoomSettings.ts'
 import type { Rng } from './createRng.ts'
 import { dealGame } from './dealGame.ts'
 import { GameRuleError } from './GameRuleError.ts'
-import type { Game, GameState, Phase, Player, SeatId } from './GameState.ts'
-import { BUNKER_SEATS, MAX_PLAYERS, MIN_PLAYERS, ROUNDS } from './GameState.ts'
+import type { Game, GameState, Phase, Player, SeatId, VoteStakes } from './GameState.ts'
+import { MAX_PLAYERS, MIN_PLAYERS, ROUNDS, roomSettings } from './GameState.ts'
 import { resolveFinale } from './resolveFinale.ts'
 
 const SECOND = 1000
-const SPEECH_SECONDS = 60
-const DISCUSS_SECONDS = 120
 const VOTE_SECONDS = 60
 const DEFENCE_SECONDS = 30
 const LAST_WORD_SECONDS = 30
+const MARKS_TO_EXILE = 2
 const NAME_MAX = 24
 
 /**
@@ -24,6 +24,7 @@ export function applyAction(s: GameState, a: Action, actor: SeatId, now: number,
   const next = structuredClone(s)
 
   if (a.type === 'join') return join(next, actor, a.name)
+  if (a.type === 'configure') return configure(next, actor, a.settings)
   if (a.type === 'start') return start(next, actor, now, rng)
 
   const game = next.game
@@ -31,6 +32,7 @@ export function applyAction(s: GameState, a: Action, actor: SeatId, now: number,
   const turn = new Turn(game, now, rng)
 
   if (a.type === 'setEpilogue') {
+    if (!game.settings.epilogue) throw new GameRuleError('epilogue-off')
     if (game.phase.kind !== 'finale') throw new GameRuleError('not-finale')
     game.phase = { kind: 'over', result: game.phase.result, epilogue: a.text }
     return next
@@ -47,6 +49,7 @@ export function applyAction(s: GameState, a: Action, actor: SeatId, now: number,
     case 'skip':
       if (actor !== next.hostId) throw new GameRuleError('host-only')
       if (!('deadline' in game.phase)) throw new GameRuleError('nothing-to-skip')
+      if (game.phase.kind === 'vote' && turn.votesPending(game.phase)) throw new GameRuleError('votes-pending')
       turn.advance()
       break
     case 'reveal':
@@ -79,11 +82,20 @@ function join(s: GameState, seat: SeatId, rawName: string): GameState {
   return s
 }
 
+function configure(s: GameState, actor: SeatId, settings: Partial<RoomSettings>): GameState {
+  if (s.game) throw new GameRuleError('already-started')
+  if (actor !== s.hostId) throw new GameRuleError('host-only')
+  s.chosen = { ...s.chosen, ...settings }
+  return s
+}
+
 function start(s: GameState, actor: SeatId, now: number, rng: Rng): GameState {
   if (s.game) throw new GameRuleError('already-started')
   if (actor !== s.hostId) throw new GameRuleError('host-only')
   if (s.seats.length < MIN_PLAYERS) throw new GameRuleError('too-few-players')
-  const game: Game = { ...dealGame(s.seats, rng), round: 0, phase: { kind: 'discuss', deadline: now } }
+  const settings = roomSettings(s)
+  if (settings.seats >= s.seats.length) throw new GameRuleError('too-many-seats')
+  const game: Game = { ...dealGame(s.seats, settings, rng), round: 0, phase: { kind: 'discuss', deadline: now } }
   s.game = game
   new Turn(game, now, rng).startRound(1)
   return s
@@ -132,7 +144,7 @@ class Turn {
   }
 
   private giveTurn(speaker: SeatId) {
-    const seconds = this.event.kind === 'speechSeconds' ? this.event.seconds : SPEECH_SECONDS
+    const seconds = this.event.kind === 'speechSeconds' ? this.event.seconds : this.game.settings.speechSeconds
     this.game.phase = { kind: 'reveal', speaker, hasRevealed: false, deadline: this.seconds(seconds) }
   }
 
@@ -175,7 +187,7 @@ class Turn {
       this.giveTurn(next.id)
       return
     }
-    const seconds = this.event.kind === 'discussSeconds' ? this.event.seconds : DISCUSS_SECONDS
+    const seconds = this.event.kind === 'discussSeconds' ? this.event.seconds : this.game.settings.discussSeconds
     this.game.phase = { kind: 'discuss', deadline: this.seconds(seconds) }
   }
 
@@ -200,7 +212,7 @@ class Turn {
         this.resolveVote(phase)
         return
       case 'tiebreak':
-        this.startVote(phase.candidates, 2)
+        this.startVote(phase.candidates, 2, phase.stakes)
         return
       case 'exile':
         this.afterRound()
@@ -213,9 +225,9 @@ class Turn {
 
   // Voting
 
-  /** How many players must be out by the end of a round: half after round 2, all after round 4. */
+  /** `single` mode: how many players must be out by the end of a round, half after round 2, all after round 4. */
   private exilesDue(round: number) {
-    const needed = this.game.players.length - BUNKER_SEATS
+    const needed = this.game.players.length - this.game.settings.seats
     if (round < 2) return 0
     if (round < 4) return Math.ceil(needed / 2)
     return needed
@@ -226,8 +238,42 @@ class Turn {
   }
 
   private afterRound() {
-    if (this.exiledCount < this.exilesDue(this.game.round)) this.startVote(this.alive.map(player => player.id), 1)
+    const game = this.game
+    if (game.settings.exile === 'single') {
+      if (this.exiledCount < this.exilesDue(game.round)) this.startVote(this.alive.map(player => player.id), 1, 'exile')
+      else this.nextRoundOrFinale()
+      return
+    }
+    if (this.alive.length <= game.settings.seats) this.nextRoundOrFinale()
+    else if (game.round >= 2 && game.markVoteRound < game.round) {
+      game.markVoteRound = game.round
+      const candidates = this.alive.map(player => player.id).filter(id => !game.immune.includes(id))
+      this.startVote(candidates, 1, 'mark')
+    } else if (game.round === ROUNDS) this.cut()
     else this.nextRoundOrFinale()
+  }
+
+  /** After the last round, too many are left: the most marked leave first, a tie among them is voted on. */
+  private cut() {
+    const excess = this.alive.length - this.game.settings.seats
+    const most = Math.max(...this.alive.map(player => player.marks))
+    const group = this.alive.filter(player => player.marks === most)
+    if (group.length > excess) {
+      this.startVote(group.map(player => player.id), 1, 'exile')
+      return
+    }
+    this.game.votes.push({
+      round: this.game.round,
+      attempt: 1,
+      ballots: {},
+      doubled: [],
+      tally: {},
+      exiled: group[0]!.id,
+      marked: null,
+      byLot: false,
+    })
+    this.game.immune = []
+    this.exile(group[0]!)
   }
 
   private nextRoundOrFinale() {
@@ -235,18 +281,25 @@ class Turn {
       this.startRound(this.game.round + 1)
       return
     }
-    this.game.phase = { kind: 'finale', result: resolveFinale(this.game) }
+    const result = resolveFinale(this.game)
+    this.game.phase = this.game.settings.epilogue ? { kind: 'finale', result } : { kind: 'over', result, epilogue: null }
   }
 
-  private startVote(candidates: SeatId[], attempt: 1 | 2) {
+  private startVote(candidates: SeatId[], attempt: 1 | 2, stakes: VoteStakes) {
     this.game.phase = {
       kind: 'vote',
       candidates,
       ballots: {},
       doubled: [],
       attempt,
+      stakes,
       deadline: this.seconds(VOTE_SECONDS),
     }
+  }
+
+  /** Someone who is able to vote has not yet. */
+  votesPending(phase: Extract<Phase, { kind: 'vote' }>) {
+    return this.game.players.some(player => phase.ballots[player.id] === undefined && canVote(player, phase))
   }
 
   vote(me: Player, target: SeatId) {
@@ -255,10 +308,10 @@ class Turn {
     if (target === me.id) throw new GameRuleError('no-self-vote')
     if (!phase.candidates.includes(target)) throw new GameRuleError('not-a-candidate')
     phase.ballots[me.id] = target
-    const everyoneVoted = this.game.players.every(player => phase.ballots[player.id] !== undefined || !canVote(player, phase))
-    if (everyoneVoted) this.resolveVote(phase)
+    if (!this.votesPending(phase)) this.resolveVote(phase)
   }
 
+  /** Ballots that are missing count as abstentions. */
   private resolveVote(phase: Extract<Phase, { kind: 'vote' }>) {
     const tally: Record<SeatId, number> = Object.fromEntries(phase.candidates.map(id => [id, 0]))
     for (const [voter, target] of Object.entries(phase.ballots)) {
@@ -269,14 +322,30 @@ class Turn {
     const record = { round: this.game.round, attempt: phase.attempt, ballots: phase.ballots, doubled: phase.doubled, tally }
 
     if (leaders.length > 1 && phase.attempt === 1) {
-      this.game.votes.push({ ...record, exiled: null, byLot: false })
-      this.game.phase = { kind: 'tiebreak', candidates: leaders, deadline: this.seconds(DEFENCE_SECONDS * leaders.length) }
+      this.game.votes.push({ ...record, exiled: null, marked: null, byLot: false })
+      this.game.phase = {
+        kind: 'tiebreak',
+        candidates: leaders,
+        stakes: phase.stakes,
+        deadline: this.seconds(DEFENCE_SECONDS * leaders.length),
+      }
       return
     }
     const byLot = leaders.length > 1
-    const exiled = byLot ? this.rng.pick(leaders) : leaders[0]!
-    this.game.votes.push({ ...record, exiled, byLot })
-    this.exile(this.player(exiled))
+    const loser = this.player(byLot ? this.rng.pick(leaders) : leaders[0]!)
+
+    if (phase.stakes === 'exile') {
+      this.game.votes.push({ ...record, exiled: loser.id, marked: null, byLot })
+      this.game.immune = []
+      this.exile(loser)
+      return
+    }
+    loser.marks++
+    const out = loser.marks >= MARKS_TO_EXILE
+    this.game.votes.push({ ...record, exiled: out ? loser.id : null, marked: loser.id, byLot })
+    this.game.immune = out ? [] : [loser.id]
+    if (out) this.exile(loser)
+    else this.afterRound()
   }
 
   private exile(player: Player) {
@@ -335,6 +404,7 @@ class Turn {
           doubled: [],
           tally: {},
           exiled: null,
+          marked: null,
           byLot: false,
         })
         this.nextRoundOrFinale()

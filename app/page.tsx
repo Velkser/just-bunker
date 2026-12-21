@@ -1,5 +1,6 @@
+import { readTheme } from '../theme/readTheme.ts'
 import { HomeScreen } from '../ui/HomeScreen.tsx'
 
-export default function HomePage() {
-  return <HomeScreen />
+export default async function HomePage() {
+  return <HomeScreen theme={await readTheme()} />
 }
