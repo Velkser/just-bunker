@@ -154,28 +154,47 @@ function SpotCard({ trait, id, fallback }: { trait?: Trait; id?: string; fallbac
 export function DiscussScene({ game, phase, clockOffset }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'discuss' }> }) {
   const t = useTranslations()
   const { left } = useCountdown(phase.deadline, clockOffset)
+  const text = useText()
   const n = game.players.length
+  // Text first, so every open card reads from across the room at any table size: a small picture, its category, its whole line.
   const cols = n <= 4 ? 2 : n <= 6 ? 3 : 4
-  const cellW = (1792 - (cols - 1) * 24) / cols
+  const size = n <= 4 ? 26 : n <= 6 ? 22 : 17
+  const big = n <= 6
   return (
     <div className="absolute inset-0 flex flex-col gap-[16px]">
       <div className="flex justify-between items-end">
-        <h2 className="display text-[96px]">{t('scene.discussTitle')}</h2>
-        <p className={`mono text-[96px] leading-[1] ${left <= 10 ? 'text-accent' : ''}`} role="timer">
+        <h2 className={`display ${big ? 'text-[96px]' : 'text-[64px]'}`}>{t('scene.discussTitle')}</h2>
+        <p className={`mono ${big ? 'text-[96px]' : 'text-[64px]'} leading-[1] ${left <= 10 ? 'text-accent' : ''}`} role="timer">
           {clock(left)}
         </p>
       </div>
-      <div className="grid gap-x-[24px] gap-y-[16px] content-start" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
+      <div className={`grid min-h-0 flex-1 gap-x-[32px] ${big ? 'gap-y-[24px]' : 'gap-y-[12px]'} content-start`} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
         {game.players.map((player, index) => {
-          const count = Math.max(openTraits(player).length, 1)
-          const w = Math.min(168, Math.floor((cellW - (count - 1) * 8) / count))
+          const open = openTraits(player)
           return (
-            <section key={player.id} className="grid gap-[8px] min-w-0" style={{ opacity: isOut(player) ? 0.6 : 1 }}>
+            <section key={player.id} className="grid gap-[10px] min-w-0 content-start" style={{ opacity: isOut(player) ? 0.6 : 1 }}>
               <div className="flex items-center gap-[16px] min-w-0">
                 <NameTag player={player} number={index + 1} immune={game.immune.includes(player.id)} stamp />
-                <span className="text-[24px] text-muted shrink-0">{t('scene.closedCount', { count: 6 - openTraits(player).length })}</span>
+                <span className="text-[22px] text-muted shrink-0">{t('scene.closedCount', { count: 6 - open.length })}</span>
               </div>
-              <CardRow player={player} w={w} closed={false} />
+              <ul className={`m-0 grid list-none p-0 ${big ? 'gap-[8px]' : 'gap-[4px]'}`}>
+                {open.map(trait => {
+                  const id = player.open[trait]!
+                  return (
+                    <li key={trait} className="flex items-start gap-[12px] min-w-0">
+                      <Card deck={trait} id={id} size="mini" width={`${Math.round(size * 2.2)}px`} />
+                      <div className="min-w-0">
+                        <p className="label m-0 text-muted" style={{ fontSize: Math.round(size * 0.6) }}>
+                          {t(`deck.${trait}`)}
+                        </p>
+                        <p className="m-0 font-600" style={{ fontSize: size, lineHeight: 1.2 }}>
+                          {text(cardContent({ deck: trait, id }).title)}
+                        </p>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
             </section>
           )
         })}

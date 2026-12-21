@@ -152,7 +152,9 @@ class Turn {
 
   private giveTurn(speaker: SeatId) {
     const seconds = this.event.kind === 'speechSeconds' ? this.event.seconds : this.game.settings.speechSeconds
-    this.game.phase = { kind: 'reveal', speaker, hasRevealed: false, deadline: this.seconds(seconds) }
+    // The radio already opened a card for everyone this round: that was this round's reveal, the turn is for talking.
+    const radioOpened = this.event.kind === 'randomReveal' || this.event.kind === 'revealTrait'
+    this.game.phase = { kind: 'reveal', speaker, hasRevealed: radioOpened, deadline: this.seconds(seconds) }
   }
 
   private nextSpeaker(after: SeatId) {

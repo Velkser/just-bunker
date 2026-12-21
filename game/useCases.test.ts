@@ -906,3 +906,18 @@ describe('9. lobby and host', () => {
     expect(lobby(5).hostId).toBe('s0')
   })
 })
+
+describe('radio events that open cards', () => {
+  const opens = (id: string) => ['randomReveal', 'revealTrait'].includes(events.find(event => event.id === id)!.effect.kind)
+
+  test('exactly one per game, never in round 1', async () => {
+    const { dealGame } = await import('./dealGame.ts')
+    const { defaultSettings } = await import('./RoomSettings.ts')
+    for (let seed = 0; seed < 200; seed++) {
+      const seats = ['a', 'b', 'c', 'd', 'e'].map(id => ({ id, name: id }))
+      const dealt = dealGame(seats, defaultSettings(5), createRng(`events-${seed}`)).events
+      expect(dealt.filter(opens)).toHaveLength(1)
+      expect(opens(dealt[0]!)).toBe(false)
+    }
+  })
+})
