@@ -75,7 +75,7 @@ export function NowBar({ view, game, room, rule, onReveal, onVote }: Props) {
           <p className="display m-0 text-[22px] leading-[1.1]" aria-live="polite">
             {text}
           </p>
-          {deadline !== null && <Timer deadline={deadline} clockOffset={room.clockOffset} onExpire={room.tick} warn={warn} className="text-[20px]" />}
+          {deadline !== null && <Timer deadline={deadline} clockOffset={room.clockOffset} warn={warn} className="text-[20px]" />}
         </div>
         {action ? (
           <div className="grid w-[40vw] max-w-[180px] gap-2">

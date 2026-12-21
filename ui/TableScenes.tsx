@@ -57,7 +57,7 @@ export function LobbyScene({ code, view }: { code: string; view: View }) {
             </li>
           ))}
         </ol>
-        <p className="text-[32px] text-muted">{t('scene.need', { min: MIN_PLAYERS })}</p>
+        <p className="text-[32px] text-muted">{free > 0 ? t('scene.need', { min: MIN_PLAYERS }) : t('lobby.waitHost')}</p>
         <ul className="flex flex-wrap gap-[12px]">
           {chips.map(chip => (
             <li key={chip} className="tsticker">
@@ -76,8 +76,7 @@ export function RevealScene({
   phase,
   recent,
   clockOffset,
-  onExpire,
-}: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'reveal' }>; recent: { seat: string; trait: Trait } | null; onExpire: () => void }) {
+}: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'reveal' }>; recent: { seat: string; trait: Trait } | null }) {
   const t = useTranslations()
   const text = useText()
   const speaker = game.players.find(player => player.id === phase.speaker)!
@@ -86,7 +85,7 @@ export function RevealScene({
   const id = shown ? speaker.open[shown] : undefined
   const closed = TRAITS.filter(trait => !speaker.open[trait])
   const waitingDeck = game.round === 1 ? 'profession' : (closed[0] ?? 'fact')
-  const { left } = useCountdown(phase.deadline, clockOffset, onExpire)
+  const { left } = useCountdown(phase.deadline, clockOffset)
   const content = shown && id ? cardContent({ deck: shown, id }) : null
 
   return (
@@ -152,9 +151,9 @@ function SpotCard({ trait, id, fallback }: { trait?: Trait; id?: string; fallbac
 }
 
 /** Free talk: every player's open cards at a size that fits the table. */
-export function DiscussScene({ game, phase, clockOffset, onExpire }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'discuss' }>; onExpire: () => void }) {
+export function DiscussScene({ game, phase, clockOffset }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'discuss' }> }) {
   const t = useTranslations()
-  const { left } = useCountdown(phase.deadline, clockOffset, onExpire)
+  const { left } = useCountdown(phase.deadline, clockOffset)
   const n = game.players.length
   const cols = n <= 4 ? 2 : n <= 6 ? 3 : 4
   const cellW = (1792 - (cols - 1) * 24) / cols
@@ -186,9 +185,9 @@ export function DiscussScene({ game, phase, clockOffset, onExpire }: Clock & { g
 }
 
 /** A secret vote in progress: a token per player that is stamped when their vote arrives, never for whom. */
-export function VoteScene({ game, phase, clockOffset, onExpire }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'vote' }>; onExpire: () => void }) {
+export function VoteScene({ game, phase, clockOffset }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'vote' }> }) {
   const t = useTranslations()
-  const { left } = useCountdown(phase.deadline, clockOffset, onExpire)
+  const { left } = useCountdown(phase.deadline, clockOffset)
   return (
     <div className="absolute inset-0 flex flex-col justify-between">
       <div className="flex justify-between items-start gap-[32px]">
@@ -225,9 +224,9 @@ export function VoteScene({ game, phase, clockOffset, onExpire }: Clock & { game
 }
 
 /** A tie goes to speeches in the defence of those tied. */
-export function TiebreakScene({ game, phase, clockOffset, onExpire }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'tiebreak' }>; onExpire: () => void }) {
+export function TiebreakScene({ game, phase, clockOffset }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'tiebreak' }> }) {
   const t = useTranslations()
-  const { left } = useCountdown(phase.deadline, clockOffset, onExpire)
+  const { left } = useCountdown(phase.deadline, clockOffset)
   return (
     <div className="absolute inset-0 flex flex-col justify-between">
       <h2 className="display text-[240px] leading-[0.9]">{t('scene.tieTitle')}</h2>
@@ -248,9 +247,9 @@ export function TiebreakScene({ game, phase, clockOffset, onExpire }: Clock & { 
 }
 
 /** The verdict: a red ground, the stamp pressed across it, then it dims to the file of the one who is out. */
-export function ExileScene({ game, phase, clockOffset, onExpire }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'exile' }>; onExpire: () => void }) {
+export function ExileScene({ game, phase, clockOffset }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'exile' }> }) {
   const t = useTranslations()
-  const { left } = useCountdown(phase.deadline, clockOffset, onExpire)
+  const { left } = useCountdown(phase.deadline, clockOffset)
   const index = game.players.findIndex(player => player.id === phase.seat)
   const target = game.players[index] as PlayerView
   const redInk = { '--accent': '#17140e', '--stamp-ink': '#17140e' } as CSSProperties

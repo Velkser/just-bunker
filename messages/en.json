@@ -43,7 +43,9 @@
     "too-many-seats": "There must be fewer bunker seats than players.",
     "votes-pending": "Not everyone has voted: wait for them or the timer.",
     "epilogue-off": "The host switched the story off.",
-    "realtime-failed": "Connection lost. Reload the page."
+    "realtime-failed": "Connection lost. Reload the page.",
+    "offline": "No connection. It all updates by itself once you are back online.",
+    "epilogue-failed": "The story could not be written. Try again."
   },
   "join": {
     "started": "The game is on. You can watch the table.",

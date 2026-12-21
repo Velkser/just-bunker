@@ -129,9 +129,8 @@ export function WillFlow({ view, game, phase, room }: { view: View; game: GameVi
             {rows(setPerson, person)}
             <HoldBlock
               disabled={!person || room.busy}
-              onConfirm={() => {
-                void room.act({ type: 'will', will: { kind: 'give', card: card!, to: person! } })
-                setStep('done')
+              onConfirm={async () => {
+                if (await room.act({ type: 'will', will: { kind: 'give', card: card!, to: person! } })) setStep('done')
               }}
             >
               {t('confirmGive')}
@@ -164,9 +163,8 @@ export function WillFlow({ view, game, phase, room }: { view: View; game: GameVi
             </div>
             <HoldBlock
               disabled={!trait || room.busy}
-              onConfirm={() => {
-                void room.act({ type: 'will', will: { kind: 'knock', target: person!, trait: trait! } })
-                setStep('done')
+              onConfirm={async () => {
+                if (await room.act({ type: 'will', will: { kind: 'knock', target: person!, trait: trait! } })) setStep('done')
               }}
             >
               {t('confirmKnock')}

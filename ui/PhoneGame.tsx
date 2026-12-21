@@ -52,6 +52,12 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
   const [radioOpen, setRadioOpen] = useState(true)
   usePhoneBuzz(view, game)
 
+  // A ballot left open must not pop up again for the next vote.
+  const phaseKind = game.phase.kind
+  useEffect(() => {
+    if (phaseKind !== 'vote') setVoting(false)
+  }, [phaseKind])
+
   const phase = game.phase
   const rule = revealRule(view, game)
   const event = eventCard(game.event)

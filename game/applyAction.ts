@@ -321,7 +321,9 @@ class Turn {
     const leaders = phase.candidates.filter(id => tally[id] === top)
     const record = { round: this.game.round, attempt: phase.attempt, ballots: phase.ballots, doubled: phase.doubled, tally }
 
-    if (leaders.length > 1 && phase.attempt === 1) {
+    // Nobody voted at all (everyone asleep or the table walked away): a revote would change nothing, so the lot decides at once.
+    const nobodyVoted = Object.keys(phase.ballots).length === 0
+    if (leaders.length > 1 && phase.attempt === 1 && !nobodyVoted) {
       this.game.votes.push({ ...record, exiled: null, marked: null, byLot: false })
       this.game.phase = {
         kind: 'tiebreak',
@@ -357,6 +359,7 @@ class Turn {
   will(me: Player, will: Will) {
     const phase = this.game.phase
     if (phase.kind !== 'exile' || phase.seat !== me.id) throw new GameRuleError('not-your-will')
+    if (this.now >= phase.deadline) throw new GameRuleError('too-late')
     if (phase.willDone) throw new GameRuleError('will-done')
 
     if (will.kind === 'give') {

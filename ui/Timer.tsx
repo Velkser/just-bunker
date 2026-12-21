@@ -3,12 +3,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { buzz, BUZZ } from './haptics.ts'
 
-const RETRY_MS = 4000
-
-/** Counts down to a server deadline; once it passes, calls onExpire (again every few seconds until the phase moves on). */
-export function useCountdown(deadline: number, clockOffset: number, onExpire?: () => void, warn = false) {
+/** Counts down to a server deadline. Moving the game on after it is the room view's job (useRoomView), not the clock's. */
+export function useCountdown(deadline: number, clockOffset: number, warn = false) {
   const [now, setNow] = useState(() => Date.now() + clockOffset)
-  const lastCall = useRef(0)
   const first = useRef({ deadline, left: 0 })
 
   useEffect(() => {
@@ -20,13 +17,6 @@ export function useCountdown(deadline: number, clockOffset: number, onExpire?: (
   // The length of this countdown is what was left when it was first seen: the bar shrinks from there.
   if (first.current.deadline !== deadline || first.current.left === 0) first.current = { deadline, left }
   const total = Math.max(first.current.left, 1)
-
-  useEffect(() => {
-    if (left > 0 || !onExpire) return
-    if (Date.now() - lastCall.current < RETRY_MS) return
-    lastCall.current = Date.now()
-    onExpire()
-  }, [left, onExpire, now])
 
   useEffect(() => {
     if (warn && left === 10) buzz(BUZZ.tenLeft)
@@ -41,17 +31,15 @@ export const clock = (left: number) => `${Math.floor(left / 60)}:${String(left %
 export function Timer({
   deadline,
   clockOffset,
-  onExpire,
   warn,
   className = '',
 }: {
   deadline: number
   clockOffset: number
-  onExpire?: () => void
   warn?: boolean
   className?: string
 }) {
-  const { left } = useCountdown(deadline, clockOffset, onExpire, warn)
+  const { left } = useCountdown(deadline, clockOffset, warn)
   return (
     <span className={`mono ${left <= 10 ? 'text-accent' : ''} ${className}`} role="timer">
       {clock(left)}

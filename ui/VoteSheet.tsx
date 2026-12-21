@@ -72,9 +72,8 @@ export function VoteSheet({ open, onClose, view, game, phase, room }: { open: bo
           <HoldBlock
             disabled={room.busy}
             hint={t('holdHint')}
-            onConfirm={() => {
-              void room.act({ type: 'vote', target: choice! })
-              setStep('done')
+            onConfirm={async () => {
+              if (await room.act({ type: 'vote', target: choice! })) setStep('done')
             }}
           >
             {t('hold')}

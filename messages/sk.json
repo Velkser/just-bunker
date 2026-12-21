@@ -43,7 +43,9 @@
     "too-many-seats": "Miest v bunkri musí byť menej ako hráčov.",
     "votes-pending": "Nehlasovali všetci: počkaj na nich alebo na časovač.",
     "epilogue-off": "Vedúci vypol príbeh.",
-    "realtime-failed": "Spojenie sa stratilo. Obnov stránku."
+    "realtime-failed": "Spojenie sa stratilo. Obnov stránku.",
+    "offline": "Bez siete. Keď sa spojenie vráti, všetko sa obnoví samo.",
+    "epilogue-failed": "Príbeh sa nepodarilo napísať. Skús to znova."
   },
   "join": {
     "started": "Hra už beží. Môžeš sledovať stôl.",

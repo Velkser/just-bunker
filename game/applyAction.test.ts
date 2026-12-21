@@ -318,6 +318,7 @@ describe('viewFor', () => {
     for (let i = 0; i < 30; i++) {
       const bot = createRng(`leak-${i}`)
       let s = applyAction(lobby(5, `leak-${i}`), { type: 'start' }, 's0', 0, createRng(`leak-${i}`))
+      let now = 0
       for (let step = 0; step < 60; step++) {
         const game = s.game!
         if (game.phase.kind === 'finale') break
@@ -340,7 +341,8 @@ describe('viewFor', () => {
         }
         const move = botMove(s, bot)
         if (!move) break
-        s = applyAction(s, move[1], move[0], HOUR * (step + 1), createRng(`leak-${i}-${step}`))
+        if (move[1].type === 'tick') now += HOUR
+        s = applyAction(s, move[1], move[0], now, createRng(`leak-${i}-${step}`))
       }
     }
   })

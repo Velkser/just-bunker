@@ -15,7 +15,7 @@ import { useErrorText } from './useErrorText.ts'
 export function TableScreen({ code }: { code: string }) {
   const t = useTranslations()
   const errorText = useErrorText()
-  const { view, error, clockOffset, tick } = useRoomView(code, true)
+  const { view, error, clockOffset } = useRoomView(code, true)
   const recent = useNewlyOpened(view?.game ?? null)
   const reveal = useVoteReveal(view?.game ?? null)
 
@@ -26,7 +26,7 @@ export function TableScreen({ code }: { code: string }) {
       {view && !view.game && <LobbyScene code={code} view={view} />}
       {view?.game && (
         <TableFrame code={code} game={view.game}>
-          <Scene game={view.game} clockOffset={clockOffset} onExpire={tick} recent={recent} reveal={reveal} />
+          <Scene game={view.game} clockOffset={clockOffset} recent={recent} reveal={reveal} />
         </TableFrame>
       )}
     </TableStage>
@@ -36,19 +36,17 @@ export function TableScreen({ code }: { code: string }) {
 function Scene({
   game,
   clockOffset,
-  onExpire,
   recent,
   reveal,
 }: {
   game: GameView
   clockOffset: number
-  onExpire: () => void
   recent: ReturnType<typeof useNewlyOpened>
   reveal: ReturnType<typeof useVoteReveal>
 }) {
   const phase = game.phase
   if (reveal && phase.kind !== 'finale' && phase.kind !== 'over') return <VoteRevealScene record={reveal} game={game} />
-  const common = { game, clockOffset, onExpire }
+  const common = { game, clockOffset }
   switch (phase.kind) {
     case 'reveal':
       return <RevealScene {...common} phase={phase} recent={recent} />
