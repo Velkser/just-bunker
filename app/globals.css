@@ -285,21 +285,23 @@ body {
 }
 .card[data-size='hand'] {
   --w: 148px;
+}
+/* The player's own hand is for reading: the card grows to show the whole picture and the whole line. */
+.card.card-read {
   --t: 16px;
   --tab: 10px;
-  /* The hand is for reading: the whole picture and the whole line, so the card grows to its text. */
   aspect-ratio: auto;
 }
-.card[data-size='hand'] .card-slab {
+.card.card-read .card-slab {
   flex: 1 0 auto;
   padding-top: calc(var(--tab) + 8px);
   padding-bottom: 10px;
 }
-.card[data-size='hand'] .card-title {
+.card.card-read .card-title {
   font: 600 var(--t) / 1.25 var(--font-onest), system-ui, sans-serif;
   display: block;
 }
-.card[data-size='hand'] .card-tab {
+.card.card-read .card-tab {
   letter-spacing: 0.03em;
   max-width: calc(100% - 16px);
   overflow: hidden;
