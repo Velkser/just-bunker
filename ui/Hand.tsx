@@ -29,7 +29,7 @@ export function Hand({ game, code, onPick }: { game: GameView; code: string; onP
   const items: { key: string; picked: Picked; open?: boolean; spent?: boolean; label: string }[] = [
     ...TRAITS.map(trait => ({ key: trait, picked: { deck: trait, id: mine.character[trait], trait } satisfies Picked, open: mine.revealed.includes(trait), label: t(`trait.${trait}`) })),
     ...mine.actions.map(action => ({ key: action.id, picked: { deck: 'action', id: action.id } satisfies Picked, spent: action.used, label: t('hand.action') })),
-    { key: 'goal', picked: { deck: 'goal', id: mine.goal } satisfies Picked, label: t('hand.goal') },
+    ...(mine.goal ? [{ key: 'goal', picked: { deck: 'goal', id: mine.goal } satisfies Picked, label: t('hand.goal') }] : []),
   ]
   const gaps = new Set(['fact', mine.actions.at(-1)?.id])
 

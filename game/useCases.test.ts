@@ -195,12 +195,12 @@ describe('2. every timed phase advances on its deadline when nobody acts', () =>
     expect(act(s, { type: 'tick' }, 's0', deadlineOf(s)).game).not.toEqual(s.game)
   })
 
-  test('round one: everyone has sex and age open at the start and a silent speaker just times out of the turn', () => {
+  test('round one: everyone has the profession open at the start and a silent speaker just times out of the turn', () => {
     const s = started()
     const speaker = (s.game!.phase as { speaker: SeatId }).speaker
-    for (const player of s.game!.players) expect(player.revealed).toEqual(['biology'])
+    for (const player of s.game!.players) expect(player.revealed).toEqual(['profession'])
     const next = tick(s)
-    expect(handOf(next, speaker).revealed).toEqual(['biology'])
+    expect(handOf(next, speaker).revealed).toEqual(['profession'])
     expect((next.game!.phase as { speaker: SeatId }).speaker).not.toBe(speaker)
   })
 
@@ -730,7 +730,7 @@ describe('6. events', () => {
     expect(timedOut.game!.phase).toMatchObject({ hasRevealed: true })
     expect((timedOut.game!.phase as { speaker: SeatId }).speaker).toBe(speaker)
     expect(timedOut.game!.log.filter(entry => entry.kind === 'reveal')).toMatchObject([{ kind: 'reveal', round: 2, seat: speaker, cause: 'timeout' }])
-    const chosen = act(first, { type: 'reveal', trait: 'profession' }, speaker)
+    const chosen = act(first, { type: 'reveal', trait: 'health' }, speaker)
     expect(chosen.game!.log.filter(entry => entry.kind === 'reveal')).toEqual([])
   })
 })
@@ -838,7 +838,7 @@ describe('8. viewFor never leaks', () => {
             if (player.id === seat) continue
             if (!decided) {
               for (const trait of TRAITS) if (!player.revealed.includes(trait)) expect(publicText).not.toContain(`"${player.character[trait]}"`)
-              expect(publicText).not.toContain(player.goal)
+              expect(publicText).not.toContain(player.goal!)
             }
             // another player's unplayed cards are never listed
             for (const action of player.actions) {
@@ -932,5 +932,70 @@ describe('radio events that open cards', () => {
       expect(dealt.filter(opens)).toHaveLength(1)
       expect(opens(dealt[0]!)).toBe(false)
     }
+  })
+})
+
+describe('room settings goals and will', () => {
+  const finaleOf = (chosen: Partial<RoomSettings>, exiled: number) => {
+    const game = structuredClone(started(6, chosen, 'gw').game!)
+    game.round = 5
+    for (let i = 0; i < exiled; i++) game.players[5 - i]!.exiledInRound = 3
+    return game
+  }
+
+  test('round 1 opens the profession for everyone, in the log too', () => {
+    const game = started().game!
+    for (const player of game.players) expect(player.revealed).toEqual(['profession'])
+    expect(game.log.filter(entry => entry.kind === 'reveal' && entry.cause === 'round1').every(entry => entry.kind === 'reveal' && entry.trait === 'profession')).toBe(true)
+  })
+
+  test('a room dealt before the settings existed reads both as on', () => {
+    const s = started()
+    const old = structuredClone(s)
+    delete (old.game!.settings as Partial<RoomSettings>).goals
+    delete (old.game!.settings as Partial<RoomSettings>).will
+    expect(viewFor(old, 's0', 0).settings).toMatchObject({ goals: true, will: true })
+    expect(act(old, { type: 'tick' }, 's0', deadlineOf(old)).game!.settings).toMatchObject({ goals: true, will: true })
+  })
+
+  test('goals off: none dealt or shown, no points beyond the seat, survivors win together or nobody', () => {
+    const s = started(5, { goals: false })
+    for (const player of s.game!.players) expect(player.goal).toBeNull()
+    for (const seat of ['s0', 'table'] as const) {
+      const view = viewFor(s, seat, 0)
+      expect(view.game!.mine?.goal ?? null).toBeNull()
+      expect(view.game!.players.every(player => player.goal === null)).toBe(true)
+    }
+    for (let i = 0; i < 20; i++) {
+      const game = finaleOf({ goals: false }, 3)
+      game.events[2] = events.find(event => event.effect.kind === 'exileBonus')!.id
+      const result = resolveFinale(game)
+      for (const score of result.scores) expect(score).toMatchObject({ goalMet: false, goalPoints: 0, eventBonus: 0 })
+      const survivors = game.players.filter(player => player.exiledInRound === null).map(player => player.id)
+      expect(result.winners).toEqual(result.bunkerSurvives ? survivors : [])
+    }
+  })
+
+  test('goals off and the bunker falls: nobody wins', () => {
+    const game = finaleOf({ goals: false }, 3)
+    game.rooms = []
+    for (const player of game.players) player.exiledInRound = 3
+    expect(resolveFinale(game)).toMatchObject({ bunkerSurvives: false, winners: [] })
+  })
+
+  test('will off: the will is refused, the last word ends on a tap and on the deadline', () => {
+    const s = inPhase({ kind: 'exile', seat: 's1', willDone: false, deadline: 5000 }, { chosen: { will: false } })
+    const will = { type: 'will', will: { kind: 'knock', target: 's0', trait: 'health' } } as const
+    expect(code(() => act(s, will, 's1', 0))).toBe('will-off')
+    expect(act(s, { type: 'endTurn' }, 's1', 0).game!.round).toBe(3)
+    expect(code(() => act(s, { type: 'endTurn' }, 's2', 0))).toBe('not-your-turn')
+    expect(act(s, { type: 'tick' }, 's0', 5000).game!.round).toBe(3)
+  })
+
+  test('will on: Done after the will closes the exile phase', () => {
+    const s = inPhase({ kind: 'exile', seat: 's1', willDone: false, deadline: 5000 })
+    const written = act(s, { type: 'will', will: { kind: 'knock', target: 's0', trait: 'health' } }, 's1', 0)
+    expect(written.game!.phase).toMatchObject({ kind: 'exile', willDone: true })
+    expect(act(written, { type: 'endTurn' }, 's1', 0).game!.round).toBe(3)
   })
 })

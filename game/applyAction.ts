@@ -17,7 +17,7 @@ const DEFENCE_SECONDS = 30
 const LAST_WORD_SECONDS = 30
 const MARKS_TO_EXILE = 2
 const NAME_MAX = 24
-const ROUND_ONE_TRAIT: Trait = 'biology'
+const ROUND_ONE_TRAIT: Trait = 'profession'
 const NO_EVENT = { kind: 'none' } as const
 
 /**
@@ -26,6 +26,8 @@ const NO_EVENT = { kind: 'none' } as const
  */
 export function applyAction(s: GameState, a: Action, actor: SeatId, now: number, rng: Rng): GameState {
   const next = structuredClone(s)
+  // A game dealt before a setting existed reads the default for it.
+  if (next.game) next.game.settings = roomSettings(next)
 
   if (a.type === 'join') return join(next, actor, a.name)
   if (a.type === 'configure') return configure(next, actor, a.settings)
@@ -145,7 +147,7 @@ class Turn {
     const eventId = game.events[round - 1]
     game.log.push({ kind: 'round', round, ...(eventId ? { event: eventId } : {}) })
     for (const player of this.alive) {
-      // Round one opens everyone's sex and age by itself, so a turn there is for talking.
+      // Round one opens everyone's profession by itself, so a turn there is for talking.
       if (round === 1) {
         openTrait(player, ROUND_ONE_TRAIT)
         this.logReveal(player, ROUND_ONE_TRAIT, { cause: 'round1' })
@@ -379,6 +381,7 @@ class Turn {
   }
 
   will(me: Player, will: Will) {
+    if (!this.game.settings.will) throw new GameRuleError('will-off')
     const phase = this.game.phase
     if (phase.kind !== 'exile' || phase.seat !== me.id) throw new GameRuleError('not-your-will')
     if (this.now >= phase.deadline) throw new GameRuleError('too-late')

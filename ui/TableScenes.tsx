@@ -27,6 +27,8 @@ export function LobbyScene({ code, view }: { code: string; view: View }) {
     t('scene.speech', { seconds: settings.speechSeconds }),
     t('scene.discuss', { seconds: settings.discussSeconds }),
     ...(settings.actionCards ? [t('scene.actionsOn')] : []),
+    ...(settings.goals ? [t('scene.goalsOn')] : []),
+    ...(settings.will ? [t('scene.willOn')] : []),
     ...(settings.epilogue ? [t('scene.epilogueOn')] : []),
   ]
   return (
@@ -269,7 +271,7 @@ export function TiebreakScene({ game, phase, clockOffset }: Clock & { game: Game
 }
 
 /** The verdict: a red ground, the stamp pressed across it, then it dims to the file of the one who is out. */
-export function ExileScene({ game, phase, clockOffset }: Clock & { game: GameView; phase: Extract<PhaseView, { kind: 'exile' }> }) {
+export function ExileScene({ game, phase, will, clockOffset }: Clock & { game: GameView; will: boolean; phase: Extract<PhaseView, { kind: 'exile' }> }) {
   const t = useTranslations()
   const { left } = useCountdown(phase.deadline, clockOffset)
   const index = game.players.findIndex(player => player.id === phase.seat)
@@ -282,7 +284,7 @@ export function ExileScene({ game, phase, clockOffset }: Clock & { game: GameVie
           <p className="display text-[96px]">{target.name}</p>
           <Stamp size={48}>{t('stamp.refused')}</Stamp>
         </div>
-        <p className="text-[40px] font-600">{t(phase.willDone ? 'scene.willDone' : 'scene.willWriting')}</p>
+        <p className="text-[40px] font-600">{t(!will ? 'scene.lastWord' : phase.willDone ? 'scene.willDone' : 'scene.willWriting')}</p>
         <CardRow player={target} w={168} />
         <p className={`mono text-[64px] ${left <= 10 ? 'text-accent' : ''}`} role="timer">
           {clock(left)}

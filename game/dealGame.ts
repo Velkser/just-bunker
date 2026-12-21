@@ -20,7 +20,7 @@ export function dealGame(seats: Seat[], settings: RoomSettings, rng: Rng): Omit<
     actions: settings.actionCards
       ? actionDeck.slice(i * ACTIONS_PER_PLAYER, (i + 1) * ACTIONS_PER_PLAYER).map(card => ({ id: card.id, used: false }))
       : [],
-    goal: goalDeck[i]!.id,
+    goal: settings.goals ? goalDeck[i]!.id : null,
     marks: 0,
     exiledInRound: null,
   }))
@@ -42,7 +42,7 @@ const opensCards = (event: (typeof events)[number]) => event.effect.kind === 'ra
 
 /**
  * One event per round. An event that opens cards takes the place of that round's own reveal, so exactly one such event
- * comes per game, never in round 1, where sex and age open by themselves.
+ * comes per game, never in round 1, where the profession opens by itself.
  */
 function dealEvents(rng: Rng): string[] {
   const opener = rng.pick(events.filter(opensCards))

@@ -32,6 +32,7 @@ export function resolveFinale(game: Game): FinaleResult {
   const exiledIds = new Set(game.votes.flatMap(vote => (vote.exiled ? [vote.exiled] : [])))
 
   const goalMet = (player: Player): boolean => {
+    if (player.goal === null) return false
     const check = goalCard(player.goal).check
     switch (check.kind) {
       case 'survivorHasTag':
@@ -63,11 +64,15 @@ export function resolveFinale(game: Game): FinaleResult {
     const base = survivor ? (bunkerSurvives ? SURVIVOR_POINTS : SURVIVOR_POINTS_IF_FALLEN) : 0
     const met = goalMet(player)
     const goalPoints = met ? GOAL_POINTS : 0
-    const eventId = player.exiledInRound === null ? undefined : game.events[player.exiledInRound - 1]
+    const eventId = !game.settings.goals || player.exiledInRound === null ? undefined : game.events[player.exiledInRound - 1]
     const event = eventId ? eventCard(eventId).effect : null
     const eventBonus = event?.kind === 'exileBonus' ? event.points : 0
     return { seat: player.id, survivor, base, goalMet: met, goalPoints, eventBonus, total: base + goalPoints + eventBonus }
   })
+  // Without goals everyone who stayed wins together if the bunker holds; if it fell, nobody does.
+  if (!game.settings.goals) {
+    return { threats, bunkerSurvives, scores, winners: bunkerSurvives ? survivors.map(player => player.id) : [] }
+  }
   const best = Math.max(...scores.map(score => score.total))
 
   return { threats, bunkerSurvives, scores, winners: scores.filter(score => score.total === best).map(score => score.seat) }

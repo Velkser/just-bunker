@@ -184,10 +184,10 @@ describe('rules', () => {
     expect(rule(() => applyAction(lobby(3), { type: 'start' }, 's0', 0, createRng('x')))).toBe('too-few-players')
   })
 
-  test('round one opens sex and age for everyone by itself; the first turn is for talking', () => {
+  test('round one opens the profession for everyone by itself; the first turn is for talking', () => {
     const s = started()
     const me = speaker(s)
-    for (const player of s.game!.players) expect(player.revealed).toEqual(['biology'])
+    for (const player of s.game!.players) expect(player.revealed).toEqual(['profession'])
     expect(s.game!.log.filter(entry => entry.kind === 'reveal' && entry.cause === 'round1')).toHaveLength(s.game!.players.length)
     expect(s.game!.phase).toMatchObject({ kind: 'reveal', hasRevealed: true, deadline: s.game!.settings.speechSeconds * 1000 })
     expect(rule(() => applyAction(s, { type: 'reveal', trait: 'health' }, me, 0, createRng('x')))).toBe('already-revealed')

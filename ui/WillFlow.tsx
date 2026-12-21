@@ -34,7 +34,8 @@ export function WillFlow({ view, game, phase, room }: { view: View; game: GameVi
   const cards = game.mine?.actions.filter(action => !action.used) ?? []
   const target = alive.find(player => player.id === person)
   const closed = TRAITS.filter(candidate => !target?.open[candidate])
-  const total = 3
+  const withWill = view.settings.will
+  const total = withWill ? 3 : 1
 
   const back: Partial<Record<Step, Step>> = { kind: 'words', card: 'kind', heir: 'card', knockWho: 'kind', knockWhich: 'knockWho' }
   const stepNumber = { words: 1, kind: 2, card: 3, heir: 3, knockWho: 3, knockWhich: 3, done: 3 }[step]
@@ -67,10 +68,19 @@ export function WillFlow({ view, game, phase, room }: { view: View; game: GameVi
 
         {step === 'words' && (
           <>
-            <p className="m-0 text-[19px]">{t('lead')}</p>
-            <Block tone="primary" full onClick={() => setStep('kind')}>
-              {t('next')}
-            </Block>
+            <p className="m-0 text-[19px]">{withWill ? t('lead') : t('leadNoWill')}</p>
+            {withWill ? (
+              <Block tone="primary" full onClick={() => setStep('kind')}>
+                {t('next')}
+              </Block>
+            ) : (
+              <>
+                <p className="m-0 text-muted">{t('behindDoor')}</p>
+                <Block tone="primary" full disabled={room.busy} onClick={() => void room.act({ type: 'endTurn' })}>
+                  {t('done')}
+                </Block>
+              </>
+            )}
           </>
         )}
 

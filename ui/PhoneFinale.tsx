@@ -30,6 +30,7 @@ export function PhoneFinale({ view, game }: { view: View; game: GameView }) {
   const goal = mePlayer?.goal
   const winners = result.winners.map(id => playerName(game, id)).join(', ')
   const iWon = view.me !== null && result.winners.includes(view.me)
+  const scored = view.settings.goals
 
   return (
     <div className="grid gap-5">
@@ -49,7 +50,7 @@ export function PhoneFinale({ view, game }: { view: View; game: GameView }) {
         </ul>
       </section>
 
-      {mine && (
+      {scored && mine && (
         <section className="panel grid gap-1 p-4" aria-label={t('you')}>
           <span className="label text-muted">{t('you')}</span>
           <div className="flex items-baseline justify-between">
@@ -65,8 +66,14 @@ export function PhoneFinale({ view, game }: { view: View; game: GameView }) {
       )}
 
       <section className="panel grid gap-1 bg-accent p-4 text-accent-ink" style={{ background: 'var(--accent)' }}>
-        <span className="label">{iWon ? t('youWon') : t('winners', { count: result.winners.length })}</span>
-        <span className="display text-[28px]">{winners}</span>
+        {scored ? (
+          <>
+            <span className="label">{iWon ? t('youWon') : t('winners', { count: result.winners.length })}</span>
+            <span className="display text-[28px]">{winners}</span>
+          </>
+        ) : (
+          <span className="display text-[28px]">{result.bunkerSurvives ? t('allWon', { names: winners }) : t('nobodyWon')}</span>
+        )}
       </section>
 
       <section aria-labelledby="story" className="grid gap-2">
@@ -94,7 +101,7 @@ export function PhoneFinale({ view, game }: { view: View; game: GameView }) {
           </Link>
         </div>
       )}
-      {mePlayer && result.winners.length === 0 && <Stamp>{t('fell')}</Stamp>}
+      {scored && mePlayer && result.winners.length === 0 && <Stamp>{t('fell')}</Stamp>}
     </div>
   )
 }

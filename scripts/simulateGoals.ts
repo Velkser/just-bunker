@@ -32,7 +32,7 @@ export function goalHitRates(gamesPerSize: number, sizes = [4, 5, 5, 6, 7, 8]) {
       }
       const result = resolveFinale(game)
       for (const score of result.scores) {
-        const goal = game.players.find(player => player.id === score.seat)!.goal
+        const goal = game.players.find(player => player.id === score.seat)!.goal!
         dealt.set(goal, dealt.get(goal)! + 1)
         if (score.goalMet) met.set(goal, met.get(goal)! + 1)
       }

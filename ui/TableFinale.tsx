@@ -31,7 +31,7 @@ function paginate(story: string) {
 }
 
 /** The audit: threats one by one, scores, the winner, then the story. `epilogue` is undefined while the story is still to be asked for. */
-export function FinaleScene({ result, epilogue, game, startAtWinner }: { result: FinaleResult; epilogue?: string | null; game: GameView; startAtWinner: boolean }) {
+export function FinaleScene({ result, epilogue, game, goals, startAtWinner }: { result: FinaleResult; epilogue?: string | null; game: GameView; goals: boolean; startAtWinner: boolean }) {
   const t = useTranslations()
   const [page, setPage] = useState(startAtWinner ? 3 : 0)
   const ready = epilogue !== undefined
@@ -60,7 +60,7 @@ export function FinaleScene({ result, epilogue, game, startAtWinner }: { result:
 
   if (page === 0) return <Title text={t('scene.finaleTitle')} />
   if (page === 1) return <Threats result={result} game={game} />
-  if (page === 2) return <Scores result={result} game={game} />
+  if (page === 2 && goals) return <Scores result={result} game={game} />
   if (page === 4 && story.length) {
     return (
       <div key={storyPage} className="absolute inset-0 grid place-items-center">
@@ -74,12 +74,19 @@ export function FinaleScene({ result, epilogue, game, startAtWinner }: { result:
       </div>
     )
   }
+  const verdict = result.bunkerSurvives ? t('finale.allWon', { names: result.winners.map(name).join(', ') }) : t('finale.nobodyWon')
   return (
     <div className="absolute inset-0 grid content-center gap-[32px]">
-      <p className="text-[48px] text-muted font-600">{t(result.winners.length > 1 ? 'scene.winners' : 'scene.winner')}</p>
-      <p className="display text-[200px] leading-[0.95]" style={{ fontSize: result.winners.length > 1 ? 120 : 200 }}>
-        {result.winners.map(name).join(', ')}
-      </p>
+      {goals ? (
+        <>
+          <p className="text-[48px] text-muted font-600">{t(result.winners.length > 1 ? 'scene.winners' : 'scene.winner')}</p>
+          <p className="display text-[200px] leading-[0.95]" style={{ fontSize: result.winners.length > 1 ? 120 : 200 }}>
+            {result.winners.map(name).join(', ')}
+          </p>
+        </>
+      ) : (
+        <p className="display text-[96px] leading-[1.05]">{verdict}</p>
+      )}
       <p className="text-[40px] font-600">{t(result.bunkerSurvives ? 'finale.held' : 'finale.fell')}</p>
       <p className="text-[32px] text-muted">{epilogue === null ? t('scene.noStory') : ready ? '' : t('scene.askPhone')}</p>
     </div>

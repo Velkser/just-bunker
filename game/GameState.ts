@@ -11,7 +11,8 @@ export type Player = Seat & {
   character: Record<Trait, string>
   revealed: Trait[]
   actions: { id: string; used: boolean }[]
-  goal: string
+  /** null when the room plays without goals. */
+  goal: string | null
   /** Two marks in `twoMarks` mode mean exile. */
   marks: number
   exiledInRound: number | null

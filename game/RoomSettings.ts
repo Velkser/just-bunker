@@ -9,6 +9,10 @@ export const RoomSettingsSchema = z.object({
   epilogue: z.boolean(),
   /** The round's radio event ("Z rádia"). */
   events: z.boolean(),
+  /** Secret goals and the exile bonus; off, survivors win together when the bunker holds. */
+  goals: z.boolean(),
+  /** The exiled player's will; off, they only say a last word. */
+  will: z.boolean(),
 })
 export type RoomSettings = z.infer<typeof RoomSettingsSchema>
 
@@ -32,5 +36,7 @@ export function defaultSettings(playerCount: number): RoomSettings {
     actionCards: true,
     epilogue: true,
     events: true,
+    goals: true,
+    will: true,
   }
 }

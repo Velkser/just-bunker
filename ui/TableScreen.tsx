@@ -1,6 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import type { RoomSettings } from '../game/RoomSettings.ts'
 import type { GameView } from '../game/viewFor.ts'
 import { useRoomView } from '../realtime/useRoomView.ts'
 import { FinaleScene } from './TableFinale.tsx'
@@ -28,7 +29,7 @@ export function TableScreen({ code }: { code: string }) {
       {view && !view.game && <LobbyScene code={code} view={view} />}
       {view?.game && (
         <TableFrame code={code} game={view.game}>
-          <Scene game={view.game} clockOffset={clockOffset} recent={recent} reveal={reveal} />
+          <Scene game={view.game} settings={view.settings} clockOffset={clockOffset} recent={recent} reveal={reveal} />
           <Announcement line={announcement} size="table" />
         </TableFrame>
       )}
@@ -38,11 +39,13 @@ export function TableScreen({ code }: { code: string }) {
 
 function Scene({
   game,
+  settings,
   clockOffset,
   recent,
   reveal,
 }: {
   game: GameView
+  settings: RoomSettings
   clockOffset: number
   recent: ReturnType<typeof useNewlyOpened>
   reveal: ReturnType<typeof useVoteReveal>
@@ -60,10 +63,10 @@ function Scene({
     case 'tiebreak':
       return <TiebreakScene {...common} phase={phase} />
     case 'exile':
-      return <ExileScene {...common} phase={phase} />
+      return <ExileScene {...common} will={settings.will} phase={phase} />
     case 'finale':
-      return <FinaleScene result={phase.result} game={game} startAtWinner={false} />
+      return <FinaleScene result={phase.result} game={game} goals={settings.goals} startAtWinner={false} />
     case 'over':
-      return <FinaleScene result={phase.result} epilogue={phase.epilogue} game={game} startAtWinner={false} />
+      return <FinaleScene result={phase.result} epilogue={phase.epilogue} game={game} goals={settings.goals} startAtWinner={false} />
   }
 }

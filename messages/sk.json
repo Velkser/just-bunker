@@ -44,7 +44,8 @@
     "epilogue-off": "Vedúci vypol príbeh.",
     "realtime-failed": "Spojenie sa stratilo. Obnov stránku.",
     "offline": "Bez siete. Keď sa spojenie vráti, všetko sa obnoví samo.",
-    "epilogue-failed": "Príbeh sa nepodarilo napísať. Skús to znova."
+    "epilogue-failed": "Príbeh sa nepodarilo napísať. Skús to znova.",
+    "will-off": "Hostiteľ vypol závet."
   },
   "join": {
     "started": "Hra už beží. Môžeš sledovať stôl.",
@@ -101,7 +102,9 @@
     "written": "Závet je zapísaný.",
     "behindDoor": "Za dverami hlasuješ až do konca hry.",
     "closeDoor": "Zavrieť dvere",
-    "back": "Späť"
+    "back": "Späť",
+    "leadNoWill": "Povedz posledné slovo nahlas.",
+    "done": "Hotovo"
   },
   "finale": {
     "held": "Bunker vydržal.",
@@ -112,7 +115,9 @@
     "base": "Miesto",
     "goal": "Cieľ",
     "bonus": "Bonus",
-    "total": "Spolu"
+    "total": "Spolu",
+    "allWon": "Bunker prežil, vyhrali všetci preživší: {names}",
+    "nobodyWon": "Bunker padol, nevyhral nikto"
   },
   "trait": {
     "profession": "Povolanie",
@@ -193,7 +198,10 @@
     "noStory": "Vedúci vypol príbeh.",
     "askPhone": "Povedzte, čo bolo ďalej: tlačidlo je na každom telefóne.",
     "covered": "Pokrytá",
-    "uncovered": "Nepokrytá"
+    "uncovered": "Nepokrytá",
+    "lastWord": "Posledné slovo…",
+    "goalsOn": "Tajné ciele",
+    "willOn": "Závet"
   },
   "deck": {
     "profession": "Povolanie",
@@ -244,7 +252,11 @@
     "epilogue": "AI epilóg",
     "epilogueHint": "Na konci AI povie, čo sa stalo s bunkrom. Vypnuté: len výsledky.",
     "events": "Z rádia",
-    "eventsHint": "Každé kolo prinesie rádio správu; niektoré odkryjú karty všetkým. Vypnuté: žiadne udalosti, žiadne prekvapenia."
+    "eventsHint": "Každé kolo prinesie rádio správu; niektoré odkryjú karty všetkým. Vypnuté: žiadne udalosti, žiadne prekvapenia.",
+    "goals": "Tajné ciele",
+    "goalsHint": "Každý má cieľ za +2 a počítajú sa bonusy za vyhnanie. Vypnuté: ak bunker prežije, vyhrajú všetci, čo zostali; ak padne, nikto.",
+    "will": "Závet",
+    "willHint": "Vyhnaný môže nechať kartu alebo zaklopať. Vypnuté: len posledné slovo."
   },
   "phone": {
     "round": "Kolo {round} z {total}",
@@ -317,7 +329,8 @@
     "refused": "Zamietnuté",
     "exiled": "{name} je vonku",
     "exiledLead": "Posledné slovo a závet. Potom ešte hlasuje, ale bez kariet.",
-    "skip": "Preskočiť fázu"
+    "skip": "Preskočiť fázu",
+    "exiledLeadNoWill": "Posledné slovo. Potom ešte hlasuje, ale bez kariet."
   },
   "sheet": {
     "title": "Karta",
@@ -380,7 +393,9 @@
     "storyAsk": "Dole stlač „Epilóg“.",
     "storyOff": "Vedúci vypol príbeh.",
     "again": "Hrať znova",
-    "leave": "Odísť"
+    "leave": "Odísť",
+    "allWon": "Bunker prežil — vyhrali všetci preživší: {names}",
+    "nobodyWon": "Bunker padol — nevyhral nikto"
   },
   "coach": {
     "label": "Tip",
@@ -389,7 +404,7 @@
     "next": "Ďalej",
     "ok": "Hráme",
     "s1": "Toto je tvoj spis. Karty vidíš len ty. Ťukni na kartu, aby si si ju prezrel.",
-    "s2": "Vo svojom ťahu do 30 sekúnd vyberieš jednu kartu a otvoríš ju všetkým, potom hovoríš. V prvom kole sa pohlavie a vek otvoria samy.",
+    "s2": "Vo svojom ťahu do 30 sekúnd vyberieš jednu kartu a otvoríš ju všetkým, potom hovoríš. V prvom kole sa povolanie otvorí samo.",
     "s3": "Dole je vždy jedna hlavná akcia a čas na ňu."
   },
   "theme": {
@@ -440,7 +455,7 @@
       "items": [
         "Vonku sa stala katastrofa a v bunkri je málo miest. Všetci ste hráči aj porota: presvedčte stôl, že bunker potrebuje práve vás.",
         "Hrá sa 5 kôl. Každé kolo ukáže jednu kartu o každom hráčovi a končí hlasovaním, kto ide von.",
-        "Vyhráva ten, kto na konci získa najviac bodov, nie nutne ten, kto zostane v bunkri. Vyhnaní body zbierajú ďalej: za tajný cieľ a za bonus udalosti.",
+        "Vyhráva ten, kto na konci získa najviac bodov, nie nutne ten, kto zostane v bunkri. Vyhnaní body zbierajú ďalej: za tajný cieľ a za bonus udalosti. Bez cieľov (nastavenie miestnosti) vyhrajú spolu všetci preživší, ak bunker prežije, a nikto, ak padne.",
         "Na konci sa bunker preverí: ak ho preživší nepokryjú, hrozí aj im strata bodov."
       ]
     },
@@ -457,7 +472,7 @@
       "items": [
         "Šesť kariet o tebe: povolanie, zdravie, biológia (pohlavie a vek), koníček, batožina a fakt. Spočiatku sú zavreté a vidíš ich len ty.",
         "Dve akčné karty: výmena karty s iným hráčom, zdvojený hlas, zrušené hlasovanie a podobne (zoznam nižšie). Použiješ ich v správny moment.",
-        "Tajný cieľ za +2 body, napríklad „bunker padne“ alebo „preživší má povolanie lekára“. Neprezraď ho, ale hraj podľa neho.",
+        "Tajný cieľ za +2 body (ak sú ciele zapnuté), napríklad „bunker padne“ alebo „preživší má povolanie lekára“. Neprezraď ho, ale hraj podľa neho.",
         "Zavreté karty sa otvárajú len v tvojom ťahu. Čo je otvorené, vidia všetci."
       ]
     },
@@ -467,7 +482,7 @@
         "Rádio: na začiatku kola príde správa („Z rádia“). Niektoré len dotvárajú atmosféru, iné skracujú reč, menia diskusiu, dajú +1 bod vyhnanému v tomto kole alebo otvoria karty všetkým. Otváracie udalosti prídu najviac raz za hru, nikdy v 1. kole, a nahradia vlastné odkrytie kola.",
         "Hrozby: katastrofa ich má tri, po jednej sa otvorí v kolách 1, 2 a 3 spolu s miestnosťou bunkra. Pri diskusii všetci vedia, čo musí bunker prežiť; vo finále musia byť všetky tri pokryté kartami preživších alebo otvorenými miestnosťami.",
         "Ťah každého hráča: najprv 30 sekúnd na výber karty, potom reč (štandardne 60 s). Skončíš skôr tlačidlom „Hotovo“. Ak nevyberieš, karta sa otvorí sama.",
-        "Kolo 1 je pokojné: pohlavie a vek sa otvoria všetkým samy, v ťahu len hovoríš.",
+        "Kolo 1 je pokojné: povolanie sa otvorí všetkým samo, v ťahu len hovoríš.",
         "Po všetkých rečiach nasleduje spoločná diskusia (štandardne 2 minúty). Potom hlasovanie.",
         "Všetko, čo sa stane (otvorená karta, rádio, akčná karta, závet, hlasovanie), sa oznámi nápisom hore aj v zázname udalostí, takže vždy viete, čo sa stalo."
       ]
@@ -486,8 +501,8 @@
       "title": "Vyhnanie",
       "items": [
         "Vyhnaný hráč má 30 sekúnd na posledné slovo a všetky jeho karty sa otvoria.",
-        "Napíše závet: odovzdá jednu akčnú kartu niekomu, kto zostal, alebo zaklope (otvorí jednu zavretú kartu iného hráča), alebo nenechá nič.",
-        "Hlasovať môže ďalej spoza dverí až do konca. Body zbiera tiež: cieľ a bonus udalosti sú stále v hre."
+        "Napíše závet (ak je zapnutý): odovzdá jednu akčnú kartu niekomu, kto zostal, alebo zaklope (otvorí jednu zavretú kartu iného hráča), alebo nenechá nič. Bez závetu sa ťah končí po poslednom slove: časovačom alebo tlačidlom „Hotovo“.",
+        "Hlasovať môže ďalej spoza dverí až do konca. Body zbiera tiež: cieľ a bonus udalosti sú stále v hre (ak sú ciele zapnuté)."
       ]
     },
     "finale": {
@@ -495,7 +510,7 @@
       "items": [
         "Katastrofa prináša tri hrozby. Hrozba je pokrytá, ak ju vyrieši karta niektorého preživšieho alebo otvorená miestnosť bunkra (každé kolo odkryje jednu).",
         "Bunker prežije, len ak sú pokryté všetky tri hrozby. Potom (ak je zapnutý) AI napíše epilóg: čo sa s bunkrom stalo.",
-        "Vyhráva najviac bodov; pri rovnosti vyhrávajú všetci naraz."
+        "Vyhráva ten s najviac bodmi; pri remíze vyhrajú všetci s rovnakým počtom. Bez cieľov: ak bunker prežije, vyhrajú všetci preživší; ak padne, nikto."
       ],
       "scoring": [
         [
@@ -528,7 +543,9 @@
         "Tempo: rýchle (reč 45 s, diskusia 1 min), klasické (60 s, 2 min), dlhé (90 s, 3 min), alebo vlastné časy.",
         "Akčné karty: po dve každému. Vypnuté = čistá hra bez prekvapení.",
         "Z rádia: správy kola. Vypnuté = žiadne udalosti.",
-        "Epilóg AI: na konci rozpráva, čo sa stalo. Vypnutý = len výsledky."
+        "Epilóg AI: na konci rozpráva, čo sa stalo. Vypnutý = len výsledky.",
+        "Tajné ciele: po +2 body, plus bonus za vyhnanie. Vypnuté = ak bunker prežije, vyhrajú spolu všetci preživší; ak padne, nikto.",
+        "Závet: závet vyhnaného. Vypnutý = len posledné slovo, potom „Hotovo“ alebo časovač."
       ]
     },
     "tips": {

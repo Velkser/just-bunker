@@ -112,7 +112,7 @@ export function PhoneScene({ view, game, room }: { view: View; game: GameView; r
               {t('refused')}
             </Stamp>
             <h2 className="title m-0 text-[28px]">{t('exiled', { name: playerName(game, phase.seat) })}</h2>
-            <p className="m-0 text-muted">{t('exiledLead')}</p>
+            <p className="m-0 text-muted">{t(view.settings.will ? 'exiledLead' : 'exiledLeadNoWill')}</p>
           </div>
         )
       default:

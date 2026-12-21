@@ -44,7 +44,8 @@
     "epilogue-off": "The host switched the story off.",
     "realtime-failed": "Connection lost. Reload the page.",
     "offline": "No connection. It all updates by itself once you are back online.",
-    "epilogue-failed": "The story could not be written. Try again."
+    "epilogue-failed": "The story could not be written. Try again.",
+    "will-off": "The host switched the will off."
   },
   "join": {
     "started": "The game is on. You can watch the table.",
@@ -101,7 +102,9 @@
     "written": "Will written.",
     "behindDoor": "Behind the door you keep voting until the end.",
     "closeDoor": "Close the door",
-    "back": "Back"
+    "back": "Back",
+    "leadNoWill": "Say your last words out loud.",
+    "done": "Done"
   },
   "finale": {
     "held": "The bunker held.",
@@ -112,7 +115,9 @@
     "base": "Seat",
     "goal": "Goal",
     "bonus": "Bonus",
-    "total": "Total"
+    "total": "Total",
+    "allWon": "The bunker held, so everyone who stayed wins: {names}",
+    "nobodyWon": "The bunker fell, so nobody wins"
   },
   "trait": {
     "profession": "Profession",
@@ -193,7 +198,10 @@
     "noStory": "The host switched the story off.",
     "askPhone": "Ask for what happened next: the button is on every phone.",
     "covered": "Covered",
-    "uncovered": "Not covered"
+    "uncovered": "Not covered",
+    "lastWord": "Last words…",
+    "goalsOn": "Secret goals",
+    "willOn": "Will"
   },
   "deck": {
     "profession": "Profession",
@@ -244,7 +252,11 @@
     "epilogue": "AI epilogue",
     "epilogueHint": "At the end an AI tells what became of the bunker. Off: just the results.",
     "events": "Radio events",
-    "eventsHint": "Each round the radio brings news; some open cards for everyone. Off: no events, no surprises."
+    "eventsHint": "Each round the radio brings news; some open cards for everyone. Off: no events, no surprises.",
+    "goals": "Secret goals",
+    "goalsHint": "Each player has a goal worth +2 and exile bonuses count. Off: if the bunker holds, everyone who stayed wins; if it falls, nobody does.",
+    "will": "Will",
+    "willHint": "The exiled player may leave a card or knock. Off: only a last word."
   },
   "phone": {
     "round": "Round {round} of {total}",
@@ -317,7 +329,8 @@
     "refused": "Refused",
     "exiled": "{name} is outside",
     "exiledLead": "Last words and a will. They still vote, but without cards.",
-    "skip": "Skip this stage"
+    "skip": "Skip this stage",
+    "exiledLeadNoWill": "Last words. They still vote, but without cards."
   },
   "sheet": {
     "title": "Card",
@@ -380,7 +393,9 @@
     "storyAsk": "Press \"Epilogue\" below.",
     "storyOff": "The host switched the story off.",
     "again": "Play again",
-    "leave": "Leave"
+    "leave": "Leave",
+    "allWon": "The bunker held. Everyone who stayed wins: {names}",
+    "nobodyWon": "The bunker fell. Nobody wins"
   },
   "coach": {
     "label": "Hint",
@@ -389,7 +404,7 @@
     "next": "Next",
     "ok": "Let us play",
     "s1": "This is your dossier. Only you see the cards. Tap a card to look at it.",
-    "s2": "On your turn you pick one card within 30 seconds and open it to everyone, then you speak. Round one opens sex and age by itself.",
+    "s2": "On your turn you pick one card within 30 seconds and open it to everyone, then you speak. Round one opens the profession by itself.",
     "s3": "Below is always the one main action, and its time."
   },
   "theme": {
@@ -440,7 +455,7 @@
       "items": [
         "A disaster happened outside and the bunker has few seats. You are both players and the jury: convince the table the bunker needs you.",
         "The game runs 5 rounds. Every round each player opens one card about themselves, and it ends with a vote on who leaves.",
-        "The winner is whoever has the most points at the end, not necessarily whoever stays in the bunker. The exiled keep scoring: for a secret goal and for an event bonus.",
+        "The winner is whoever has the most points at the end, not necessarily whoever stays in the bunker. The exiled keep scoring: for a secret goal and for an event bonus. Without goals (a room setting) everyone who stayed wins together if the bunker holds, and nobody does if it falls.",
         "At the end the bunker is audited: if the survivors do not cover its threats, they lose points too."
       ]
     },
@@ -457,7 +472,7 @@
       "items": [
         "Six cards about you: profession, health, biology (gender and age), hobby, baggage and a fact. They start closed and only you see them.",
         "Two action cards: swap a card with another player, a double vote, a cancelled vote and the like (full list below). Use them at the right moment.",
-        "A secret goal worth +2 points, for example \"the bunker falls\" or \"a survivor is a doctor\". Do not say it, but play toward it.",
+        "A secret goal worth +2 points (if goals are on), for example \"the bunker falls\" or \"a survivor is a doctor\". Do not say it, but play toward it.",
         "Closed cards open only on your turn. Whatever is open, everyone sees."
       ]
     },
@@ -467,7 +482,7 @@
         "Radio: at the start of the round a news item comes in (\"From the radio\"). Some only set the mood, others shorten speeches, change the debate, give +1 point to whoever is exiled that round, or open cards for everyone. Card-opening events come at most once per game, never in round 1, and replace that round's own reveal.",
         "Threats: the catastrophe has three of them, and one opens in each of rounds 1, 2 and 3 together with a bunker room. Everyone knows during the debate what the bunker must survive; at the finale all three must be covered by the survivors' cards or open rooms.",
         "Each player's turn: first 30 seconds to choose a card, then the speech (60 s by default). End it early with \"Done\". If you do not choose, a card opens by itself.",
-        "Round 1 is calm: gender and age open for everyone by themselves, so your turn is only for talking.",
+        "Round 1 is calm: the profession opens for everyone by itself, so your turn is only for talking.",
         "After all the speeches comes an open debate (2 minutes by default). Then the vote.",
         "Everything that happens (an opened card, the radio, an action card, a will, a vote) is announced in a banner at the top and written to the event log, so it is always clear what happened."
       ]
@@ -486,8 +501,8 @@
       "title": "Exile",
       "items": [
         "The exiled player gets 30 seconds for a last word and all their cards open.",
-        "They write a will: hand one action card to someone who stayed, or knock (open one closed card of another player), or leave nothing.",
-        "They keep voting from behind the door until the end. They score too: the goal and the event bonus stay in play."
+        "They write a will (if enabled): hand one action card to someone who stayed, or knock (open one closed card of another player), or leave nothing. Without a will the turn ends after the last word, at the timer or on \"Done\".",
+        "They keep voting from behind the door until the end. They score too: the goal and the event bonus stay in play (when goals are on)."
       ]
     },
     "finale": {
@@ -495,7 +510,7 @@
       "items": [
         "The disaster brings three threats. A threat is covered if a survivor's card or an open bunker room deals with it (each round opens one room).",
         "The bunker survives only if all three threats are covered. Then (if enabled) an AI writes an epilogue: what became of the bunker.",
-        "The most points wins; a tie means everyone tied wins."
+        "The most points wins; a tie means everyone tied wins. Without goals: if the bunker holds, everyone who stayed wins; if it falls, nobody does."
       ],
       "scoring": [
         [
@@ -528,7 +543,9 @@
         "Pace: quick (45 s speech, 1 min debate), classic (60 s, 2 min), long (90 s, 3 min), or custom timers.",
         "Action cards: two each. Off means a pure game without surprises.",
         "Radio events: the round's news. Off means no events.",
-        "AI epilogue: tells at the end what happened. Off means just the results."
+        "AI epilogue: tells at the end what happened. Off means just the results.",
+        "Secret goals: +2 points each, plus the exile bonus. Off means everyone who stayed wins together if the bunker holds, nobody if it falls.",
+        "Will: the exiled player's will. Off means only the last word, then \"Done\" or the timer."
       ]
     },
     "tips": {
