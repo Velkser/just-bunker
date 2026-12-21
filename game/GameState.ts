@@ -52,6 +52,8 @@ export type VoteRecord = {
 
 export type LogEntry =
   | { kind: 'action'; round: number; seat: SeatId; card: string; target?: SeatId; trait?: Trait }
+  /** A card opened without its owner choosing: by the round's event, or because the turn ran out. */
+  | { kind: 'reveal'; round: number; seat: SeatId; trait: Trait; cause: 'event' | 'timeout'; event?: string }
   | { kind: 'will'; round: number; seat: SeatId; to: SeatId; card?: string; trait?: Trait }
 
 export type Game = {
@@ -61,7 +63,7 @@ export type Game = {
   catastrophe: string
   /** Five rooms; room i opens in round i + 1. */
   rooms: string[]
-  /** One event per round, drawn at deal time. */
+  /** One event per round, drawn at deal time; empty when the room plays without radio events. */
   events: string[]
   round: number
   phase: Phase
@@ -113,5 +115,6 @@ export function createLobby(seed: string, locale: Locale): GameState {
 
 /** The settings in force: frozen once the game started, else the defaults for this table under the host's choices. */
 export function roomSettings(s: GameState): RoomSettings {
-  return s.game?.settings ?? { ...defaultSettings(s.seats.length), ...s.chosen }
+  // A started game keeps its frozen settings; one dealt before a setting existed reads the default for it.
+  return s.game ? { ...defaultSettings(s.game.players.length), ...s.game.settings } : { ...defaultSettings(s.seats.length), ...s.chosen }
 }

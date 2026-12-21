@@ -689,6 +689,46 @@ describe('6. events', () => {
     expect(result.scores.find(score => score.seat === 's1')!.eventBonus).toBe(0)
     for (const score of result.scores.filter(score => score.seat !== 's0')) expect(score.eventBonus).toBe(0)
   })
+
+  test('events off: no event in the deal, none in the view, and no event effect in any round', () => {
+    let s = started(5, { events: false }, 'noev')
+    expect(s.game!.events).toEqual([])
+    expect(viewFor(s, 'table', 0).game!.event).toBeNull()
+    while (s.game!.phase.kind !== 'vote' && s.game!.round < 3) s = tick(s)
+    expect(s.game!.log.filter(entry => entry.kind === 'reveal' && entry.cause === 'event')).toEqual([])
+    expect(viewFor(s, 's0', 0).game!.event).toBeNull()
+  })
+
+  test('a game dealt before the setting existed reads events as on', () => {
+    const s = structuredClone(started(5, {}, 'old'))
+    delete (s.game!.settings as Partial<RoomSettings>).events
+    expect(viewFor(s, 'table', 0).settings.events).toBe(true)
+  })
+
+  test('random reveal event: one public log entry per opened card, naming the event', () => {
+    const ev = events.find(event => event.effect.kind === 'randomReveal')!
+    let s = structuredClone(started(5, { exile: 'twoMarks' }, 'rr-log'))
+    s.game!.events[1] = ev.id
+    while (s.game!.round === 1) s = tick(s)
+    const entries = s.game!.log.flatMap(entry => (entry.kind === 'reveal' && entry.round === 2 ? [entry] : []))
+    expect(entries.length).toBe(5)
+    for (const entry of entries) {
+      expect(entry).toMatchObject({ kind: 'reveal', round: 2, cause: 'event', event: ev.id })
+      expect(P(s.game!, entry.seat).revealed).toContain(entry.trait)
+    }
+    expect(viewFor(s, 's3', 0).game!.log).toEqual(s.game!.log)
+    expect(viewFor(s, 'table', 0).game!.log).toEqual(s.game!.log)
+  })
+
+  test('a turn that times out opens a card and says so; a chosen reveal leaves no entry', () => {
+    const s = structuredClone(started(5, { exile: 'twoMarks' }, 'to-log'))
+    s.game!.log = []
+    const speaker = (s.game!.phase as { speaker: SeatId }).speaker
+    const timedOut = tick(s)
+    expect(timedOut.game!.log.filter(entry => entry.kind === 'reveal')).toEqual([{ kind: 'reveal', round: 1, seat: speaker, trait: 'profession', cause: 'timeout' }])
+    const chosen = act(s, { type: 'reveal', trait: 'profession' }, speaker)
+    expect(chosen.game!.log.filter(entry => entry.kind === 'reveal')).toEqual([])
+  })
 })
 
 // 7. Finale
@@ -799,7 +839,7 @@ describe('8. viewFor never leaks', () => {
             // another player's unplayed cards are never listed
             for (const action of player.actions) {
               if (action.used) continue
-              const inLog = game.log.some(entry => (entry.kind === 'action' ? entry.card : entry.card) === action.id)
+              const inLog = game.log.some(entry => (entry.kind === 'action' || entry.kind === 'will') && entry.card === action.id)
               if (!inLog) expect(JSON.stringify(view)).not.toContain(action.id)
             }
           }

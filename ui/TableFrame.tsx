@@ -13,7 +13,7 @@ import { useText } from './useText.ts'
 export function TableFrame({ code, game, children }: { code: string; game: GameView; children: ReactNode }) {
   const t = useTranslations()
   const text = useText()
-  const ticker = `${text(catastropheCard(game.catastrophe).title)} · ${text(eventCard(game.event).title)}`
+  const ticker = [text(catastropheCard(game.catastrophe).title), game.event && text(eventCard(game.event).title)].filter(Boolean).join(' · ')
   const speaker = game.phase.kind === 'reveal' ? game.phase.speaker : null
   return (
     <div className="absolute inset-0 p-[64px] flex flex-col gap-[24px]">

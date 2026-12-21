@@ -15,6 +15,7 @@ const DEFENCE_SECONDS = 30
 const LAST_WORD_SECONDS = 30
 const MARKS_TO_EXILE = 2
 const NAME_MAX = 24
+const NO_EVENT = { kind: 'none' } as const
 
 /**
  * The rules. Returns the next state and never changes `s`; an action the rules refuse throws GameRuleError.
@@ -101,6 +102,7 @@ function start(s: GameState, actor: SeatId, now: number, rng: Rng): GameState {
   return s
 }
 
+type Why = { cause: 'event' | 'timeout'; event?: string }
 type UseAction = Extract<ClientAction, { type: 'useAction' }>
 type Will = Extract<ClientAction, { type: 'will' }>['will']
 
@@ -117,7 +119,8 @@ class Turn {
   }
 
   private get event() {
-    return eventCard(this.game.events[this.game.round - 1]!).effect
+    const id = this.game.events[this.game.round - 1]
+    return id ? eventCard(id).effect : NO_EVENT
   }
 
   private player(id: SeatId | undefined): Player {
@@ -136,9 +139,13 @@ class Turn {
     const game = this.game
     game.round = round
     const effect = this.event
+    const eventId = game.events[round - 1]
     for (const player of this.alive) {
-      if (effect.kind === 'randomReveal') this.revealRandom(player)
-      if (effect.kind === 'revealTrait') openTrait(player, effect.trait)
+      if (effect.kind === 'randomReveal') this.revealRandom(player, { cause: 'event', event: eventId })
+      if (effect.kind === 'revealTrait' && !player.revealed.includes(effect.trait)) {
+        openTrait(player, effect.trait)
+        this.logReveal(player, effect.trait, { cause: 'event', event: eventId })
+      }
     }
     this.giveTurn(this.alive[0]!.id)
   }
@@ -199,8 +206,10 @@ class Turn {
         const speaker = this.player(phase.speaker)
         if (!phase.hasRevealed) {
           const mustOpenProfession = this.game.round === 1 && !speaker.revealed.includes('profession')
-          if (mustOpenProfession) openTrait(speaker, 'profession')
-          else this.revealRandom(speaker)
+          if (mustOpenProfession) {
+            openTrait(speaker, 'profession')
+            this.logReveal(speaker, 'profession', { cause: 'timeout' })
+          } else this.revealRandom(speaker, { cause: 'timeout' })
         }
         this.endSpeech(phase.speaker)
         return
@@ -444,9 +453,16 @@ class Turn {
     return target
   }
 
-  private revealRandom(player: Player) {
+  private revealRandom(player: Player, why: Why) {
     const closed = closedTraits(player)
-    if (closed.length > 0) openTrait(player, this.rng.pick(closed))
+    if (closed.length === 0) return
+    const trait = this.rng.pick(closed)
+    openTrait(player, trait)
+    this.logReveal(player, trait, why)
+  }
+
+  private logReveal(player: Player, trait: Trait, why: Why) {
+    this.game.log.push({ kind: 'reveal', round: this.game.round, seat: player.id, trait, cause: why.cause, ...(why.event ? { event: why.event } : {}) })
   }
 }
 

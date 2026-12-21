@@ -63,7 +63,8 @@ export function resolveFinale(game: Game): FinaleResult {
     const base = survivor ? (bunkerSurvives ? SURVIVOR_POINTS : SURVIVOR_POINTS_IF_FALLEN) : 0
     const met = goalMet(player)
     const goalPoints = met ? GOAL_POINTS : 0
-    const event = player.exiledInRound === null ? null : eventCard(game.events[player.exiledInRound - 1]!).effect
+    const eventId = player.exiledInRound === null ? undefined : game.events[player.exiledInRound - 1]
+    const event = eventId ? eventCard(eventId).effect : null
     const eventBonus = event?.kind === 'exileBonus' ? event.points : 0
     return { seat: player.id, survivor, base, goalMet: met, goalPoints, eventBonus, total: base + goalPoints + eventBonus }
   })

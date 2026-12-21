@@ -252,7 +252,9 @@
     "actions": "Action cards",
     "actionsHint": "Two each: swaps, cancelled votes and the like.",
     "epilogue": "AI epilogue",
-    "epilogueHint": "At the end an AI tells what became of the bunker. Off: just the results."
+    "epilogueHint": "At the end an AI tells what became of the bunker. Off: just the results.",
+    "events": "Radio events",
+    "eventsHint": "Each round the radio brings news; some open cards for everyone. Off: no events, no surprises."
   },
   "phone": {
     "round": "Round {round} of {total}",
@@ -376,7 +378,10 @@
     "action": "{name} played \"{card}\"",
     "onTarget": " on {name}",
     "willGive": "{name} handed \"{card}\" to {to}",
-    "willKnock": "{name} knocked: opened {to}'s \"{trait}\" card"
+    "willKnock": "{name} knocked: opened {to}'s \"{trait}\" card",
+    "reveal": "{name}'s card \"{trait}\" was opened{cause}",
+    "revealEvent": " by the radio: {title}",
+    "revealTimeout": " because the time ran out"
   },
   "finalePhone": {
     "held": "The bunker held",
@@ -413,5 +418,12 @@
     "auto": "Match system",
     "light": "Light",
     "dark": "Dark"
+  },
+  "reveal": {
+    "stamp": "Opened",
+    "event": "{title}: everyone opened a random card — {list}",
+    "timeout": "Time ran out, a random card is open — {list}",
+    "mineEvent": "Your card \"{trait}\" was opened: {title}",
+    "mineTimeout": "Time ran out: your card \"{trait}\" was opened"
   }
 }

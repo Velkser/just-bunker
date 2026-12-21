@@ -6,6 +6,7 @@ import { useRoomView } from '../realtime/useRoomView.ts'
 import { FinaleScene } from './TableFinale.tsx'
 import { TableFrame } from './TableFrame.tsx'
 import { DiscussScene, ExileScene, LobbyScene, RevealScene, TiebreakScene, VoteScene } from './TableScenes.tsx'
+import { RevealBanner, useNewReveals } from './RevealBanner.tsx'
 import { TableStage } from './TableStage.tsx'
 import { VoteRevealScene } from './TableVoteReveal.tsx'
 import { useNewlyOpened, useVoteReveal } from './tableBits.tsx'
@@ -18,6 +19,7 @@ export function TableScreen({ code }: { code: string }) {
   const { view, error, clockOffset } = useRoomView(code, true)
   const recent = useNewlyOpened(view?.game ?? null)
   const reveal = useVoteReveal(view?.game ?? null)
+  const opened = useNewReveals(view?.game ?? null)
 
   return (
     <TableStage>
@@ -27,6 +29,7 @@ export function TableScreen({ code }: { code: string }) {
       {view?.game && (
         <TableFrame code={code} game={view.game}>
           <Scene game={view.game} clockOffset={clockOffset} recent={recent} reveal={reveal} />
+          <RevealBanner game={view.game} batch={opened} me={null} size="table" />
         </TableFrame>
       )}
     </TableStage>

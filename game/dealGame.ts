@@ -30,7 +30,7 @@ export function dealGame(seats: Seat[], settings: RoomSettings, rng: Rng): Omit<
     players,
     catastrophe: rng.pick(catastrophes).id,
     rooms: rng.shuffle(rooms).slice(0, ROUNDS).map(room => room.id),
-    events: rng.shuffle(events).slice(0, ROUNDS).map(event => event.id),
+    events: settings.events ? rng.shuffle(events).slice(0, ROUNDS).map(event => event.id) : [],
     votes: [],
     log: [],
     immune: [],

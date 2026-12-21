@@ -102,6 +102,7 @@ export function RoomSettingsPanel({ view, room }: { view: View; room: RoomView }
       </Row>
 
       <Switch label={t('actions')} description={t('actionsHint')} trackSide="end" checked={settings.actionCards} disabled={disabled} onCheckedChange={actionCards => set({ actionCards })} />
+      <Switch label={t('events')} description={t('eventsHint')} trackSide="end" checked={settings.events} disabled={disabled} onCheckedChange={events => set({ events })} />
       <Switch label={t('epilogue')} description={t('epilogueHint')} trackSide="end" checked={settings.epilogue} disabled={disabled} onCheckedChange={epilogue => set({ epilogue })} />
     </section>
   )

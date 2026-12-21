@@ -13,6 +13,7 @@ import { Hand } from './Hand.tsx'
 import { BUZZ, buzz } from './haptics.ts'
 import { NowBar } from './NowBar.tsx'
 import { PhoneFinale } from './PhoneFinale.tsx'
+import { RevealBanner, useNewReveals } from './RevealBanner.tsx'
 import { PhoneLog } from './PhoneLog.tsx'
 import { ThemeSwitch } from './ThemeSwitch.tsx'
 import { LocaleSwitch } from './LocaleSwitch.tsx'
@@ -60,7 +61,8 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
 
   const phase = game.phase
   const rule = revealRule(view, game)
-  const event = eventCard(game.event)
+  const event = game.event ? eventCard(game.event) : null
+  const reveals = useNewReveals(game)
   const decided = phase.kind === 'finale' || phase.kind === 'over'
 
   if (phase.kind === 'exile' && phase.seat === view.me) return <WillFlow view={view} game={game} phase={phase} room={room} />
@@ -81,13 +83,17 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
         <span className="mono text-[13px] text-muted">{code}</span>
       </header>
 
-      <section className="px-4 pb-2" aria-label={t('radio')}>
+      <RevealBanner game={game} batch={reveals} me={view.me} size="phone" />
+
+      {event && (
+        <section className="px-4 pb-2" aria-label={t('radio')}>
         <button type="button" aria-expanded={radioOpen} onClick={() => setRadioOpen(open => !open)} className="w-full rounded-[14px] border-2 border-[var(--card-edge)] px-3 py-2 text-left font-serif text-[17px] text-[#17140e]" style={{ background: 'var(--stock-event)' }}>
           <span className="label block opacity-85">{t('radio')}</span>
           <span className={`block font-600 ${radioOpen ? '' : 'truncate'}`}>{text(event.title)}</span>
           {radioOpen && <span className="mt-1 block text-[15px] font-400 italic leading-[1.4]">{text(event.text)}</span>}
         </button>
       </section>
+      )}
 
       <div className="px-4 pb-3">
         <Tabs value={tab} onValueChange={value => setTab(value as Tab)}>

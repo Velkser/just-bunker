@@ -28,7 +28,8 @@ export type GameView = {
   catastrophe: string
   /** Rooms opened so far. */
   rooms: string[]
-  event: string
+  /** The round's radio event; null when the room plays without them. */
+  event: string | null
   players: PlayerView[]
   /** Marked in the last vote, so not a candidate in the next. */
   immune: SeatId[]
@@ -93,7 +94,7 @@ export function viewFor(s: GameState, seat: SeatId | 'table', now: number): View
       round: game.round,
       catastrophe: game.catastrophe,
       rooms: game.rooms.slice(0, game.round),
-      event: game.events[game.round - 1]!,
+      event: game.events[game.round - 1] ?? null,
       players,
       immune: game.immune,
       phase: phaseView,

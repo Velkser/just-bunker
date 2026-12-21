@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { actionCard } from '../content/decks.ts'
+import { actionCard, eventCard } from '../content/decks.ts'
 import type { LogEntry, VoteRecord } from '../game/GameState.ts'
 import type { GameView } from '../game/viewFor.ts'
 import { playerName } from './phoneKit.ts'
@@ -17,7 +17,9 @@ export function PhoneLog({ game }: { game: GameView }) {
   const name = (id: string) => playerName(game, id)
 
   const logLine = (entry: LogEntry) =>
-    entry.kind === 'action'
+    entry.kind === 'reveal'
+      ? t('reveal', { name: name(entry.seat), trait: traitName(entry.trait), cause: entry.cause === 'event' ? t('revealEvent', { title: entry.event ? text(eventCard(entry.event).title) : '' }) : t('revealTimeout') })
+      : entry.kind === 'action'
       ? t('action', { name: name(entry.seat), card: text(actionCard(entry.card).title) }) + (entry.target ? t('onTarget', { name: name(entry.target) }) : '') + (entry.trait ? ` (${traitName(entry.trait)})` : '')
       : entry.card
         ? t('willGive', { name: name(entry.seat), card: text(actionCard(entry.card).title), to: name(entry.to) })

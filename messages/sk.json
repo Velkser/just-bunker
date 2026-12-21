@@ -252,7 +252,9 @@
     "actions": "Akčné karty",
     "actionsHint": "Každý má dve: výmeny, zrušenie hlasovania a podobne.",
     "epilogue": "AI epilóg",
-    "epilogueHint": "Na konci AI povie, čo sa stalo s bunkrom. Vypnuté: len výsledky."
+    "epilogueHint": "Na konci AI povie, čo sa stalo s bunkrom. Vypnuté: len výsledky.",
+    "events": "Z rádia",
+    "eventsHint": "Každé kolo prinesie rádio správu; niektoré odkryjú karty všetkým. Vypnuté: žiadne udalosti, žiadne prekvapenia."
   },
   "phone": {
     "round": "Kolo {round} z {total}",
@@ -376,7 +378,10 @@
     "action": "{name} zahral „{card}“",
     "onTarget": " na hráča {name}",
     "willGive": "{name} odovzdal „{card}“ hráčovi {to}",
-    "willKnock": "{name} zaklopal: otvorená karta „{trait}“ hráča {to}"
+    "willKnock": "{name} zaklopal: otvorená karta „{trait}“ hráča {to}",
+    "reveal": "Karta „{trait}“ hráča {name} bola odkrytá{cause}",
+    "revealEvent": " z rádia: {title}",
+    "revealTimeout": " lebo vypršal čas"
   },
   "finalePhone": {
     "held": "Bunker obstál",
@@ -413,5 +418,12 @@
     "auto": "Podľa systému",
     "light": "Svetlá",
     "dark": "Tmavá"
+  },
+  "reveal": {
+    "stamp": "Odkryté",
+    "event": "{title}: každý odkryl náhodnú kartu — {list}",
+    "timeout": "Čas vypršal, odkrytá náhodná karta — {list}",
+    "mineEvent": "Tvoja karta „{trait}“ bola odkrytá: {title}",
+    "mineTimeout": "Čas vypršal: tvoja karta „{trait}“ bola odkrytá"
   }
 }

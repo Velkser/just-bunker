@@ -7,6 +7,8 @@ export const RoomSettingsSchema = z.object({
   discussSeconds: z.union([z.literal(60), z.literal(120), z.literal(180)]),
   actionCards: z.boolean(),
   epilogue: z.boolean(),
+  /** The round's radio event ("Z rádia"). */
+  events: z.boolean(),
 })
 export type RoomSettings = z.infer<typeof RoomSettingsSchema>
 
@@ -29,5 +31,6 @@ export function defaultSettings(playerCount: number): RoomSettings {
     ...SETTINGS_PRESETS.classic,
     actionCards: true,
     epilogue: true,
+    events: true,
   }
 }
