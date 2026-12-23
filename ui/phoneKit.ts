@@ -4,7 +4,7 @@ import type { Deck } from '../content/paper.ts'
 import type { GameView, PlayerView, View } from '../game/viewFor.ts'
 
 /** A card the player tapped: what to show in the sheet, and whether it is theirs to play. */
-export type Picked = { deck: Deck; id: string; trait?: Trait; readonly?: boolean }
+export type Picked = { deck: Deck; id: string; trait?: Trait; readonly?: boolean; about?: string }
 
 export const playerName = (game: GameView, id: string) => game.players.find(player => player.id === id)?.name ?? '?'
 

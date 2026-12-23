@@ -45,7 +45,15 @@
     "realtime-failed": "Connection lost. Reload the page.",
     "offline": "No connection. It all updates by itself once you are back online.",
     "epilogue-failed": "The story could not be written. Try again.",
-    "will-off": "The host switched the will off."
+    "will-off": "The host switched the will off.",
+    "saboteur-needs-six": "The saboteur needs at least 6 players.",
+    "outside-off": "This room plays without the outside team.",
+    "not-outside": "Only those outside can do this.",
+    "does-not-help": "This card does not help against the threat.",
+    "nothing-to-steal": "This player has no action cards left.",
+    "before-the-vote": "Too late: play it before the vote begins.",
+    "too-few-candidates": "Not now: there would be nobody left to vote for.",
+    "no-such-threat": "This threat is still closed."
   },
   "join": {
     "started": "The game is on. You can watch the table.",
@@ -69,7 +77,10 @@
     "count": "{count, plural, one {# player} other {# players}}",
     "need": "{count, plural, one {# more player needed} other {# more players needed}}",
     "tooManySeats": "Bunker seats ({seats}) must be fewer than players",
-    "rules": "Rules"
+    "rules": "Rules",
+    "kick": "Remove",
+    "kickLabel": "Remove from the room: {name}",
+    "saboteurNeeds": "The saboteur needs at least {min} players"
   },
   "phase": {
     "reveal": "{name} is talking",
@@ -202,7 +213,12 @@
     "lastWord": "Last words…",
     "goalsOn": "Secret goals",
     "willOn": "Will",
-    "eventsOn": "Radio events"
+    "eventsOn": "Radio events",
+    "outsideOn": "Outside team",
+    "saboteurOn": "A saboteur among you",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off",
+    "offering": "Everyone decides in secret"
   },
   "deck": {
     "profession": "Profession",
@@ -255,9 +271,13 @@
     "events": "Radio events",
     "eventsHint": "Each round the radio brings news; some open cards for everyone. Off: no events, no surprises.",
     "goals": "Secret goals",
-    "goalsHint": "Each player has a goal worth +2 and exile bonuses count. Off: if the bunker holds, everyone who stayed wins; if it falls, nobody does.",
+    "goalsHint": "Each player has a goal worth +2 and exile bonuses count. Off: the survivors win if the bunker holds, and the outside team if its goal came true.",
     "will": "Will",
-    "willHint": "The exiled player may leave a card or knock. Off: only a last word."
+    "willHint": "The exiled player may leave a card or knock. Off: only a last word.",
+    "outside": "The outside team",
+    "outsideHint": "The exiled help the bunker, harm it or spy together, and share a secret goal. Off: they only vote.",
+    "saboteur": "Saboteur",
+    "saboteurHint": "One player secretly wants the bunker to fall and then wins alone. The bunker must close all three threats. 6 players or more."
   },
   "phone": {
     "round": "Round {round} of {total}",
@@ -287,7 +307,9 @@
       "hobby": "Hobby",
       "baggage": "Baggage",
       "fact": "Fact"
-    }
+    },
+    "saboteurTitle": "You are the saboteur",
+    "saboteurText": "You win alone if the bunker falls, even from outside. If it holds, you lose. Tell nobody."
   },
   "now": {
     "openCard": "Open a card and convince",
@@ -311,7 +333,14 @@
     "telling": "The radio crackles…",
     "over": "Game over",
     "stageChoose": "Choose a card",
-    "stageSpeak": "Speaking"
+    "stageSpeak": "Speaking",
+    "choice": "The radio asks",
+    "choiceDone": "Answer in",
+    "choiceStatus": "{done} of {total} answered",
+    "defence": "What will you give?",
+    "defenceDone": "Waiting for the others",
+    "defenceWatch": "The bunker defends itself",
+    "defenceStatus": "Threat {n} of 3"
   },
   "phoneScene": {
     "yourTurn": "Your turn",
@@ -331,7 +360,8 @@
     "exiled": "{name} is outside",
     "exiledLead": "Last words and a will. They still vote, but without cards.",
     "skip": "Skip this stage",
-    "exiledLeadNoWill": "Last words. They still vote, but without cards."
+    "exiledLeadNoWill": "Last words. They still vote, but without cards.",
+    "revote": "Revote"
   },
   "sheet": {
     "title": "Card",
@@ -348,7 +378,10 @@
     "notNow": "Played on your turn, in the debate or in a vote.",
     "pickTarget": "On whom?",
     "pickTrait": "Which of {name}'s cards to open?",
-    "holdToUse": "Hold to play"
+    "holdToUse": "Hold to play",
+    "beforeVote": "Played on your turn or in the debate, before the vote.",
+    "pickThreat": "Against which threat?",
+    "nobodyToRob": "Nobody has action cards left."
   },
   "vote": {
     "title": "Vote",
@@ -396,7 +429,16 @@
     "again": "Play again",
     "leave": "Leave",
     "allWon": "The bunker held. Everyone who stayed wins: {names}",
-    "nobodyWon": "The bunker fell. Nobody wins"
+    "nobodyWon": "The bunker fell. Nobody wins",
+    "awards": "Awards",
+    "outsideHold": "The outside team wanted the bunker to hold",
+    "outsideFall": "The outside team wanted the bunker to fall",
+    "met": "it came true",
+    "unmet": "it did not",
+    "saboteurWas": "The saboteur: {name}",
+    "saboteurWon": "The bunker fell — the saboteur wins: {names}",
+    "outsideWon": "The bunker fell — the exiled win: {names}",
+    "allWonWithOutside": "The bunker held — the winners: {names}"
   },
   "coach": {
     "label": "Hint",
@@ -445,7 +487,19 @@
     "voteTie": "A tie between {names}: they defend themselves and vote again",
     "voteCancelled": "The vote was cancelled",
     "voteNobody": "Nobody voted, the lot decides:",
-    "byLot": "(by lot)"
+    "byLot": "(by lot)",
+    "spy": "Someone peeked in from outside: {name}'s “{trait}” was opened",
+    "spyMine": "Someone peeked in from outside: your “{trait}” was opened",
+    "outsideSecret": "Something is going on outside. The finale will show what",
+    "outsideSupply": "Supplies came from outside: +1",
+    "outsideStorm": "A storm was raised outside: one threat is harder",
+    "choiceYes": "“{question}” — yes: {what}",
+    "choiceNo": "“{question}” — no: {what}",
+    "actSteal": "{actor} used “{card}” and stole an action card from {target}",
+    "actImmunity": "{actor} used “{card}”: off the ballot in the next vote",
+    "actProbeYes": "{actor} used “{card}”. {target}: YES, holds a closed card against “{threat}”",
+    "actProbeNo": "{actor} used “{card}”. {target}: NO closed card against “{threat}”",
+    "actSwapRoom": "{actor} used “{card}”: “{from}” is now “{to}”"
   },
   "rules": {
     "title": "How to play",
@@ -456,8 +510,8 @@
       "items": [
         "A disaster happened outside and the bunker has few seats. You are both players and the jury: convince the table the bunker needs you.",
         "The game runs 5 rounds. Every round each player opens one card about themselves, and it ends with a vote on who leaves.",
-        "The winner is whoever has the most points at the end, not necessarily whoever stays in the bunker. The exiled keep scoring: for a secret goal and for an event bonus. Without goals (a room setting) everyone who stayed wins together if the bunker holds, and nobody does if it falls.",
-        "At the end the bunker is audited: if the survivors do not cover its threats, they lose points too."
+        "The winner is whoever has the most points at the end, not necessarily whoever stays in the bunker. The exiled score too: for their own secret goal, for the outside team's shared goal, and for an event bonus. Without goals (a room setting) the sides win: the survivors if the bunker holds, and the outside team if its goal came true.",
+        "In the finale the bunker defends itself against three threats: those who stayed give up cards. If they fail, they lose points too."
       ]
     },
     "need": {
@@ -472,17 +526,17 @@
       "title": "Your dossier",
       "items": [
         "Six cards about you: profession, health, biology (gender and age), hobby, baggage and a fact. They start closed and only you see them.",
-        "Two action cards: swap a card with another player, a double vote, a cancelled vote and the like (full list below). Use them at the right moment.",
-        "A secret goal worth +2 points (if goals are on), for example \"the bunker falls\" or \"a survivor is a doctor\". Do not say it, but play toward it.",
+        "Two action cards: a swap, a double vote, immunity, a theft, a lie detector and more (full list below). Use them at the right moment.",
+        "A secret goal worth +2 points (if goals are on): about cards (\"no survivor is a leader\") or about one player (\"you are both inside or both outside\"). Do not say it, but play toward it.",
         "Closed cards open only on your turn. Whatever is open, everyone sees."
       ]
     },
     "round": {
       "title": "A round step by step",
       "items": [
-        "Radio: at the start of the round a news item comes in (\"From the radio\"). Some only set the mood, others shorten speeches, change the debate, give +1 point to whoever is exiled that round, or open cards for everyone. Card-opening events come at most once per game, never in round 1, and replace that round's own reveal.",
-        "Threats: the catastrophe has three of them, and one opens in each of rounds 1, 2 and 3 together with a bunker room. Everyone knows during the debate what the bunker must survive; at the finale all three must be covered by the survivors' cards or open rooms.",
-        "Each player's turn: first 30 seconds to choose a card, then the speech (60 s by default). End it early with \"Done\". If you do not choose, a card opens by itself.",
+        "Radio: at the start of the round a news item comes in. Some shorten speeches, change the debate, give +1 point to whoever is exiled that round, or open cards for everyone. Others ask a question: those inside have 30 seconds to say yes or no, and each answer has its price. Events that open everyone's cards come once per game, never in round 1, and replace that round's own reveal.",
+        "Threats: the catastrophe has three, and one opens in each of rounds 1, 2 and 3 together with a bunker room. During the debate everyone knows what the bunker must survive and looks for people whose cards help.",
+        "Each player's turn: first 30 seconds to choose a card, then the speech (60 s by default, 45 s from 7 players). End it early with \"Done\". If you do not choose, a card opens by itself.",
         "Round 1 is calm: the profession opens for everyone by itself, so your turn is only for talking.",
         "After all the speeches comes an open debate (2 minutes by default). Then the vote.",
         "Everything that happens (an opened card, the radio, an action card, a will, a vote) is announced in a banner at the top and written to the event log, so it is always clear what happened."
@@ -503,15 +557,16 @@
       "items": [
         "The exiled player gets 30 seconds for a last word and all their cards open.",
         "They write a will (if enabled): hand one action card to someone who stayed, or knock (open one closed card of another player), or leave nothing. Without a will the turn ends after the last word, at the timer or on \"Done\".",
-        "They keep voting from behind the door until the end. They score too: the goal and the event bonus stay in play (when goals are on)."
+        "They keep voting from behind the door until the end. They score too: the goal and the event bonus stay in play (when goals are on).",
+        "The outside team: every round, until the debate ends, the exiled choose one move together: send supplies (+1 to the bunker's stock), raise a storm (one threat gets harder), or peek at a survivor's card. They share a secret goal: the bunker holds, or it falls (+2 each)."
       ]
     },
     "finale": {
       "title": "The finale: three threats",
       "items": [
-        "The disaster brings three threats. A threat is covered if a survivor's card or an open bunker room deals with it (each round opens one room).",
-        "The bunker survives only if all three threats are covered. Then (if enabled) an AI writes an epilogue: what became of the bunker.",
-        "The most points wins; a tie means everyone tied wins. Without goals: if the bunker holds, everyone who stayed wins; if it falls, nobody does."
+        "The three threats come one by one. Closing a threat takes 2 points of defence. A fitting room gives 1 point. Every survivor secretly gives one fitting card (+1) or nothing; a card works only once. The bunker's supplies cover what is missing.",
+        "The bunker holds if at least two of the three threats are closed; with a saboteur, all three. Then (if enabled) an AI writes an epilogue: what became of the bunker.",
+        "The most points wins; a tie means everyone tied wins. If there is a saboteur and the bunker falls, the saboteur wins alone. \"Play again\" takes the whole group back to the lobby."
       ],
       "scoring": [
         [
@@ -524,6 +579,10 @@
         ],
         [
           "Secret goal met",
+          "+2"
+        ],
+        [
+          "The outside team's shared goal",
           "+2"
         ],
         [
@@ -545,8 +604,10 @@
         "Action cards: two each. Off means a pure game without surprises.",
         "Radio events: the round's news. Off means no events.",
         "AI epilogue: tells at the end what happened. Off means just the results.",
-        "Secret goals: +2 points each, plus the exile bonus. Off means everyone who stayed wins together if the bunker holds, nobody if it falls.",
-        "Will: the exiled player's will. Off means only the last word, then \"Done\" or the timer."
+        "Secret goals: +2 points each, plus the exile bonus. Off: the survivors win if the bunker holds, and the outside team if its goal came true.",
+        "Will: the exiled player's will. Off means only the last word, then \"Done\" or the timer.",
+        "The outside team: the exiled players' moves and shared goal. Off means they only vote.",
+        "Saboteur (6 players or more, off by default): one player secretly wants the bunker to fall."
       ]
     },
     "tips": {
@@ -571,5 +632,74 @@
       "table-finale": "The finale: everyone's points",
       "phone-settings": "Room settings in the lobby"
     }
+  },
+  "choice": {
+    "yes": "Yes",
+    "no": "No",
+    "rule": "The majority decides. A tie or silence is a no.",
+    "inside": "Those inside decide.",
+    "ifYes": "If yes",
+    "ifNo": "If no",
+    "progress": "{done} of {total}"
+  },
+  "outcome": {
+    "nothing": "nothing changes",
+    "stockUp": "+1 to the bunker's supplies",
+    "stockDown": "−1 to the bunker's supplies",
+    "gamble": "luck decides: +1 or −1 to the supplies",
+    "openOne": "a random player opens a card",
+    "drawCards": "everyone inside gets an action card",
+    "peekRoom": "the next room opens now",
+    "discussSeconds": "{seconds} s for the debate"
+  },
+  "outside": {
+    "title": "The outside team",
+    "goalHold": "Shared secret goal: the bunker holds (+2 each).",
+    "goalFall": "Shared secret goal: the bunker falls (+2 each).",
+    "lead": "One move a round, until the debate ends. The majority decides; the bunker learns what you did only in the finale.",
+    "supply": "Send supplies",
+    "supplyHint": "+1 to the bunker's supplies",
+    "storm": "Raise a storm",
+    "stormHint": "one threat gets harder",
+    "spy": "Peek through the crack",
+    "spyHint": "the chosen player opens a random card",
+    "mates": "The team's choice",
+    "undecided": "thinking",
+    "closed": "The move is made. The next one comes next round."
+  },
+  "defence": {
+    "title": "The bunker's defence",
+    "threatN": "Threat {n} of 3",
+    "need": "{need, plural, one {# point} other {# points}} of defence needed",
+    "storm": "A storm outside: this threat is harder than usual",
+    "room": "A room already helps: +1",
+    "noRoom": "No room helps",
+    "stock": "The bunker's supplies: {n}",
+    "pick": "Give one card: +1 point. A card works only once. Your choice stays secret until everyone has decided.",
+    "none": "None of your cards can help. Nobody will be told.",
+    "give": "Give",
+    "nothing": "Give nothing",
+    "given": "You give: {card}",
+    "gaveNothing": "You give nothing",
+    "watch": "Those inside decide. Watch what they give up.",
+    "closedShort": "closed",
+    "openShort": "broke through",
+    "points": "{points} of {need}",
+    "fromStock": "supplies +{n}",
+    "silent": "Stay silent and a fitting card is given for you."
+  },
+  "award": {
+    "hated": "Least popular",
+    "hatedWhy": "the most votes against them",
+    "defender": "Pillar of the bunker",
+    "defenderWhy": "gave the most cards in the defence",
+    "greedy": "Could have helped",
+    "greedyWhy": "held the right card and kept quiet",
+    "darkHorse": "Dark horse",
+    "darkHorseWhy": "the most cards still closed at the end",
+    "voice": "Voice of the people",
+    "voiceWhy": "voted most often for those who left",
+    "cardsharp": "Card sharp",
+    "cardsharpWhy": "played the most action cards"
   }
 }

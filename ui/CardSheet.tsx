@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { TRAITS, type Trait } from '../content/Card.ts'
-import { actionCard } from '../content/decks.ts'
+import { actionCard, threatCard } from '../content/decks.ts'
 import type { GameView, View } from '../game/viewFor.ts'
 import type { RoomView } from '../realtime/useRoomView.ts'
 import { Block, HoldBlock } from './Block.tsx'
@@ -11,6 +11,7 @@ import { FlipCard } from './Card.tsx'
 import { Icon } from './Icon.tsx'
 import { Pane } from './Pane.tsx'
 import { isOut, type Picked, playerName, type RevealRule } from './phoneKit.ts'
+import { useText } from './useText.ts'
 
 type Props = { picked: Picked | null; onClose: () => void; view: View; game: GameView; room: RoomView; rule: RevealRule }
 
@@ -21,7 +22,7 @@ export function CardSheet({ picked, onClose, view, game, room, rule }: Props) {
     <Pane open={picked !== null} onClose={onClose} title={t('title')}>
       {picked && (
         <div className="grid justify-items-center gap-4">
-          <FlipCard deck={picked.deck} id={picked.id} open={picked.trait ? game.mine?.revealed.includes(picked.trait) : undefined} />
+          <FlipCard deck={picked.deck} id={picked.id} open={picked.trait ? game.mine?.revealed.includes(picked.trait) : undefined} about={picked.about} />
           <p className="m-0 text-[14px] text-muted">{t('flipHint')}</p>
           <div className="grid w-full max-w-sm gap-3">
             {picked.trait && !picked.readonly && <TraitAction picked={picked} trait={picked.trait} game={game} room={room} rule={rule} onClose={onClose} />}
@@ -72,10 +73,13 @@ function ActionUse({ id, view, game, room, onClose }: { id: string; view: View; 
   const me = game.players.find(player => player.id === view.me)
   const [target, setTarget] = useState<string | null>(null)
   const [trait, setTrait] = useState<Trait | null>(null)
+  const [threat, setThreat] = useState<string | null>(null)
+  const text = useText()
 
-  const needsTarget = effect.kind === 'swap' || effect.kind === 'reveal'
+  const needsTarget = effect.kind === 'swap' || effect.kind === 'reveal' || effect.kind === 'steal' || effect.kind === 'probe'
   const needsTrait = effect.kind === 'reveal'
-  const targets = game.players.filter(player => !isOut(player) && player.id !== view.me)
+  const needsThreat = effect.kind === 'probe'
+  const targets = game.players.filter(player => !isOut(player) && player.id !== view.me && (effect.kind !== 'steal' || player.actionsLeft > 0))
   const targetPlayer = targets.find(player => player.id === target)
   const closed = TRAITS.filter(candidate => !targetPlayer?.open[candidate])
 
@@ -86,9 +90,12 @@ function ActionUse({ id, view, game, room, onClose }: { id: string; view: View; 
   const myTurn = phase.kind === 'reveal' && phase.speaker === view.me
   if (!votingOnly && !(myTurn || phase.kind === 'discuss' || phase.kind === 'vote')) return <p className="m-0 text-center text-muted">{t('notNow')}</p>
 
-  const ready = !needsTarget || (target !== null && (!needsTrait || trait !== null))
+  if (effect.kind === 'immunity' && phase.kind === 'vote') return <p className="m-0 text-center text-muted">{t('beforeVote')}</p>
+  if (effect.kind === 'steal' && targets.length === 0) return <p className="m-0 text-center text-muted">{t('nobodyToRob')}</p>
+
+  const ready = !needsTarget || (target !== null && (!needsTrait || trait !== null) && (!needsThreat || threat !== null))
   const confirm = () => {
-    void room.act({ type: 'useAction', card: id, target: needsTarget ? (target ?? undefined) : undefined, trait: needsTrait ? (trait ?? undefined) : undefined })
+    void room.act({ type: 'useAction', card: id, target: needsTarget ? (target ?? undefined) : undefined, trait: needsTrait ? (trait ?? undefined) : undefined, threat: needsThreat ? (threat ?? undefined) : undefined })
     onClose()
   }
 
@@ -126,6 +133,16 @@ function ActionUse({ id, view, game, room, onClose }: { id: string; view: View; 
               </button>
             ))}
           </div>
+        </div>
+      )}
+      {needsThreat && target && (
+        <div className="grid gap-2">
+          <span className="label text-muted">{t('pickThreat')}</span>
+          {game.threats.map(id => (
+            <button key={id} type="button" aria-pressed={threat === id} className="btn" data-tone={threat === id ? 'primary' : undefined} data-size="dense" onClick={() => setThreat(id)}>
+              {text(threatCard(id).text).split(':')[0]}
+            </button>
+          ))}
         </div>
       )}
       <HoldBlock tone="danger" disabled={!ready || room.busy} onConfirm={confirm}>

@@ -2,13 +2,10 @@
 
 import { useTranslations } from 'next-intl'
 import { type CSSProperties, useEffect, useMemo, useState } from 'react'
-import { threatCard } from '../content/decks.ts'
 import type { FinaleResult } from '../game/GameState.ts'
 import type { GameView } from '../game/viewFor.ts'
-import { Card } from './Card.tsx'
-import { Icon } from './Icon.tsx'
 import { NameTag } from './tableBits.tsx'
-import { useText } from './useText.ts'
+import { ThreatRow } from './TableExtras.tsx'
 
 const THREAT_MS = 1200
 /** Page lengths in ms: title, threats (three at 1.2 s plus a pause), scores. */
@@ -74,20 +71,37 @@ export function FinaleScene({ result, epilogue, game, goals, startAtWinner }: { 
       </div>
     )
   }
-  const verdict = result.bunkerSurvives ? t('finale.allWon', { names: result.winners.map(name).join(', ') }) : t('finale.nobodyWon')
+  const names = result.winners.map(name).join(', ')
+  const verdict = result.winners.length === 0 ? t('finalePhone.nobodyWon') : result.bunkerSurvives ? t('finalePhone.allWonWithOutside', { names }) : t('finalePhone.outsideWon', { names })
   return (
     <div className="absolute inset-0 grid content-center gap-[32px]">
-      {goals ? (
+      {goals || result.saboteur === result.winners[0] ? (
         <>
           <p className="text-[48px] text-muted font-600">{t(result.winners.length > 1 ? 'scene.winners' : 'scene.winner')}</p>
-          <p className="display text-[200px] leading-[0.95]" style={{ fontSize: result.winners.length > 1 ? 120 : 200 }}>
+          <p className="display text-[200px] leading-[0.95]" style={{ fontSize: result.winners.length > 1 ? 96 : 160 }}>
             {result.winners.map(name).join(', ')}
           </p>
         </>
       ) : (
         <p className="display text-[96px] leading-[1.05]">{verdict}</p>
       )}
-      <p className="text-[40px] font-600">{t(result.bunkerSurvives ? 'finale.held' : 'finale.fell')}</p>
+      <p className="text-[36px] font-600">
+        {t(result.bunkerSurvives ? 'finale.held' : 'finale.fell')}
+        {result.saboteur && ` ${t('finalePhone.saboteurWas', { name: name(result.saboteur) })}.`}
+        {result.outside && ` ${t(result.outside.goal === 'hold' ? 'finalePhone.outsideHold' : 'finalePhone.outsideFall')}: ${t(result.outside.met ? 'finalePhone.met' : 'finalePhone.unmet')}.`}
+      </p>
+      {result.awards.length > 0 && (
+        <ul className="grid grid-cols-3 gap-[16px]" aria-label={t('finalePhone.awards')}>
+          {result.awards.map(({ kind, seat }, i) => (
+            <li key={kind} className="step panel p-[16px]" style={{ '--i': i } as CSSProperties}>
+              <p className="text-[28px] font-800 leading-[1.15]">
+                {t(`award.${kind}`)}: <span className="text-accent">{name(seat)}</span>
+              </p>
+              <p className="text-[22px] text-muted leading-[1.25]">{t(`award.${kind}Why`)}</p>
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="text-[32px] text-muted">{epilogue === null ? t('scene.noStory') : ready ? '' : t('scene.askPhone')}</p>
     </div>
   )
@@ -102,8 +116,6 @@ function Title({ text }: { text: string }) {
 }
 
 function Threats({ result, game }: { result: FinaleResult; game: GameView }) {
-  const t = useTranslations()
-  const text = useText()
   const [visible, setVisible] = useState(0)
   useEffect(() => {
     if (visible >= result.threats.length) return
@@ -112,27 +124,9 @@ function Threats({ result, game }: { result: FinaleResult; game: GameView }) {
   }, [visible, result.threats.length])
   return (
     <div className="absolute inset-0 flex flex-col justify-center gap-[24px]">
-      {result.threats.slice(0, visible).map(threat => {
-        const rooms = threat.by.filter(id => id.startsWith('room-'))
-        const seats = threat.by.filter(id => !id.startsWith('room-'))
-        return (
-          <div key={threat.id} className="rise flex items-center gap-[32px]">
-            <span className="tsticker !p-0 size-[96px] shrink-0" data-tone={threat.covered ? 'ok' : 'accent'} role="img" aria-label={t(threat.covered ? 'scene.covered' : 'scene.uncovered')}>
-              <Icon name={threat.covered ? 'check' : 'x'} size={64} strokeWidth={3.5} />
-            </span>
-            <p className="font-sans font-800 text-[48px] leading-[1.1] flex-1 min-w-0">{text(threatCard(threat.id).text)}</p>
-            <div className="flex items-center gap-[12px] shrink-0 max-w-[620px] flex-wrap justify-end">
-              {seats.map(id => {
-                const index = game.players.findIndex(player => player.id === id)
-                return index < 0 ? null : <NameTag key={id} player={game.players[index]!} number={index + 1} />
-              })}
-              {rooms.map(id => {
-                return <Card key={id} deck="room" id={id} size="row" bare style={{ '--w': '120px', '--r': '16px' } as CSSProperties} />
-              })}
-            </div>
-          </div>
-        )
-      })}
+      {result.threats.slice(0, visible).map(threat => (
+        <ThreatRow key={threat.id} result={threat} game={game} big />
+      ))}
     </div>
   )
 }

@@ -50,7 +50,7 @@ export function VoteSheet({ open, onClose, view, game, phase, room }: { open: bo
                 key={player.id}
                 player={player}
                 eligible={phase.candidates.includes(player.id)}
-                immune={game.immune.includes(player.id)}
+                immune={game.immune.includes(player.id) || (game.shielded.includes(player.id) && !phase.candidates.includes(player.id))}
                 selected={choice === player.id}
                 onSelect={() => {
                   buzz(BUZZ.select)

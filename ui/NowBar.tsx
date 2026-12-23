@@ -37,6 +37,14 @@ export function NowBar({ view, game, room, rule, onReveal, onVote }: Props) {
         status = t('turnOf', { name: playerName(game, phase.speaker) })
       }
       break
+    case 'choice':
+      text = t(phase.mine ? 'choiceDone' : 'choice')
+      status = t('choiceStatus', { done: phase.answered.length, total: game.players.filter(player => !isOut(player)).length })
+      break
+    case 'defence':
+      text = t(behindDoor ? 'defenceWatch' : phase.myOffer === undefined ? 'defence' : 'defenceDone')
+      status = t('defenceStatus', { n: phase.results.length + 1 })
+      break
     case 'discuss':
       text = t('discuss')
       status = t('discussStatus')
@@ -66,7 +74,7 @@ export function NowBar({ view, game, room, rule, onReveal, onVote }: Props) {
 
   const deadline = 'deadline' in phase ? phase.deadline : null
   const turn = phase.kind === 'reveal' && phase.speaker === view.me
-  const warn = turn || phase.kind === 'vote'
+  const warn = turn || phase.kind === 'vote' || phase.kind === 'choice' || phase.kind === 'defence'
 
   return (
     <div className="safe-bottom border-t-4 bg-surface" style={{ borderTopColor: action ? 'var(--accent)' : 'var(--edge)' }}>

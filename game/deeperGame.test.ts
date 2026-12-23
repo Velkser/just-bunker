@@ -288,8 +288,7 @@ describe('saboteur', () => {
     expect(saboteur!.goal).toBeNull()
     expect(s.game!.outside!.goal).toBe('hold')
     for (const player of s.game!.players) expect(viewFor(s, player.id, 0).game!.mine!.saboteur).toBe(player.id === saboteur!.id)
-    const { mine: _mine, ...table } = viewFor(s, 'table', 0).game!
-    expect(JSON.stringify(table)).not.toContain('saboteur')
+    expect(JSON.stringify(viewFor(s, 'table', 0).game)).not.toContain('saboteur')
   })
 
   test('wins alone if the bunker falls and never if it holds, with goals or without', () => {

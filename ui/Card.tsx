@@ -62,6 +62,8 @@ type CardProps = {
   bare?: boolean
   /** A sticker burst on the corner: "x2", immunity. */
   badge?: string
+  /** The player a goal is about: takes the place of {name} in its text. */
+  about?: string
   /** Overrides the size's width; everything on the card scales from it. */
   width?: string
   className?: string
@@ -69,9 +71,10 @@ type CardProps = {
 }
 
 /** The hero component: a 5:7 card, a full-bleed 1:1 linocut on category stock over a caption slab. */
-export function Card({ deck, id, size = 'hand', face = 'front', open, fresh, spent, dim, lift, bare, badge, width, className = '', style }: CardProps) {
+export function Card({ deck, id, size = 'hand', face = 'front', open, fresh, spent, dim, lift, bare, badge, about, width, className = '', style }: CardProps) {
   const t = useTranslations()
-  const text = useText()
+  const translate = useText()
+  const text = (value: Text) => translate(value).replace('{name}', about ?? '…')
   const [missing, setMissing] = useState(false)
   const label = t.has(`deck.${deck}`) ? t(`deck.${deck}`) : deck
   const paper = { '--paper': PAPER[deck], ...(width && { '--w': width }), ...style } as CSSProperties
@@ -95,7 +98,9 @@ export function Card({ deck, id, size = 'hand', face = 'front', open, fresh, spe
   }
 
   const content = cardContent({ deck, id })
-  if (face === 'text') {
+  const showText = size === 'sheet' || size === 'spot' || size === 'preview'
+  // A card whose picture has not been drawn yet shows its words instead of an empty field.
+  if (face === 'text' || (missing && showText && !bare)) {
     return (
       <div {...common} data-face="text" data-full="true">
         <span className="label">{label}</span>
@@ -105,7 +110,6 @@ export function Card({ deck, id, size = 'hand', face = 'front', open, fresh, spe
     )
   }
 
-  const showText = size === 'sheet' || size === 'spot' || size === 'preview'
   return (
     <div {...common} data-bare={bare || undefined} data-full={showText || undefined}>
       <div className="card-art">
@@ -144,17 +148,17 @@ export function Card({ deck, id, size = 'hand', face = 'front', open, fresh, spe
 }
 
 /** A card that turns over on a tap: the picture, then its full text on the stock. */
-export function FlipCard({ deck, id, open }: { deck: Deck; id: string; open?: boolean }) {
+export function FlipCard({ deck, id, open, about }: { deck: Deck; id: string; open?: boolean; about?: string }) {
   const t = useTranslations()
   const [flipped, setFlipped] = useState(false)
   return (
     <button type="button" className="flip" data-flipped={flipped} aria-pressed={flipped} aria-label={t('card.flip')} onClick={() => setFlipped(value => !value)}>
       <span className="flip-inner">
         <span className="flip-face">
-          <Card deck={deck} id={id} size="sheet" open={open} lift />
+          <Card deck={deck} id={id} size="sheet" open={open} about={about} lift />
         </span>
         <span className="flip-face back">
-          <Card deck={deck} id={id} size="sheet" face="text" lift />
+          <Card deck={deck} id={id} size="sheet" face="text" about={about} lift />
         </span>
       </span>
     </button>

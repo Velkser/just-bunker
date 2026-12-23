@@ -45,7 +45,15 @@
     "realtime-failed": "Spojenie sa stratilo. Obnov stránku.",
     "offline": "Bez siete. Keď sa spojenie vráti, všetko sa obnoví samo.",
     "epilogue-failed": "Príbeh sa nepodarilo napísať. Skús to znova.",
-    "will-off": "Hostiteľ vypol závet."
+    "will-off": "Hostiteľ vypol závet.",
+    "saboteur-needs-six": "Sabotér sa hrá až od 6 hráčov.",
+    "outside-off": "V tejto miestnosti sa vonku nehrá.",
+    "not-outside": "Toto môžu len tí, čo sú vonku.",
+    "does-not-help": "Táto karta proti hrozbe nepomôže.",
+    "nothing-to-steal": "Tomuto hráčovi nezostali akčné karty.",
+    "before-the-vote": "Neskoro: karta sa hrá pred hlasovaním.",
+    "too-few-candidates": "Nedá sa: potom by nebolo za koho hlasovať.",
+    "no-such-threat": "Táto hrozba je ešte zatvorená."
   },
   "join": {
     "started": "Hra už beží. Môžeš sledovať stôl.",
@@ -69,7 +77,10 @@
     "count": "{count, plural, one {# hráč} few {# hráči} other {# hráčov}}",
     "need": "Treba ešte {count, plural, one {# hráča} few {# hráčov} other {# hráčov}}",
     "tooManySeats": "Miest v bunkri ({seats}) musí byť menej ako hráčov",
-    "rules": "Pravidlá"
+    "rules": "Pravidlá",
+    "kick": "Odobrať",
+    "kickLabel": "Odobrať z miestnosti: {name}",
+    "saboteurNeeds": "Sabotér potrebuje aspoň {min} hráčov"
   },
   "phase": {
     "reveal": "Hovorí {name}",
@@ -202,7 +213,12 @@
     "lastWord": "Posledné slovo…",
     "goalsOn": "Tajné ciele",
     "willOn": "Závet",
-    "eventsOn": "Z rádia"
+    "eventsOn": "Z rádia",
+    "outsideOn": "Tím vonku",
+    "saboteurOn": "Je medzi vami sabotér",
+    "soundOn": "Zapnúť zvuk",
+    "soundOff": "Vypnúť zvuk",
+    "offering": "Každý sa rozhoduje tajne"
   },
   "deck": {
     "profession": "Povolanie",
@@ -255,9 +271,13 @@
     "events": "Z rádia",
     "eventsHint": "Každé kolo prinesie rádio správu; niektoré odkryjú karty všetkým. Vypnuté: žiadne udalosti, žiadne prekvapenia.",
     "goals": "Tajné ciele",
-    "goalsHint": "Každý má cieľ za +2 a počítajú sa bonusy za vyhnanie. Vypnuté: ak bunker prežije, vyhrajú všetci, čo zostali; ak padne, nikto.",
+    "goalsHint": "Každý má cieľ za +2 a počítajú sa bonusy za vyhnanie. Vypnuté: vyhrajú preživší, ak bunker vydrží, a tím vonku, ak sa splní jeho cieľ.",
     "will": "Závet",
-    "willHint": "Vyhnaný môže nechať kartu alebo zaklopať. Vypnuté: len posledné slovo."
+    "willHint": "Vyhnaný môže nechať kartu alebo zaklopať. Vypnuté: len posledné slovo.",
+    "outside": "Tím vonku",
+    "outsideHint": "Vyhnaní spolu pomáhajú bunkru, škodia alebo špehujú a majú vlastný tajný cieľ. Vypnuté: len hlasujú.",
+    "saboteur": "Sabotér",
+    "saboteurHint": "Jeden hráč tajne chce, aby bunker padol, a vtedy vyhráva sám. Bunker musí zvládnuť všetky tri hrozby. Od 6 hráčov."
   },
   "phone": {
     "round": "Kolo {round} z {total}",
@@ -287,7 +307,9 @@
       "hobby": "Záľuba",
       "baggage": "Batožina",
       "fact": "Fakt"
-    }
+    },
+    "saboteurTitle": "Si sabotér",
+    "saboteurText": "Vyhrávaš sám, ak bunker padne, aj spoza dverí. Ak vydrží, prehráš. Nikomu to nehovor."
   },
   "now": {
     "openCard": "Otvor kartu a presvedč",
@@ -311,7 +333,14 @@
     "telling": "Rádio praská…",
     "over": "Koniec hry",
     "stageChoose": "Vyber kartu",
-    "stageSpeak": "Hovorí"
+    "stageSpeak": "Hovorí",
+    "choice": "Rádio sa pýta",
+    "choiceDone": "Odpoveď prijatá",
+    "choiceStatus": "Odpovedali {done} z {total}",
+    "defence": "Čím pomôžeš?",
+    "defenceDone": "Čakáme na ostatných",
+    "defenceWatch": "Bunker sa bráni",
+    "defenceStatus": "Hrozba {n} z 3"
   },
   "phoneScene": {
     "yourTurn": "Tvoj ťah",
@@ -331,7 +360,8 @@
     "exiled": "{name} je vonku",
     "exiledLead": "Posledné slovo a závet. Potom ešte hlasuje, ale bez kariet.",
     "skip": "Preskočiť fázu",
-    "exiledLeadNoWill": "Posledné slovo. Potom ešte hlasuje, ale bez kariet."
+    "exiledLeadNoWill": "Posledné slovo. Potom ešte hlasuje, ale bez kariet.",
+    "revote": "Nové hlasovanie"
   },
   "sheet": {
     "title": "Karta",
@@ -348,7 +378,10 @@
     "notNow": "Hrá sa vo svojom ťahu, v spore alebo v hlasovaní.",
     "pickTarget": "Na koho?",
     "pickTrait": "Ktorú kartu hráča {name} otvoriť?",
-    "holdToUse": "Drž, aby si zahral"
+    "holdToUse": "Drž, aby si zahral",
+    "beforeVote": "Hrá sa vo svojom ťahu alebo v spore, pred hlasovaním.",
+    "pickThreat": "Proti ktorej hrozbe?",
+    "nobodyToRob": "Nikomu nezostali akčné karty."
   },
   "vote": {
     "title": "Hlasovanie",
@@ -396,7 +429,16 @@
     "again": "Hrať znova",
     "leave": "Odísť",
     "allWon": "Bunker prežil — vyhrali všetci preživší: {names}",
-    "nobodyWon": "Bunker padol — nevyhral nikto"
+    "nobodyWon": "Bunker padol — nevyhral nikto",
+    "awards": "Ocenenia",
+    "outsideHold": "Tím vonku chcel, aby bunker vydržal",
+    "outsideFall": "Tím vonku chcel, aby bunker padol",
+    "met": "splnilo sa",
+    "unmet": "nesplnilo sa",
+    "saboteurWas": "Sabotér: {name}",
+    "saboteurWon": "Bunker padol — vyhral sabotér: {names}",
+    "outsideWon": "Bunker padol — vyhrali vyhnaní: {names}",
+    "allWonWithOutside": "Bunker vydržal — vyhrali: {names}"
   },
   "coach": {
     "label": "Tip",
@@ -445,7 +487,19 @@
     "voteTie": "Remíza medzi {names}: obhajoba a nové hlasovanie",
     "voteCancelled": "Hlasovanie bolo zrušené",
     "voteNobody": "Nikto nehlasoval, rozhoduje žreb:",
-    "byLot": "(žrebom)"
+    "byLot": "(žrebom)",
+    "spy": "Zvonku nazreli dnu: hráčovi {name} sa otvorila karta „{trait}“",
+    "spyMine": "Zvonku nazreli dnu: tvoja karta „{trait}“ bola odkrytá",
+    "outsideSecret": "Vonku niečo chystajú. Čo presne, sa ukáže vo finále",
+    "outsideSupply": "Zvonku poslali zásoby: +1",
+    "outsideStorm": "Vonku rozpútali búrku: jedna hrozba zosilnela",
+    "choiceYes": "„{question}“ — áno: {what}",
+    "choiceNo": "„{question}“ — nie: {what}",
+    "actSteal": "{actor} použil „{card}“: akčná karta ukradnutá, obeť — {target}",
+    "actImmunity": "{actor} použil „{card}“: ochrana v najbližšom hlasovaní",
+    "actProbeYes": "{actor} použil „{card}“. {target}: ÁNO, má zatvorenú kartu proti hrozbe „{threat}“",
+    "actProbeNo": "{actor} použil „{card}“. {target}: NEMÁ zatvorenú kartu proti hrozbe „{threat}“",
+    "actSwapRoom": "{actor} použil „{card}“: namiesto „{from}“ je teraz „{to}“"
   },
   "rules": {
     "title": "Ako sa hrá",
@@ -456,8 +510,8 @@
       "items": [
         "Vonku sa stala katastrofa a v bunkri je málo miest. Všetci ste hráči aj porota: presvedčte stôl, že bunker potrebuje práve vás.",
         "Hrá sa 5 kôl. Každé kolo ukáže jednu kartu o každom hráčovi a končí hlasovaním, kto ide von.",
-        "Vyhráva ten, kto na konci získa najviac bodov, nie nutne ten, kto zostane v bunkri. Vyhnaní body zbierajú ďalej: za tajný cieľ a za bonus udalosti. Bez cieľov (nastavenie miestnosti) vyhrajú spolu všetci preživší, ak bunker prežije, a nikto, ak padne.",
-        "Na konci sa bunker preverí: ak ho preživší nepokryjú, hrozí aj im strata bodov."
+        "Vyhráva ten, kto má na konci najviac bodov, nie nutne ten, kto zostal v bunkri. Body zbierajú aj vyhnaní: za svoj tajný cieľ, za spoločný cieľ tímu vonku a za bonus udalosti. Bez cieľov (nastavenie miestnosti) vyhrávajú strany: preživší, ak bunker vydrží, a tím vonku, ak sa splní jeho cieľ.",
+        "Vo finále sa bunker bráni trom hrozbám: tí, čo zostali, obetujú karty. Ak to nezvládnu, prídu o body aj oni."
       ]
     },
     "need": {
@@ -472,17 +526,17 @@
       "title": "Tvoj spis",
       "items": [
         "Šesť kariet o tebe: povolanie, zdravie, biológia (pohlavie a vek), koníček, batožina a fakt. Spočiatku sú zavreté a vidíš ich len ty.",
-        "Dve akčné karty: výmena karty s iným hráčom, zdvojený hlas, zrušené hlasovanie a podobne (zoznam nižšie). Použiješ ich v správny moment.",
-        "Tajný cieľ za +2 body (ak sú ciele zapnuté), napríklad „bunker padne“ alebo „preživší má povolanie lekára“. Neprezraď ho, ale hraj podľa neho.",
+        "Dve akčné karty: výmena, dvojitý hlas, imunita, krádež, detektor lži a ďalšie (zoznam nižšie). Použi ich v pravej chvíli.",
+        "Tajný cieľ za +2 body (ak sú ciele zapnuté): o kartách („medzi preživšími nie je líder“) alebo o konkrétnom hráčovi („obaja ste vnútri alebo obaja vonku“). Neprezraď ho, ale hraj podľa neho.",
         "Zavreté karty sa otvárajú len v tvojom ťahu. Čo je otvorené, vidia všetci."
       ]
     },
     "round": {
       "title": "Kolo krok za krokom",
       "items": [
-        "Rádio: na začiatku kola príde správa („Z rádia“). Niektoré len dotvárajú atmosféru, iné skracujú reč, menia diskusiu, dajú +1 bod vyhnanému v tomto kole alebo otvoria karty všetkým. Otváracie udalosti prídu najviac raz za hru, nikdy v 1. kole, a nahradia vlastné odkrytie kola.",
-        "Hrozby: katastrofa ich má tri, po jednej sa otvorí v kolách 1, 2 a 3 spolu s miestnosťou bunkra. Pri diskusii všetci vedia, čo musí bunker prežiť; vo finále musia byť všetky tri pokryté kartami preživších alebo otvorenými miestnosťami.",
-        "Ťah každého hráča: najprv 30 sekúnd na výber karty, potom reč (štandardne 60 s). Skončíš skôr tlačidlom „Hotovo“. Ak nevyberieš, karta sa otvorí sama.",
+        "Rádio: na začiatku kola príde správa. Niektoré skrátia reč, zmenia diskusiu, dajú +1 bod vyhnanému v tomto kole alebo otvoria karty všetkým. Iné položia otázku: tí, čo sú vnútri, sa za 30 sekúnd rozhodnú „áno“ alebo „nie“ a každá odpoveď má svoju cenu. Udalosti, ktoré otvoria karty všetkým, prídu raz za hru, nikdy v 1. kole, a nahradia bežné otváranie v kole.",
+        "Hrozby: katastrofa má tri, po jednej sa otvorí v kolách 1, 2 a 3 spolu s miestnosťou bunkra. Pri diskusii všetci vedia, čo musí bunker prežiť, a hľadajú tých, ktorých karty pomôžu.",
+        "Ťah každého hráča: najprv 30 sekúnd na výber karty, potom reč (štandardne 60 s, od 7 hráčov 45 s). Skončíš skôr tlačidlom „Hotovo“. Ak nevyberieš, karta sa otvorí sama.",
         "Kolo 1 je pokojné: povolanie sa otvorí všetkým samo, v ťahu len hovoríš.",
         "Po všetkých rečiach nasleduje spoločná diskusia (štandardne 2 minúty). Potom hlasovanie.",
         "Všetko, čo sa stane (otvorená karta, rádio, akčná karta, závet, hlasovanie), sa oznámi nápisom hore aj v zázname udalostí, takže vždy viete, čo sa stalo."
@@ -503,15 +557,16 @@
       "items": [
         "Vyhnaný hráč má 30 sekúnd na posledné slovo a všetky jeho karty sa otvoria.",
         "Napíše závet (ak je zapnutý): odovzdá jednu akčnú kartu niekomu, kto zostal, alebo zaklope (otvorí jednu zavretú kartu iného hráča), alebo nenechá nič. Bez závetu sa ťah končí po poslednom slove: časovačom alebo tlačidlom „Hotovo“.",
-        "Hlasovať môže ďalej spoza dverí až do konca. Body zbiera tiež: cieľ a bonus udalosti sú stále v hre (ak sú ciele zapnuté)."
+        "Hlasovať môže ďalej spoza dverí až do konca. Body zbiera tiež: cieľ a bonus udalosti sú stále v hre (ak sú ciele zapnuté).",
+        "Tím vonku: každé kolo si vyhnaní do konca diskusie spolu vyberú jeden ťah — poslať zásoby (+1 do zásob bunkra), rozpútať búrku (jedna hrozba zosilnie) alebo nazrieť na kartu preživšieho. Majú spoločný tajný cieľ: bunker vydrží alebo padne (+2 každému)."
       ]
     },
     "finale": {
       "title": "Finále: tri hrozby",
       "items": [
-        "Katastrofa prináša tri hrozby. Hrozba je pokrytá, ak ju vyrieši karta niektorého preživšieho alebo otvorená miestnosť bunkra (každé kolo odkryje jednu).",
-        "Bunker prežije, len ak sú pokryté všetky tri hrozby. Potom (ak je zapnutý) AI napíše epilóg: čo sa s bunkrom stalo.",
-        "Vyhráva ten s najviac bodmi; pri remíze vyhrajú všetci s rovnakým počtom. Bez cieľov: ak bunker prežije, vyhrajú všetci preživší; ak padne, nikto."
+        "Tri hrozby prichádzajú po jednej. Na zvládnutie hrozby treba 2 body obrany. Vhodná miestnosť dá 1 bod. Každý preživší tajne dá jednu vhodnú kartu (+1) alebo nič; karta zaberie iba raz. Čo chýba, pokryjú zásoby bunkra.",
+        "Bunker vydrží, ak sú zvládnuté aspoň dve hrozby z troch, so sabotérom všetky tri. Potom (ak je zapnutý) AI napíše epilóg: čo sa s bunkrom stalo.",
+        "Vyhráva ten, kto má najviac bodov; pri rovnosti všetci rovnakí. Ak je v hre sabotér a bunker padne, vyhráva sabotér sám. „Hrať znova“ vráti celú partiu do čakárne."
       ],
       "scoring": [
         [
@@ -524,6 +579,10 @@
         ],
         [
           "Splnený tajný cieľ",
+          "+2"
+        ],
+        [
+          "Spoločný cieľ tímu vonku",
           "+2"
         ],
         [
@@ -545,8 +604,10 @@
         "Akčné karty: po dve každému. Vypnuté = čistá hra bez prekvapení.",
         "Z rádia: správy kola. Vypnuté = žiadne udalosti.",
         "Epilóg AI: na konci rozpráva, čo sa stalo. Vypnutý = len výsledky.",
-        "Tajné ciele: po +2 body, plus bonus za vyhnanie. Vypnuté = ak bunker prežije, vyhrajú spolu všetci preživší; ak padne, nikto.",
-        "Závet: závet vyhnaného. Vypnutý = len posledné slovo, potom „Hotovo“ alebo časovač."
+        "Tajné ciele: po +2 body, plus bonus za vyhnanie. Vypnuté: vyhrajú preživší, ak bunker vydrží, a tím vonku, ak sa splní jeho cieľ.",
+        "Závet: závet vyhnaného. Vypnutý = len posledné slovo, potom „Hotovo“ alebo časovač.",
+        "Tím vonku: ťahy a spoločný cieľ vyhnaných. Vypnutý = vyhnaní iba hlasujú.",
+        "Sabotér (od 6 hráčov, štandardne vypnutý): jeden hráč tajne chce, aby bunker padol."
       ]
     },
     "tips": {
@@ -571,5 +632,74 @@
       "table-finale": "Finále: body všetkých hráčov",
       "phone-settings": "Nastavenie miestnosti v predsieni"
     }
+  },
+  "choice": {
+    "yes": "Áno",
+    "no": "Nie",
+    "rule": "Rozhoduje väčšina. Remíza alebo ticho znamená „nie“.",
+    "inside": "Rozhodujú tí, čo sú vnútri.",
+    "ifYes": "Ak áno",
+    "ifNo": "Ak nie",
+    "progress": "{done} z {total}"
+  },
+  "outcome": {
+    "nothing": "nič sa nezmení",
+    "stockUp": "+1 do zásob bunkra",
+    "stockDown": "−1 zo zásob bunkra",
+    "gamble": "podľa šťastia: +1 alebo −1 k zásobám",
+    "openOne": "náhodný hráč otvorí kartu",
+    "drawCards": "každý vnútri dostane akčnú kartu",
+    "peekRoom": "ďalšia miestnosť sa otvorí už teraz",
+    "discussSeconds": "na spor {seconds} s"
+  },
+  "outside": {
+    "title": "Tím vonku",
+    "goalHold": "Spoločný tajný cieľ: bunker vydrží (+2 každému).",
+    "goalFall": "Spoločný tajný cieľ: bunker padne (+2 každému).",
+    "lead": "Jeden ťah za kolo, do konca sporu. Rozhoduje väčšina; čo presne ste urobili, sa bunker dozvie až vo finále.",
+    "supply": "Poslať zásoby",
+    "supplyHint": "+1 do zásob bunkra",
+    "storm": "Rozpútať búrku",
+    "stormHint": "jedna hrozba zosilnie",
+    "spy": "Nazrieť cez škáru",
+    "spyHint": "vybraný hráč otvorí náhodnú kartu",
+    "mates": "Voľba tímu",
+    "undecided": "rozmýšľa",
+    "closed": "Ťah je hotový. Ďalší bude v novom kole."
+  },
+  "defence": {
+    "title": "Obrana bunkra",
+    "threatN": "Hrozba {n} z 3",
+    "need": "Treba {need, plural, one {# bod} few {# body} many {# bodu} other {# bodov}} obrany",
+    "storm": "Vonku zúri búrka: táto hrozba je silnejšia",
+    "room": "Miestnosť už pomáha: +1",
+    "noRoom": "Žiadna miestnosť nepomôže",
+    "stock": "Zásoby bunkra: {n}",
+    "pick": "Daj jednu kartu: +1 bod. Karta zaberie iba raz. Voľba je tajná, kým sa nerozhodnú všetci.",
+    "none": "Žiadna tvoja karta nepomôže. Nikto sa to nedozvie.",
+    "give": "Dať",
+    "nothing": "Nedať nič",
+    "given": "Dávaš: {card}",
+    "gaveNothing": "Nedávaš nič",
+    "watch": "Rozhodujú tí, čo sú vnútri. Sleduj, čo obetujú.",
+    "closedShort": "zvládnutá",
+    "openShort": "prerazila",
+    "points": "{points} z {need}",
+    "fromStock": "zásoby +{n}",
+    "silent": "Kto mlčí, dá vhodnú kartu automaticky."
+  },
+  "award": {
+    "hated": "Najmenej obľúbená osoba",
+    "hatedWhy": "najviac hlasov proti",
+    "defender": "Opora bunkra",
+    "defenderWhy": "najviac kariet v obrane",
+    "greedy": "Pomoc bola tak blízko",
+    "greedyWhy": "vhodná karta zostala v ruke",
+    "darkHorse": "Čierny kôň",
+    "darkHorseWhy": "najviac zatvorených kariet až do konca",
+    "voice": "Hlas ľudu",
+    "voiceWhy": "hlas sa najčastejšie zhodoval s vyhnaním",
+    "cardsharp": "Majstrovská ruka",
+    "cardsharpWhy": "najviac zahraných akčných kariet"
   }
 }
