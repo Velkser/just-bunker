@@ -53,7 +53,8 @@
     "nothing-to-steal": "Tomuto hráčovi nezostali akčné karty.",
     "before-the-vote": "Neskoro: karta sa hrá pred hlasovaním.",
     "too-few-candidates": "Nedá sa: potom by nebolo za koho hlasovať.",
-    "no-such-threat": "Táto hrozba je ešte zatvorená."
+    "no-such-threat": "Táto hrozba je ešte zatvorená.",
+    "threat-passed": "Neskoro: táto hrozba je už za vami."
   },
   "join": {
     "started": "Hra už beží. Môžeš sledovať stôl.",
@@ -665,13 +666,16 @@
     "spyHint": "vybraný hráč otvorí náhodnú kartu",
     "mates": "Voľba tímu",
     "undecided": "rozmýšľa",
-    "closed": "Ťah je hotový. Ďalší bude v novom kole."
+    "closed": "Ťah je hotový. Ďalší bude v novom kole.",
+    "goalSaboteur": "Tím chce, aby bunker vydržal. Ty potrebuješ, aby padol: neprezraď sa.",
+    "goalHoldSide": "Spoločný tajný cieľ: vyhráte, ak bunker vydrží.",
+    "goalFallSide": "Spoločný tajný cieľ: vyhráte, ak bunker padne."
   },
   "defence": {
     "title": "Obrana bunkra",
     "threatN": "Hrozba {n} z 3",
     "need": "Treba {need, plural, one {# bod} few {# body} many {# bodu} other {# bodov}} obrany",
-    "storm": "Vonku zúri búrka: táto hrozba je silnejšia",
+    "storm": "Zásoby chýbajú: táto hrozba je silnejšia",
     "room": "Miestnosť už pomáha: +1",
     "noRoom": "Žiadna miestnosť nepomôže",
     "stock": "Zásoby bunkra: {n}",

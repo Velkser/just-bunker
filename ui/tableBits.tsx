@@ -87,10 +87,15 @@ export function CardRow({
 }
 
 /** Which card was opened last, and by whom: read from the open sets between two views. */
-export function useNewlyOpened(game: GameView | null) {
+export function useNewlyOpened(game: GameView | null | undefined) {
   const seen = useRef(new Map<string, Trait[]>())
   const [recent, setRecent] = useState<{ seat: string; trait: Trait } | null>(null)
   useEffect(() => {
+    if (game === null) {
+      // The lobby: a rematch deals new cards to the same people.
+      seen.current.clear()
+      setRecent(null)
+    }
     if (!game) return
     const decided = game.phase.kind === 'finale' || game.phase.kind === 'over'
     if (decided) return
@@ -113,13 +118,18 @@ const phaseKey = (game: GameView) => {
 const STEP_MS = 900
 const TAIL_MS = 5500
 
-/** The vote that has just been counted, for as long as its reveal runs; a table opened later does not replay old votes. */
-export function useVoteReveal(game: GameView | null) {
+/** The vote that has just been counted, for as long as its reveal runs; a table opened later does not replay old votes. undefined: not loaded yet; null: the lobby. */
+export function useVoteReveal(game: GameView | null | undefined) {
   const count = useRef<number | null>(null)
   const started = useRef<string | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [active, setActive] = useState<VoteRecord | null>(null)
   useEffect(() => {
+    if (game === null) {
+      count.current = 0
+      started.current = null
+      setActive(null)
+    }
     if (!game) return
     if (count.current === null) {
       count.current = game.votes.length

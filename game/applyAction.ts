@@ -78,7 +78,7 @@ export function applyAction(s: GameState, a: Action, actor: SeatId, now: number,
       turn.answer(me, a.answer)
       break
     case 'offer':
-      turn.offer(me, a.trait)
+      turn.offer(me, a.threat, a.trait)
       break
     case 'outside':
       turn.moveOutside(me, a.move)
@@ -296,11 +296,13 @@ class Turn {
     this.game.phase = { kind: 'defence', offers: {}, results: [], deadline: this.seconds(DEFENCE_OFFER_SECONDS) }
   }
 
-  offer(me: Player, trait: Trait | null) {
+  offer(me: Player, threat: string, trait: Trait | null) {
     const phase = this.game.phase
     if (phase.kind !== 'defence') throw new GameRuleError('not-now')
     if (me.exiledInRound !== null) throw new GameRuleError('exiled')
-    if (trait && !fittingTraits(me, threatsOf(this.game)[phase.results.length]!, phase.results).includes(trait)) throw new GameRuleError('does-not-help')
+    // A choice made as the time ran out must not land on the threat that came after.
+    if (threat !== threatsOf(this.game)[phase.results.length]) throw new GameRuleError('threat-passed')
+    if (trait && !fittingTraits(me, threat, phase.results).includes(trait)) throw new GameRuleError('does-not-help')
     phase.offers[me.id] = trait
     if (this.alive.every(player => phase.offers[player.id] !== undefined)) this.resolveOffers(phase)
   }

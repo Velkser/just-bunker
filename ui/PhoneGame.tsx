@@ -56,6 +56,8 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
   const phaseKind = game.phase.kind
   useEffect(() => {
     if (phaseKind !== 'vote') setVoting(false)
+    // These two are answered in the dossier, and only while the clock runs.
+    if (phaseKind === 'choice' || phaseKind === 'defence') setTab('dossier')
   }, [phaseKind])
 
   const phase = game.phase
@@ -142,7 +144,7 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
       </div>
 
       <CardSheet picked={picked} onClose={() => setPicked(null)} view={view} game={game} room={room} rule={rule} />
-      {phase.kind === 'vote' && <VoteSheet open={voting} onClose={() => setVoting(false)} view={view} game={game} phase={phase} room={room} />}
+      {phase.kind === 'vote' && <VoteSheet key={`${game.votes.length}:${phase.attempt}`} open={voting} onClose={() => setVoting(false)} view={view} game={game} phase={phase} room={room} />}
     </div>
   )
 }

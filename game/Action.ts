@@ -12,7 +12,7 @@ export const ActionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('kick'), seat }),
   z.object({ type: z.literal('rematch') }),
   z.object({ type: z.literal('answer'), answer: z.enum(['yes', 'no']) }),
-  z.object({ type: z.literal('offer'), trait: trait.nullable() }),
+  z.object({ type: z.literal('offer'), threat: z.string(), trait: trait.nullable() }),
   z.object({
     type: z.literal('outside'),
     move: z.discriminatedUnion('do', [z.object({ do: z.literal('supply') }), z.object({ do: z.literal('storm') }), z.object({ do: z.literal('spy'), target: seat })]),

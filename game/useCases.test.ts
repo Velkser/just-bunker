@@ -4,7 +4,7 @@ import { actionCard, actionCards, catastropheCard, events, goals } from '../cont
 import type { Action } from './Action.ts'
 import { applyAction } from './applyAction.ts'
 import { createRng, type Rng } from './createRng.ts'
-import { autoDefence } from './defence.ts'
+import { autoDefence, threatsOf } from './defence.ts'
 import { GameRuleError } from './GameRuleError.ts'
 import { createLobby, type Game, type GameState, type SeatId } from './GameState.ts'
 import type { RoomSettings } from './RoomSettings.ts'
@@ -128,7 +128,7 @@ function noisyMove(s: GameState, rng: Rng): [SeatId, Action] {
     case 'choice':
       return [anyone.id, { type: 'answer', answer: rng.pick(['yes', 'no'] as const) }]
     case 'defence':
-      return [anyone.id, { type: 'offer', trait: rng.next() < 0.3 ? null : rng.pick(TRAITS) }]
+      return [anyone.id, { type: 'offer', threat: threatsOf(game)[phase.results.length]!, trait: rng.next() < 0.3 ? null : rng.pick(TRAITS) }]
     case 'vote': {
       const waiting = players.filter(player => phase.ballots[player.id] === undefined)
       const voter = waiting.length > 0 ? rng.pick(waiting) : anyone

@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import type { OutsideMove } from '../game/GameState.ts'
 import type { GameView, View } from '../game/viewFor.ts'
 import type { RoomView } from '../realtime/useRoomView.ts'
 import { Block } from './Block.tsx'
@@ -18,8 +19,7 @@ export function PhoneOutside({ view, game, room }: { view: View; game: GameView;
   const mine = view.me ? outside.moves[view.me] : undefined
   const mates = game.players.filter(isOut)
   const targets = game.players.filter(player => !isOut(player) && Object.keys(player.open).length < 6)
-  const name = (id: string) => {
-    const move = outside.moves[id]
+  const name = (move: OutsideMove | undefined) => {
     if (!move) return t('undecided')
     return move.do === 'spy' ? `${t('spy')}: ${playerName(game, move.target)}` : t(move.do)
   }
@@ -29,7 +29,7 @@ export function PhoneOutside({ view, game, room }: { view: View; game: GameView;
       <h2 id="outside" className="title m-0 text-[24px]">
         {t('title')}
       </h2>
-      <p className="m-0 font-600">{t(outside.goal === 'hold' ? 'goalHold' : 'goalFall')}</p>
+      <p className="m-0 font-600">{game.mine?.saboteur ? t('goalSaboteur') : t(`${outside.goal === 'hold' ? 'goalHold' : 'goalFall'}${view.settings.goals ? '' : 'Side'}`)}</p>
       {open ? (
         <>
           <p className="m-0 text-[15px] text-muted">{t('lead')}</p>
@@ -64,10 +64,16 @@ export function PhoneOutside({ view, game, room }: { view: View; game: GameView;
           {mates.length > 1 && (
             <div className="grid gap-1 border-t-2 border-edge pt-2">
               <span className="label text-muted">{t('mates')}</span>
-              {mates.map(player => (
+              {/* With a saboteur about, the server sends the others' moves without names. */}
+              {view.settings.saboteur && Object.entries(outside.moves).filter(([id]) => id !== view.me).map(([id, move]) => (
+                <p key={id} className="m-0 text-[15px] text-muted">
+                  {name(move)}
+                </p>
+              ))}
+              {!view.settings.saboteur && mates.map(player => (
                 <p key={player.id} className="m-0 flex justify-between gap-3 text-[15px]">
                   <span className="font-600">{player.name}</span>
-                  <span className="text-right text-muted">{name(player.id)}</span>
+                  <span className="text-right text-muted">{name(outside.moves[player.id])}</span>
                 </p>
               ))}
             </div>

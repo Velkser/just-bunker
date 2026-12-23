@@ -20,10 +20,11 @@ export function TableScreen({ code }: { code: string }) {
   const t = useTranslations()
   const errorText = useErrorText()
   const { view, error, clockOffset } = useRoomView(code, true)
-  const recent = useNewlyOpened(view?.game ?? null)
-  const reveal = useVoteReveal(view?.game ?? null)
-  const announcement = useAnnouncement(view ? view.game : undefined, null)
-  const sound = useTableSound(view?.game ?? null, clockOffset)
+  const game = view ? view.game : undefined
+  const recent = useNewlyOpened(game)
+  const reveal = useVoteReveal(game)
+  const announcement = useAnnouncement(game, null)
+  const sound = useTableSound(game, clockOffset)
 
   return (
     <TableStage>
@@ -37,7 +38,7 @@ export function TableScreen({ code }: { code: string }) {
         </TableFrame>
       )}
       {view && (
-        <button type="button" className="tsticker absolute bottom-[12px] right-[64px] z-[60] cursor-pointer" aria-pressed={sound.on} onClick={sound.toggle}>
+        <button type="button" className="tsticker absolute bottom-[12px] right-[64px] z-[60] cursor-pointer" data-sound onClick={sound.toggle}>
           {t(sound.on ? 'scene.soundOff' : 'scene.soundOn')}
         </button>
       )}

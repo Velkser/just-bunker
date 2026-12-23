@@ -98,7 +98,7 @@ function cueOf(game: GameView): { key: string; sound: keyof typeof SOUNDS } | nu
 }
 
 /** The shared screen's sounds, made on the spot. Off until someone turns them on: a browser only plays after a tap. */
-export function useTableSound(game: GameView | null, clockOffset: number) {
+export function useTableSound(game: GameView | null | undefined, clockOffset: number) {
   const synth = useRef<Synth | null>(null)
   const context = useRef<AudioContext | null>(null)
   const [on, setOn] = useState(false)
@@ -115,21 +115,27 @@ export function useTableSound(game: GameView | null, clockOffset: number) {
   // Sound was on before a reload: the first tap anywhere brings it back.
   useEffect(() => {
     if (localStorage.getItem(KEY) !== '1') return
-    addEventListener('pointerdown', start, { once: true })
-    return () => removeEventListener('pointerdown', start)
+    const wake = (event: PointerEvent) => {
+      // The sound button turns it on by itself; waking here too would make the same tap turn it off again.
+      if (!(event.target instanceof Element && event.target.closest('[data-sound]'))) start()
+      removeEventListener('pointerdown', wake)
+    }
+    addEventListener('pointerdown', wake)
+    return () => removeEventListener('pointerdown', wake)
   }, [start])
 
   useEffect(() => () => void context.current?.close(), [])
 
-  const key = cue?.key ?? null
+  // From the lobby the first cue rings; on a reload mid-game it does not.
+  const key = game === null ? 'lobby' : (cue?.key ?? null)
   const sound = cue?.sound ?? null
   useEffect(() => {
-    if (key === null || sound === null || key === played.current) return
+    if (key === null || key === played.current) return
     // The questions of a round belong to it: the turns after them do not ring again.
     const again = played.current === key.replace('round:', 'choice:')
     const first = played.current === null
     played.current = key
-    if (on && !again && !first && synth.current) SOUNDS[sound](synth.current)
+    if (on && !again && !first && sound !== null && synth.current) SOUNDS[sound](synth.current)
   }, [key, sound, on])
 
   const deadline = game && 'deadline' in game.phase ? game.phase.deadline : null

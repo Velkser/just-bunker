@@ -1,6 +1,6 @@
 import type { Trait } from '../content/Card.ts'
 import { fittingTraits, helpingRoom, needOf, threatsOf } from './defence.ts'
-import type { Answer, FinaleResult, GameState, LogEntry, Outside, OutsideKind, OutsideMove, Player, Seat, SeatId, ThreatOutcome, VoteRecord, VoteStakes } from './GameState.ts'
+import type { Answer, FinaleResult, Game, GameState, LogEntry, Outside, OutsideKind, OutsideMove, Player, Seat, SeatId, ThreatOutcome, VoteRecord, VoteStakes } from './GameState.ts'
 import { openRoomCount, roomSettings } from './GameState.ts'
 import type { RoomSettings } from './RoomSettings.ts'
 
@@ -155,8 +155,16 @@ export function viewFor(s: GameState, seat: SeatId | 'table', now: number): View
       mine: own
         ? { character: own.character, revealed: own.revealed, actions: own.actions, goal: own.goal, goalTarget: own.goalTarget, saboteur: own.saboteur }
         : null,
-      outside: game.outside && isOutside ? { goal: game.outside.goal, moves: game.outside.ballots } : null,
+      outside: game.outside && isOutside ? { goal: game.outside.goal, moves: movesFor(game, game.outside.ballots, seat) } : null,
       shielded: game.shielded,
     },
   }
+}
+
+/** With a saboteur about, a teammate's move could give them away: the others' moves come without names, in an order that says nothing. */
+function movesFor(game: Game, ballots: Outside['ballots'], me: SeatId): Outside['ballots'] {
+  if (!game.settings.saboteur) return ballots
+  const others = Object.entries(ballots).filter(([id]) => id !== me).map(([, move]) => move)
+  others.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)))
+  return { ...(ballots[me] && { [me]: ballots[me] }), ...Object.fromEntries(others.map((move, index) => [`other-${index}`, move])) }
 }

@@ -51,14 +51,14 @@ export function PhoneDefence({ view, game, phase, room }: { view: View; game: Ga
         <div className="grid gap-3">
           <p className="m-0 text-[15px]">{phase.fits.length > 0 ? t('pick') : t('none')}</p>
           {phase.fits.map(trait => (
-            <Block key={trait} full tone={phase.myOffer === trait ? 'primary' : 'secondary'} aria-pressed={phase.myOffer === trait} disabled={room.busy} className="!h-auto !min-h-14 !py-2" onClick={() => void room.act({ type: 'offer', trait })}>
+            <Block key={trait} full tone={phase.myOffer === trait ? 'primary' : 'secondary'} aria-pressed={phase.myOffer === trait} disabled={room.busy} className="!h-auto !min-h-14 !py-2" onClick={() => void room.act({ type: 'offer', threat: phase.threat, trait })}>
               <span className="grid text-left">
                 <span className="label opacity-80">{traitName(trait)}</span>
                 <span className="whitespace-normal text-[16px] leading-[1.25]">{card(trait)}</span>
               </span>
             </Block>
           ))}
-          <Block full tone={phase.myOffer === null ? 'primary' : 'ghost'} aria-pressed={phase.myOffer === null} disabled={room.busy} onClick={() => void room.act({ type: 'offer', trait: null })}>
+          <Block full tone={phase.myOffer === null ? 'primary' : 'ghost'} aria-pressed={phase.myOffer === null} disabled={room.busy} onClick={() => void room.act({ type: 'offer', threat: phase.threat, trait: null })}>
             {t('nothing')}
           </Block>
           <p className="m-0 text-center text-[14px] text-muted" role="status">

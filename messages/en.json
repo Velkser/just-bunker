@@ -53,7 +53,8 @@
     "nothing-to-steal": "This player has no action cards left.",
     "before-the-vote": "Too late: play it before the vote begins.",
     "too-few-candidates": "Not now: there would be nobody left to vote for.",
-    "no-such-threat": "This threat is still closed."
+    "no-such-threat": "This threat is still closed.",
+    "threat-passed": "Too late: this threat has passed."
   },
   "join": {
     "started": "The game is on. You can watch the table.",
@@ -665,13 +666,16 @@
     "spyHint": "the chosen player opens a random card",
     "mates": "The team's choice",
     "undecided": "thinking",
-    "closed": "The move is made. The next one comes next round."
+    "closed": "The move is made. The next one comes next round.",
+    "goalSaboteur": "The team wants the bunker to hold. You need it to fall: do not give yourself away.",
+    "goalHoldSide": "Shared secret goal: you win if the bunker holds.",
+    "goalFallSide": "Shared secret goal: you win if the bunker falls."
   },
   "defence": {
     "title": "The bunker's defence",
     "threatN": "Threat {n} of 3",
     "need": "{need, plural, one {# point} other {# points}} of defence needed",
-    "storm": "A storm outside: this threat is harder than usual",
+    "storm": "Supplies are short: this threat is harder than usual",
     "room": "A room already helps: +1",
     "noRoom": "No room helps",
     "stock": "The bunker's supplies: {n}",

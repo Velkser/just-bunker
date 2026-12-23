@@ -53,7 +53,18 @@ export function dealGame(seats: Seat[], settings: RoomSettings, rng: Rng): Omit<
 
 const isAboutPlayer = (goal: (typeof goals)[number]) => ['sameFate', 'targetExiled', 'targetSurvives', 'outlast'].includes(goal.check.kind)
 
-const drawsCards = ({ effect }: (typeof events)[number]) => effect.kind === 'choice' && [...effect.yes, ...effect.no].some(outcome => outcome.kind === 'drawCards')
+const brings = ({ effect }: (typeof events)[number], kind: 'drawCards' | 'peekRoom') => effect.kind === 'choice' && [...effect.yes, ...effect.no].some(outcome => outcome.kind === kind)
+
+const peeksRoom = (event: (typeof events)[number]) => brings(event, 'peekRoom')
+
+/** Leaves out news that would change nothing in this room. */
+function worksUnder(settings: RoomSettings, event: (typeof events)[number]): boolean {
+  const { effect } = event
+  if (effect.kind === 'exileBonus') return settings.goals
+  if (effect.kind === 'speechSeconds') return effect.seconds < settings.speechSeconds
+  if (effect.kind === 'discussSeconds') return effect.seconds !== settings.discussSeconds
+  return settings.actionCards || !brings(event, 'drawCards')
+}
 
 const opensCards = (event: (typeof events)[number]) => event.effect.kind === 'randomReveal' || event.effect.kind === 'revealTrait'
 
@@ -63,11 +74,15 @@ const opensCards = (event: (typeof events)[number]) => event.effect.kind === 'ra
  */
 function dealEvents(settings: RoomSettings, rng: Rng): string[] {
   const opener = rng.pick(events.filter(opensCards))
-  const quiet = rng.shuffle(events.filter(event => !opensCards(event) && (settings.actionCards || !drawsCards(event))))
+  const quiet = rng.shuffle(events.filter(event => !opensCards(event) && worksUnder(settings, event)))
   // At least one round asks the table something; the opener below may not land on it.
   const question = quiet.find(event => event.effect.kind === 'choice')!
   const dealt = [question, ...quiet.filter(event => event !== question)].slice(0, ROUNDS - 1)
   const order = rng.shuffle(dealt)
   order.splice(1 + Math.floor(rng.next() * (ROUNDS - 1)), 0, opener)
+  // Nobody can be exiled in round 1, and by round 5 there is no closed room left to look into.
+  const swap = (from: number, to: number) => ([order[from], order[to]] = [order[to]!, order[from]!])
+  if (order[0]!.effect.kind === 'exileBonus') swap(0, order.findIndex(event => event.effect.kind !== 'exileBonus' && !opensCards(event)))
+  if (peeksRoom(order[ROUNDS - 1]!)) swap(ROUNDS - 1, 1 + Math.floor(rng.next() * (ROUNDS - 2)))
   return order.map(event => event.id)
 }

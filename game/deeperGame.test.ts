@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { TRAITS, type ActionEffect } from '../content/Card.ts'
-import { actionCards, events, rooms } from '../content/decks.ts'
+import { actionCards, eventCard, events, rooms } from '../content/decks.ts'
 import type { Action } from './Action.ts'
 import { applyAction } from './applyAction.ts'
 import { createRng } from './createRng.ts'
@@ -72,11 +72,12 @@ describe('defence', () => {
       const threat = threatsOf(s.game!)[0]!
       const [trait] = fittingTraits(P(s, 's0'), threat, [])
       if (!trait) continue
-      const offered = act(s, { type: 'offer', trait }, 's0')
+      const offered = act(s, { type: 'offer', threat, trait }, 's0')
       const other = viewFor(offered, 's1', 0).game!.phase
       expect(other).toMatchObject({ kind: 'defence', offered: ['s0'] })
       expect(JSON.stringify(other)).not.toContain('myOffer')
-      const next = act(offered, { type: 'offer', trait: null }, 's1')
+      const next = act(offered, { type: 'offer', threat, trait: null }, 's1')
+      expect(code(() => act(next, { type: 'offer', threat, trait: null }, 's1'))).toBe('threat-passed')
       const phase = next.game!.phase
       if (phase.kind !== 'defence') throw new Error('expected the next threat')
       expect(phase.results[0]!.cards).toEqual([{ seat: 's0', trait }])
@@ -89,10 +90,11 @@ describe('defence', () => {
 
   test('a card that does not help is refused, and so is an exiled player', () => {
     const s = start()
-    const fits = fittingTraits(P(s, 's0'), threatsOf(s.game!)[0]!, [])
+    const threat = threatsOf(s.game!)[0]!
+    const fits = fittingTraits(P(s, 's0'), threat, [])
     const useless = TRAITS.find(trait => !fits.includes(trait))!
-    expect(code(() => act(s, { type: 'offer', trait: useless }, 's0'))).toBe('does-not-help')
-    expect(code(() => act(s, { type: 'offer', trait: null }, 's2'))).toBe('exiled')
+    expect(code(() => act(s, { type: 'offer', threat, trait: useless }, 's0'))).toBe('does-not-help')
+    expect(code(() => act(s, { type: 'offer', threat, trait: null }, 's2'))).toBe('exiled')
     expect(code(() => act(s, { type: 'skip' }, 's0'))).toBe('votes-pending')
   })
 
@@ -107,8 +109,9 @@ describe('defence', () => {
     for (let i = 0; i < 3; i++) {
       const phase = greedy.game!.phase
       if (phase.kind !== 'defence') throw new Error('expected defence')
-      if (fittingTraits(P(greedy, 's0'), threatsOf(greedy.game!)[i]!, phase.results).length > 0) had++
-      greedy = act(act(greedy, { type: 'offer', trait: null }, 's0'), { type: 'offer', trait: null }, 's1')
+      const threat = threatsOf(greedy.game!)[i]!
+      if (fittingTraits(P(greedy, 's0'), threat, phase.results).length > 0) had++
+      greedy = act(act(greedy, { type: 'offer', threat, trait: null }, 's0'), { type: 'offer', threat, trait: null }, 's1')
     }
     expect(greedy.game!.withheld.filter(seat => seat === 's0').length).toBe(had)
   })
@@ -349,5 +352,40 @@ describe('rematch and the lobby', () => {
     expect(viewFor(next, 's3', 0).me).toBeNull()
     expect(code(() => act(s, { type: 'kick', seat: 's3' }, 's1'))).toBe('host-only')
     expect(code(() => act(s, { type: 'kick', seat: 's0' }, 's0'))).toBe('target-self')
+  })
+})
+
+describe('dealt events', () => {
+  test('each one can do something in its round and under the room rules', () => {
+    for (let i = 0; i < 300; i++) {
+      const goals = i % 2 === 0
+      const s = act(lobby(i % 3 === 0 ? 7 : 5, { goals }), { type: 'start' }, 's0')
+      const effects = s.game!.events.map(id => eventCard(id).effect)
+      expect(effects).toHaveLength(5)
+      expect(new Set(s.game!.events).size).toBe(5)
+      expect(effects[0]!.kind).not.toBe('exileBonus')
+      expect(['randomReveal', 'revealTrait']).not.toContain(effects[0]!.kind)
+      if (!goals) expect(effects.some(effect => effect.kind === 'exileBonus')).toBe(false)
+      const last = effects[4]!
+      expect(last.kind === 'choice' && last.yes.some(outcome => outcome.kind === 'peekRoom')).toBe(false)
+      for (const effect of effects) if (effect.kind === 'speechSeconds') expect(effect.seconds).toBeLessThan(s.game!.settings.speechSeconds)
+    }
+  })
+})
+
+describe('a saboteur outside', () => {
+  test("the exiled see each other's moves without names", () => {
+    const s = put(discuss, { players: 6, round: 4, out: ['s3', 's4', 's5'], chosen: { saboteur: true } })
+    const moved = act(act(s, { type: 'outside', move: { do: 'storm' } }, 's3'), { type: 'outside', move: { do: 'supply' } }, 's4')
+    expect(viewFor(moved, 's4', 0).game!.outside!.moves).toEqual({ s4: { do: 'supply' }, 'other-0': { do: 'storm' } })
+  })
+
+  test('scores nothing when the bunker holds', () => {
+    for (let i = 0; i < 60; i++) {
+      const { game } = put(discuss, { players: 6, round: 5, out: ['s3', 's4', 's5'], chosen: { saboteur: true } })
+      const result = resolveFinale(game!, autoDefence(game!).map(threat => ({ ...threat, covered: true })))
+      expect(result.scores.find(score => score.seat === result.saboteur)!.total).toBe(0)
+      expect(result.winners).not.toContain(result.saboteur!)
+    }
   })
 })

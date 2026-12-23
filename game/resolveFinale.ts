@@ -70,13 +70,15 @@ export function resolveFinale(game: Game, threats: ThreatOutcome[]): FinaleResul
 
   const scores: Score[] = game.players.map(player => {
     const survivor = player.exiledInRound === null
-    const base = survivor ? (bunkerSurvives ? SURVIVOR_POINTS : SURVIVOR_POINTS_IF_FALLEN) : 0
+    // A saboteur plays only for the fall: a bunker that held brings them nothing.
+    const foiled = player.saboteur && bunkerSurvives
+    const base = foiled ? 0 : survivor ? (bunkerSurvives ? SURVIVOR_POINTS : SURVIVOR_POINTS_IF_FALLEN) : 0
     const met = goalMet(player)
     const goalPoints = met ? GOAL_POINTS : 0
     const eventId = !game.settings.goals || player.exiledInRound === null ? undefined : game.events[player.exiledInRound - 1]
     const event = eventId ? eventCard(eventId).effect : null
-    const eventBonus = event?.kind === 'exileBonus' ? event.points : 0
-    const outsidePoints = !survivor && outside?.met ? OUTSIDE_POINTS : 0
+    const eventBonus = !foiled && event?.kind === 'exileBonus' ? event.points : 0
+    const outsidePoints = !foiled && !survivor && outside?.met ? OUTSIDE_POINTS : 0
     return { seat: player.id, survivor, base, goalMet: met, goalPoints, eventBonus, outsidePoints, total: base + goalPoints + eventBonus + outsidePoints }
   })
 

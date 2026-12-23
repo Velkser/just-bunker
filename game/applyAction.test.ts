@@ -53,8 +53,9 @@ function botMove(s: GameState, bot: Rng): [SeatId, Action] | null {
     case 'defence': {
       if (bot.next() < 0.1) return [host, { type: 'tick' }]
       const me = bot.pick(alive.filter(player => phase.offers[player.id] === undefined))
-      const fits = fittingTraits(me, threatsOf(game)[phase.results.length]!, phase.results)
-      return [me.id, { type: 'offer', trait: fits.length > 0 && bot.next() < 0.85 ? bot.pick(fits) : null }]
+      const threat = threatsOf(game)[phase.results.length]!
+      const fits = fittingTraits(me, threat, phase.results)
+      return [me.id, { type: 'offer', threat, trait: fits.length > 0 && bot.next() < 0.85 ? bot.pick(fits) : null }]
     }
     case 'discuss': {
       const outsider = game.players.find(player => player.exiledInRound !== null && !game.outside?.ballots[player.id])
