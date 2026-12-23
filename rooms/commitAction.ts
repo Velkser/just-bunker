@@ -10,7 +10,8 @@ import { roomsTable } from './roomsTable.ts'
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0]
 
-const ATTEMPTS = 4
+/** Eight phones voting in the same second all hit the lock: each round one write lands, so a loser needs as many retries as there are rivals. */
+const ATTEMPTS = 12
 
 /**
  * Applies an action with an optimistic lock on the room's version: a concurrent write makes it re-read and re-apply.
@@ -23,6 +24,7 @@ export async function commitAction(
   alongside?: (tx: Tx) => Promise<unknown>,
 ): Promise<number> {
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+    if (attempt > 0) await new Promise(resolve => setTimeout(resolve, Math.random() * 40 * attempt))
     const room = await loadRoom(code)
     const rng = createRng(`${room.state.seed}:${room.version}`)
     const state = applyAction(room.state, action, actor, Date.now(), rng)
@@ -39,7 +41,8 @@ export async function commitAction(
       return true
     })
     if (written) {
-      await publishVersion(code, version)
+      // The commit is the operation; the publish only tells screens to refetch. A failed one must not fail a write that happened.
+      await publishVersion(code, version).catch(error => console.error(`room ${code}: publishing version ${version} failed`, error))
       return version
     }
   }

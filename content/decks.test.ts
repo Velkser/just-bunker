@@ -1,7 +1,10 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, test } from 'bun:test'
 import { TRAITS, type Tag } from './Card.ts'
 import { actionCards, catastrophes, events, goals, rooms, threats, traitDecks } from './decks.ts'
 import { LOCALES } from '../i18n/locales.ts'
+import { goalHitRates } from '../scripts/simulateGoals.ts'
+import { artCards, cardImagePath } from './paper.ts'
 
 const deckTags = new Set<Tag>([...Object.values(traitDecks).flat(), ...rooms].flatMap(card => card.tags))
 
@@ -43,5 +46,23 @@ describe('content', () => {
     expect(goals.length).toBeGreaterThanOrEqual(8)
     expect(rooms.length).toBeGreaterThanOrEqual(5)
     expect(events.length).toBeGreaterThanOrEqual(5)
+  })
+
+  test('every card has an art subject, and no goal text names points', () => {
+    expect(artCards.length).toBeGreaterThan(300)
+    for (const card of artCards) expect(card.art.trim().length).toBeGreaterThan(20)
+    for (const goal of goals) for (const locale of LOCALES) expect(goal.text[locale]).not.toMatch(/\d|очк|bod/i)
+  })
+
+  // About half the table is exiled (2 seats of 4–5), so "be exiled" alone lands near 55%: the band is 30–60%.
+  test('every goal is met in 30-60% of simulated games', () => {
+    for (const row of goalHitRates(1500)) {
+      expect(row.rate, row.id).toBeGreaterThanOrEqual(0.3)
+      expect(row.rate, row.id).toBeLessThanOrEqual(0.6)
+    }
+  })
+
+  test.skipIf(!process.env.CHECK_CARD_IMAGES)('every card has its picture', () => {
+    for (const card of artCards) expect(existsSync(`public${cardImagePath(card.deck, card.id)}`), `${card.deck}/${card.id}`).toBe(true)
   })
 })

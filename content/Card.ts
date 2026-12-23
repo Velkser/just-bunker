@@ -27,9 +27,12 @@ export type Tag =
 export const TRAITS = ['profession', 'health', 'biology', 'hobby', 'baggage', 'fact'] as const
 export type Trait = (typeof TRAITS)[number]
 
-export type Card = { id: string; text: Text; tags: Tag[] }
+/** Short English subject for an illustrator: one concrete, funny, drawable thing; no lettering; figures are gender-neutral. */
+export type Art = string
 
-export type Threat = { id: string; text: Text; coveredBy: Tag[] }
+export type Card = { id: string; text: Text; tags: Tag[]; art: Art }
+
+export type Threat = { id: string; text: Text; coveredBy: Tag[]; art: Art }
 
 export type Catastrophe = {
   id: string
@@ -38,6 +41,7 @@ export type Catastrophe = {
   description: Text
   /** Exactly three threat ids from `threats`. */
   threats: [string, string, string]
+  art: Art
 }
 
 export type EventEffect =
@@ -48,7 +52,7 @@ export type EventEffect =
   | { kind: 'randomReveal' }
   | { kind: 'revealTrait'; trait: Trait }
 
-export type EventCard = { id: string; title: Text; text: Text; effect: EventEffect }
+export type EventCard = { id: string; title: Text; text: Text; effect: EventEffect; art: Art }
 
 export type ActionEffect =
   | { kind: 'swap'; trait: Trait }
@@ -57,7 +61,7 @@ export type ActionEffect =
   | { kind: 'doubleVote' }
   | { kind: 'cancelVote' }
 
-export type ActionCard = { id: string; title: Text; text: Text; effect: ActionEffect }
+export type ActionCard = { id: string; title: Text; text: Text; effect: ActionEffect; art: Art }
 
 export type GoalCheck =
   | { kind: 'survivorHasTag'; tag: Tag }
@@ -70,4 +74,4 @@ export type GoalCheck =
   | { kind: 'selfSurvives' }
   | { kind: 'selfExiled' }
 
-export type GoalCard = { id: string; text: Text; check: GoalCheck }
+export type GoalCard = { id: string; text: Text; check: GoalCheck; art: Art }

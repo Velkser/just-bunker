@@ -2,18 +2,19 @@ import { describe, expect, test } from 'bun:test'
 import { TRAITS } from '../content/Card.ts'
 import { actionCard } from '../content/decks.ts'
 import type { Action } from './Action.ts'
-import { applyAction } from './applyAction.ts'
+import { applyAction, CHOOSE_SECONDS } from './applyAction.ts'
 import { createRng, type Rng } from './createRng.ts'
 import { GameRuleError } from './GameRuleError.ts'
-import { BUNKER_SEATS, createLobby, type Game, type GameState, type SeatId } from './GameState.ts'
+import { createLobby, roomSettings, type Game, type GameState, type SeatId } from './GameState.ts'
+import { defaultSettings, type RoomSettings } from './RoomSettings.ts'
 import { viewFor } from './viewFor.ts'
 
 const HOUR = 60 * 60 * 1000
 
-function lobby(players: number, seed = 'seed'): GameState {
+function lobby(players: number, seed = 'seed', chosen: Partial<RoomSettings> = {}): GameState {
   let s = createLobby(seed, 'ru')
   for (let i = 0; i < players; i++) s = applyAction(s, { type: 'join', name: `P${i}` }, `s${i}`, 0, createRng('join'))
-  return s
+  return applyAction(s, { type: 'configure', settings: chosen }, 's0', 0, createRng('configure'))
 }
 
 /** Plays one legal move for whoever is due; returns the actor and action, or null when the game waits for the epilogue. */
@@ -39,9 +40,8 @@ function botMove(s: GameState, bot: Rng): [SeatId, Action] | null {
       if (!phase.hasRevealed) {
         const closed = TRAITS.filter(trait => !me.revealed.includes(trait))
         if (closed.length === 0) return [me.id, { type: 'endTurn' }]
-        const mustProfession = game.round === 1 && closed.includes('profession')
         if (bot.next() < 0.1) return [host, { type: 'skip' }]
-        return [me.id, { type: 'reveal', trait: mustProfession ? 'profession' : bot.pick(closed) }]
+        return [me.id, { type: 'reveal', trait: bot.pick(closed) }]
       }
       return [me.id, { type: 'endTurn' }]
     }
@@ -49,6 +49,8 @@ function botMove(s: GameState, bot: Rng): [SeatId, Action] | null {
     case 'tiebreak':
       return bot.next() < 0.5 ? [host, { type: 'skip' }] : [host, { type: 'tick' }]
     case 'vote': {
+      // Sometimes the deadline closes the vote with ballots missing.
+      if (bot.next() < 0.1) return [host, { type: 'tick' }]
       const waiting = game.players.filter(player => phase.ballots[player.id] === undefined)
       const voter = bot.pick(waiting)
       const card = voter.exiledInRound === null ? voter.actions.find(action => !action.used) : undefined
@@ -78,9 +80,23 @@ function botMove(s: GameState, bot: Rng): [SeatId, Action] | null {
   }
 }
 
-function play(players: number, seed: string): GameState {
+/** Rules that must hold after every single move. */
+function expectInvariants(s: GameState) {
+  const game = s.game!
+  for (const player of game.players) {
+    expect(player.marks).toBeLessThanOrEqual(2)
+    if (player.marks >= 2) expect(player.exiledInRound).not.toBeNull()
+  }
+  const phase = game.phase
+  if (phase.kind === 'vote' && phase.stakes === 'mark' && phase.attempt === 1) {
+    for (const id of game.immune) expect(phase.candidates).not.toContain(id)
+  }
+  for (const id of game.immune) expect(game.players.find(player => player.id === id)!.exiledInRound).toBeNull()
+}
+
+function play(players: number, seed: string, chosen: Partial<RoomSettings> = {}): GameState {
   const bot = createRng(`bot:${seed}`)
-  let s = lobby(players, seed)
+  let s = lobby(players, seed, chosen)
   let version = 0
   let now = 1_000
   s = applyAction(s, { type: 'start' }, s.hostId!, now, createRng(`${seed}:${version++}`))
@@ -90,6 +106,7 @@ function play(players: number, seed: string): GameState {
     const [actor, action] = move
     now += action.type === 'tick' ? HOUR : 1_000
     s = applyAction(s, action, actor, now, createRng(`${seed}:${version++}`))
+    expectInvariants(s)
   }
   throw new Error(`game ${seed} did not finish`)
 }
@@ -105,15 +122,20 @@ function rule(fn: () => unknown): string {
 }
 
 describe('a full game', () => {
-  for (const players of [4, 5, 6, 8]) {
-    test(`${players} players, 100 seeds: ends with ${BUNKER_SEATS} survivors and consistent scores`, () => {
-      for (let i = 0; i < 100; i++) {
-        const s = play(players, `p${players}-${i}`)
+  const combos = (['single', 'twoMarks'] as const).flatMap(exile =>
+    [4, 5, 6, 7, 8].flatMap(players =>
+      ([2, 3, 4] as const).filter(seats => seats < players).map(seats => ({ exile, players, seats })),
+    ),
+  )
+  for (const { exile, players, seats } of combos) {
+    test(`${exile}, ${players} players, ${seats} seats, 20 seeds: ends with ${seats} survivors and consistent scores`, () => {
+      for (let i = 0; i < 20; i++) {
+        const s = play(players, `${exile}-${players}-${seats}-${i}`, { exile, seats })
         const game = s.game!
         expect(game.phase.kind).toBe('finale')
         if (game.phase.kind !== 'finale') return
         const survivors = game.players.filter(player => player.exiledInRound === null)
-        expect(survivors.length).toBe(BUNKER_SEATS)
+        expect(survivors.length).toBe(seats)
         expect(game.round).toBe(5)
 
         const { result } = game.phase
@@ -133,6 +155,17 @@ describe('a full game', () => {
     })
   }
 
+  test('with the epilogue off the finale is over at once and no story is accepted', () => {
+    const s = play(5, 'no-story', { epilogue: false })
+    expect(s.game!.phase).toMatchObject({ kind: 'over', epilogue: null })
+    expect(rule(() => applyAction(s, { type: 'setEpilogue', text: 'x' }, 's0', 0, createRng('x')))).toBe('epilogue-off')
+  })
+
+  test('with action cards off nobody holds any', () => {
+    const s = applyAction(lobby(5, 'seed', { actionCards: false }), { type: 'start' }, 's0', 0, createRng('deal'))
+    for (const player of s.game!.players) expect(player.actions).toEqual([])
+  })
+
   test('the same seed replays the same game', () => {
     expect(play(5, 'replay')).toEqual(play(5, 'replay'))
   })
@@ -151,14 +184,40 @@ describe('rules', () => {
     expect(rule(() => applyAction(lobby(3), { type: 'start' }, 's0', 0, createRng('x')))).toBe('too-few-players')
   })
 
-  test('the first round opens professions first, on your own turn only', () => {
+  test('round one opens the profession for everyone by itself; the first turn is for talking', () => {
     const s = started()
     const me = speaker(s)
-    const other = s.game!.players.find(player => player.id !== me)!.id
-    if (s.game!.players.find(player => player.id === me)!.revealed.includes('profession')) return
-    expect(rule(() => applyAction(s, { type: 'reveal', trait: 'health' }, me, 0, createRng('x')))).toBe('profession-first')
-    expect(rule(() => applyAction(s, { type: 'reveal', trait: 'profession' }, other, 0, createRng('x')))).toBe('not-your-turn')
-    expect(rule(() => applyAction(s, { type: 'endTurn' }, me, 0, createRng('x')))).toBe('reveal-first')
+    for (const player of s.game!.players) expect(player.revealed).toEqual(['profession'])
+    expect(s.game!.log.filter(entry => entry.kind === 'reveal' && entry.cause === 'round1')).toHaveLength(s.game!.players.length)
+    expect(s.game!.phase).toMatchObject({ kind: 'reveal', hasRevealed: true, deadline: s.game!.settings.speechSeconds * 1000 })
+    expect(rule(() => applyAction(s, { type: 'reveal', trait: 'health' }, me, 0, createRng('x')))).toBe('already-revealed')
+  })
+
+  test('choosing and speaking have their own timers; the turn ends only after the speech', () => {
+    let s = applyAction(lobby(5, 'seed', { events: false }), { type: 'start' }, 's0', 0, createRng('deal'))
+    let clock = 0
+    while (s.game!.round === 1) {
+      clock = (s.game!.phase as { deadline: number }).deadline
+      s = applyAction(s, { type: 'tick' }, 's1', clock, createRng('x'))
+    }
+    const HOUR = clock
+    const second = speaker(s)
+    expect(s.game!.phase).toMatchObject({ kind: 'reveal', hasRevealed: false, deadline: HOUR + CHOOSE_SECONDS * 1000 })
+    const other = s.game!.players.find(player => player.id !== second)!.id
+    expect(rule(() => applyAction(s, { type: 'endTurn' }, second, HOUR, createRng('x')))).toBe('reveal-first')
+    expect(rule(() => applyAction(s, { type: 'endTurn' }, other, HOUR, createRng('x')))).toBe('not-your-turn')
+
+    const late = HOUR + CHOOSE_SECONDS * 1000
+    const timedOut = applyAction(s, { type: 'tick' }, 's1', late, createRng('x'))
+    expect(timedOut.game!.phase).toMatchObject({ kind: 'reveal', speaker: second, hasRevealed: true, deadline: late + s.game!.settings.speechSeconds * 1000 })
+    expect(timedOut.game!.players.find(player => player.id === second)!.revealed).toHaveLength(2)
+    expect(timedOut.game!.log.at(-1)).toMatchObject({ kind: 'reveal', seat: second, cause: 'timeout' })
+
+    const chosen = applyAction(s, { type: 'reveal', trait: 'health' }, second, HOUR + 5000, createRng('x'))
+    expect(chosen.game!.phase).toMatchObject({ hasRevealed: true, deadline: HOUR + 5000 + s.game!.settings.speechSeconds * 1000 })
+    const done = applyAction(chosen, { type: 'endTurn' }, second, HOUR + 6000, createRng('x'))
+    expect(done.game!.phase).toMatchObject({ kind: 'reveal', hasRevealed: false })
+    expect((done.game!.phase as { speaker: SeatId }).speaker).not.toBe(second)
   })
 
   test('a tick before the deadline is refused; after it the speaker is moved on', () => {
@@ -166,7 +225,6 @@ describe('rules', () => {
     expect(rule(() => applyAction(s, { type: 'tick' }, 's1', 0, createRng('x')))).toBe('not-yet')
     const next = applyAction(s, { type: 'tick' }, 's1', HOUR, createRng('x'))
     const before = speaker(s)
-    expect(next.game!.players.find(player => player.id === before)!.revealed.length).toBeGreaterThan(0)
     expect(next.game!.phase.kind === 'reveal' && next.game!.phase.speaker).not.toBe(before)
   })
 
@@ -174,7 +232,7 @@ describe('rules', () => {
     const game: Game = structuredClone(started().game!)
     game.round = 2
     const [a, b, c, d, e] = game.players.map(player => player.id) as [string, string, string, string, string]
-    game.phase = { kind: 'vote', candidates: [a, b, c, d, e], ballots: {}, doubled: [], attempt: 1, deadline: HOUR }
+    game.phase = { kind: 'vote', candidates: [a, b, c, d, e], ballots: {}, doubled: [], attempt: 1, stakes: 'exile', deadline: HOUR }
     let s: GameState = { ...lobby(5), game }
     const votes: [string, string][] = [[a, b], [b, a], [c, a], [d, b], [e, c]]
     for (const [voter, target] of votes) s = applyAction(s, { type: 'vote', target }, voter, 0, createRng('v'))
@@ -184,7 +242,7 @@ describe('rules', () => {
     expect(s.game!.phase).toMatchObject({ kind: 'vote', candidates: [a, b], attempt: 2 })
     const revotes: [string, string][] = [[a, b], [b, a], [c, a], [d, b], [e, a]]
     for (const [voter, target] of revotes.slice(0, 4)) s = applyAction(s, { type: 'vote', target }, voter, 0, createRng('v'))
-    s = applyAction(s, { type: 'skip' }, s.hostId!, 0, createRng('lot'))
+    s = applyAction(s, { type: 'tick' }, s.hostId!, HOUR, createRng('lot'))
     expect(s.game!.phase.kind).toBe('exile')
     expect(s.game!.votes.at(-1)!.byLot).toBe(true)
   })
@@ -194,7 +252,7 @@ describe('rules', () => {
     game.round = 3
     const [a, b, c] = game.players.map(player => player.id) as [string, string, string]
     game.players[0]!.exiledInRound = 2
-    game.phase = { kind: 'vote', candidates: game.players.slice(1).map(player => player.id), ballots: {}, doubled: [], attempt: 1, deadline: HOUR }
+    game.phase = { kind: 'vote', candidates: game.players.slice(1).map(player => player.id), ballots: {}, doubled: [], attempt: 1, stakes: 'exile', deadline: HOUR }
     const s: GameState = { ...lobby(5), game }
     const voted = applyAction(s, { type: 'vote', target: b }, a, 0, createRng('v'))
     expect(voted.game!.phase.kind === 'vote' && voted.game!.phase.ballots[a]).toBe(b)
@@ -203,11 +261,88 @@ describe('rules', () => {
   })
 })
 
+describe('room settings', () => {
+  test('defaults follow the number of players until the host chooses', () => {
+    expect(roomSettings(lobby(4))).toMatchObject({ seats: 2, exile: 'twoMarks' })
+    expect(roomSettings(lobby(5))).toMatchObject({ seats: 2, exile: 'twoMarks' })
+    expect(roomSettings(lobby(7))).toMatchObject({ seats: 3, exile: 'single' })
+    expect(roomSettings(lobby(8))).toMatchObject({ seats: 4, exile: 'single' })
+    expect(roomSettings(lobby(6))).toMatchObject({ seats: 3, exile: 'single' })
+    expect(roomSettings(lobby(7, 'seed', { seats: 2 }))).toEqual({ ...defaultSettings(7), seats: 2 })
+  })
+
+  test('only the host configures, and only in the lobby', () => {
+    expect(rule(() => applyAction(lobby(5), { type: 'configure', settings: { seats: 2 } }, 's1', 0, createRng('x')))).toBe('host-only')
+    const started = applyAction(lobby(5), { type: 'start' }, 's0', 0, createRng('x'))
+    expect(rule(() => applyAction(started, { type: 'configure', settings: { seats: 2 } }, 's0', 0, createRng('x')))).toBe('already-started')
+  })
+
+  test('the settings are frozen into the game, and seats must be fewer than players', () => {
+    const started = applyAction(lobby(5, 'seed', { seats: 2, exile: 'single' }), { type: 'start' }, 's0', 0, createRng('x'))
+    expect(started.game!.settings).toMatchObject({ seats: 2, exile: 'single' })
+    expect(rule(() => applyAction(lobby(4, 'seed', { seats: 4 }), { type: 'start' }, 's0', 0, createRng('x')))).toBe('too-many-seats')
+  })
+})
+
+describe('votes', () => {
+  /** Round 2 of a started game, with the vote open. */
+  function voting(chosen: Partial<RoomSettings>, mutate: (game: Game) => void = () => {}): GameState {
+    const game: Game = structuredClone(applyAction(lobby(5, 'seed', chosen), { type: 'start' }, 's0', 0, createRng('deal')).game!)
+    game.round = 2
+    game.markVoteRound = 2
+    mutate(game)
+    const ids = game.players.filter(player => !game.immune.includes(player.id)).map(player => player.id)
+    game.phase = { kind: 'vote', candidates: ids, ballots: {}, doubled: [], attempt: 1, stakes: game.settings.exile === 'twoMarks' ? 'mark' : 'exile', deadline: HOUR }
+    return { ...lobby(5), game }
+  }
+  const cast = (s: GameState, votes: [string, string][]) =>
+    votes.reduce((state, [voter, target]) => applyAction(state, { type: 'vote', target }, voter, 0, createRng('v')), s)
+
+  test('the host cannot skip a vote that someone has yet to cast', () => {
+    const s = voting({})
+    const [a, b] = s.game!.players.map(player => player.id) as [string, string]
+    expect(rule(() => applyAction(s, { type: 'skip' }, s.hostId!, 0, createRng('x')))).toBe('votes-pending')
+    const partial = cast(s, [[a, b]])
+    expect(rule(() => applyAction(partial, { type: 'skip' }, partial.hostId!, 0, createRng('x')))).toBe('votes-pending')
+  })
+
+  test('at the deadline missing ballots are abstentions', () => {
+    const s = voting({ exile: 'single' })
+    const [a, b] = s.game!.players.map(player => player.id) as [string, string]
+    const voted = cast(s, [[a, b]])
+    const ticked = applyAction(voted, { type: 'tick' }, a, HOUR, createRng('x'))
+    expect(ticked.game!.votes.at(-1)!.tally[b]).toBe(1)
+    expect(ticked.game!.phase).toMatchObject({ kind: 'exile', seat: b })
+  })
+
+  test('a vote in twoMarks mode marks first, makes the marked immune, and exiles on the second mark', () => {
+    const s = voting({ exile: 'twoMarks' })
+    const ids = s.game!.players.map(player => player.id)
+    const [a, b, c, d, e] = ids as [string, string, string, string, string]
+    const next = cast(s, [[a, b], [c, b], [d, b], [e, b], [b, a]])
+    const game = next.game!
+    expect(game.players.find(player => player.id === b)!.marks).toBe(1)
+    expect(game.immune).toEqual([b])
+    expect(game.votes.at(-1)).toMatchObject({ marked: b, exiled: null })
+    expect(game.round).toBe(3)
+    expect(game.phase.kind).toBe('reveal')
+
+    // A second mark exiles.
+    const again = structuredClone(next)
+    again.game!.immune = []
+    again.game!.phase = { kind: 'vote', candidates: [a, b, c], ballots: {}, doubled: [], attempt: 1, stakes: 'mark', deadline: HOUR * 300 }
+    const out = cast(again, [[a, b], [c, b], [d, b], [e, b], [b, a]])
+    expect(out.game!.phase).toMatchObject({ kind: 'exile', seat: b })
+    expect(out.game!.votes.at(-1)).toMatchObject({ marked: b, exiled: b })
+  })
+})
+
 describe('viewFor', () => {
   test('never shows a closed card, a goal, or a ballot of anyone else', () => {
     for (let i = 0; i < 30; i++) {
       const bot = createRng(`leak-${i}`)
       let s = applyAction(lobby(5, `leak-${i}`), { type: 'start' }, 's0', 0, createRng(`leak-${i}`))
+      let now = 0
       for (let step = 0; step < 60; step++) {
         const game = s.game!
         if (game.phase.kind === 'finale') break
@@ -230,7 +365,8 @@ describe('viewFor', () => {
         }
         const move = botMove(s, bot)
         if (!move) break
-        s = applyAction(s, move[1], move[0], HOUR * (step + 1), createRng(`leak-${i}-${step}`))
+        if (move[1].type === 'tick') now += HOUR
+        s = applyAction(s, move[1], move[0], now, createRng(`leak-${i}-${step}`))
       }
     }
   })

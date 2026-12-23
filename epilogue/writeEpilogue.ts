@@ -1,11 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk'
+import { getVercelOidcToken } from '@vercel/oidc'
 import { TRAITS } from '../content/Card.ts'
 import { catastropheCard, roomCard, threatCard, traitCard } from '../content/decks.ts'
-import { env } from '../env.ts'
 import type { FinaleResult, Game } from '../game/GameState.ts'
 import type { Locale } from '../i18n/locales.ts'
-
-const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY })
 
 const LANGUAGE: Record<Locale, string> = { ru: 'Russian', sk: 'Slovak', en: 'English' }
 
@@ -32,8 +30,10 @@ export async function writeEpilogue(locale: Locale, game: Game, result: FinaleRe
     `The bunker ${result.bunkerSurvives ? 'held' : 'fell'}.`,
   ].join('\n\n')
 
+  // Vercel AI Gateway, authorised by the project's OIDC token; the token rotates, so it is read per call.
+  const client = new Anthropic({ apiKey: await getVercelOidcToken(), baseURL: 'https://ai-gateway.vercel.sh' })
   const response = await client.messages.create({
-    model: 'claude-haiku-5-5',
+    model: 'anthropic/claude-haiku-5.5',
     max_tokens: 16000,
     output_config: { effort: 'low' },
     system: SYSTEM,

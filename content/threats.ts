@@ -4,11 +4,12 @@ export const threats: Threat[] = [
   {
     id: 'threat-epidemic',
     text: {
-      ru: 'Эпидемия: кто-то принёс снаружи кашель, и он заразный',
-      sk: 'Epidémia: niekto zvonku priniesol kašeľ a je nákazlivý',
+      ru: 'Эпидемия: снаружи занесли кашель, и он заразный',
+      sk: 'Epidémia: zvonku sa dovliekol kašeľ a je nákazlivý',
       en: 'Epidemic: someone brought a cough in from outside, and it spreads',
     },
     coveredBy: ['medic', 'healthy'],
+    art: 'A cartoon cough cloud drifting through a bunker corridor while a lone sneezing germ rides a tiny surfboard.',
   },
   {
     id: 'threat-filter-breakdown',
@@ -18,6 +19,7 @@ export const threats: Threat[] = [
       en: 'Filter breakdown: the air smells of socks and rust',
     },
     coveredBy: ['engineer', 'craft'],
+    art: 'A rusty air filter hung with a single dangling grey sock, green fumes curling out.',
   },
   {
     id: 'threat-hunger',
@@ -27,6 +29,7 @@ export const threats: Threat[] = [
       en: 'Hunger: the supplies ran out before the hope did',
     },
     coveredBy: ['food'],
+    art: 'An empty tin can on a plate with a knife and fork, one lonely crumb beside it.',
   },
   {
     id: 'threat-dry-pipes',
@@ -36,6 +39,7 @@ export const threats: Threat[] = [
       en: 'Dry pipes: the tap only makes a sad whistle',
     },
     coveredBy: ['water'],
+    art: 'A pipe with a tap from which a tiny whistling musical note and a single drop escape.',
   },
   {
     id: 'threat-blackout',
@@ -45,6 +49,7 @@ export const threats: Threat[] = [
       en: 'Blackout: lights out, vents dead, and someone is giggling in the dark',
     },
     coveredBy: ['power', 'engineer'],
+    art: 'A dark room with a ceiling lamp unplugged, two glowing eyes of a hidden giggling figure in the dark.',
   },
   {
     id: 'threat-raiders',
@@ -54,15 +59,17 @@ export const threats: Threat[] = [
       en: 'Raiders: someone is banging on the hatch, and it\'s not the postman',
     },
     coveredBy: ['defense'],
+    art: 'A heavy round hatch with a fist-shaped dent and a cartoon wooden club poking from the edge.',
   },
   {
     id: 'threat-isolation-madness',
     text: {
-      ru: 'Безумие от изоляции: кто-то начал разговаривать с вентилятором',
-      sk: 'Ponorková choroba: niekto sa začal rozprávať s ventilátorom',
+      ru: 'Безумие от изоляции: у кого-то уже завязалась беседа с вентилятором',
+      sk: 'Ponorková choroba: niekto už vedie rozhovory s ventilátorom',
       en: 'Cabin fever: someone has started chatting with the fan',
     },
     coveredBy: ['morale'],
+    art: 'A small figure leaning in to chat with a large desk fan wearing a tiny hat.',
   },
   {
     id: 'threat-radio-silence',
@@ -72,6 +79,7 @@ export const threats: Threat[] = [
       en: 'Radio silence: nobody knows when it is safe to go out',
     },
     coveredBy: ['comms'],
+    art: 'A vintage radio with its antenna tied in a knot and a cobweb across the dial.',
   },
   {
     id: 'threat-mutant-mould',
@@ -81,6 +89,7 @@ export const threats: Threat[] = [
       en: 'Mutant mould: it grows on the walls and seems to be thinking',
     },
     coveredBy: ['science', 'medic'],
+    art: 'A wall covered in thoughtful-looking mould blob with a thinking-cloud shape above it.',
   },
   {
     id: 'threat-mutiny',
@@ -90,6 +99,7 @@ export const threats: Threat[] = [
       en: 'Mutiny: half the bunker demands elections, the other half demands dinner',
     },
     coveredBy: ['leader', 'defense'],
+    art: 'A bunker table split in two: one half raising ballot boxes, the other half raising empty plates.',
   },
   {
     id: 'threat-extinction',
@@ -99,6 +109,7 @@ export const threats: Threat[] = [
       en: 'Extinction: if nobody can carry on the line, the bunker is saving no one',
     },
     coveredBy: ['fertile'],
+    art: 'A lonely cradle with cobwebs and a single dusty rattle on a bare bunker floor.',
   },
   {
     id: 'threat-flood',
@@ -108,15 +119,17 @@ export const threats: Threat[] = [
       en: 'Flooding: the lower level has turned into a swimming pool',
     },
     coveredBy: ['engineer', 'craft'],
+    art: 'A bunker staircase descending into water with a rubber duck and a floating armchair.',
   },
   {
     id: 'threat-radiation-sickness',
     text: {
-      ru: 'Лучевая болезнь: у всех выпадают волосы, кроме лысого',
-      sk: 'Choroba z ožiarenia: všetkým padajú vlasy, okrem plešatého',
-      en: 'Radiation sickness: everyone is losing hair except the bald one',
+      ru: 'Лучевая болезнь: у всех выпадают волосы, кроме тех, кому нечего терять',
+      sk: 'Choroba z ožiarenia: všetkým padajú vlasy, okrem tých, čo už nemajú čo stratiť',
+      en: 'Radiation sickness: everyone is losing hair except those with nothing left to lose',
     },
     coveredBy: ['medic', 'science'],
+    art: 'A comb and a hairbrush surrounded by drifting loose hairs, with a faintly glowing green egg nearby.',
   },
   {
     id: 'threat-cold',
@@ -126,6 +139,7 @@ export const threats: Threat[] = [
       en: 'Freezing cold: radiators are icy, everyone sleeps in one pile',
     },
     coveredBy: ['power', 'craft'],
+    art: 'A frozen radiator wrapped in icicles with a heap of blankets and slippers piled beside it.',
   },
   {
     id: 'threat-rats',
@@ -135,6 +149,7 @@ export const threats: Threat[] = [
       en: 'Rats the size of dachshunds: they want your tins',
     },
     coveredBy: ['defense', 'craft'],
+    art: 'A huge rat the size of a dachshund hugging a stolen tin can.',
   },
   {
     id: 'threat-food-poisoning',
@@ -144,6 +159,7 @@ export const threats: Threat[] = [
       en: 'Food poisoning: the 1983 tin of stew was a mistake',
     },
     coveredBy: ['medic', 'food'],
+    art: 'A dented ancient tin can with a green skull-shaped swirl of fumes rising from the lid.',
   },
   {
     id: 'threat-lost-outside',
@@ -153,14 +169,16 @@ export const threats: Threat[] = [
       en: 'Lost bearings: everything outside has changed and the map is useless',
     },
     coveredBy: ['comms', 'science'],
+    art: 'A crumpled map held upside down, with a compass whose needle spins in circles.',
   },
   {
     id: 'threat-power-struggle',
     text: {
-      ru: 'Борьба за власть: трое объявили себя начальником бункера',
-      sk: 'Boj o moc: traja sa vyhlásili za veliteľa bunkra',
+      ru: 'Борьба за власть: три человека объявили себя начальством бункера',
+      sk: 'Boj o moc: tri osoby sa vyhlásili za velenie bunkra',
       en: 'Power struggle: three people have declared themselves bunker chief',
     },
     coveredBy: ['leader', 'morale'],
+    art: 'Three paper crowns on one chair, with three hands grabbing the same bunker key.',
   },
 ]

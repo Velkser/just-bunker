@@ -9,6 +9,7 @@ export const baggage: Card[] = [
       en: 'A suitcase of seeds: 60 varieties labelled in grandma\'s handwriting',
     },
     tags: ['food', 'science'],
+    art: 'An open suitcase packed with little paper seed packets tied with string, with sprouts curling out.',
   },
   {
     id: 'bag-toolbox',
@@ -18,6 +19,7 @@ export const baggage: Card[] = [
       en: 'A toolbox missing only the Phillips screwdriver',
     },
     tags: ['craft'],
+    art: 'An open metal toolbox bristling with hammers and wrenches, with one empty slot in the tray.',
   },
   {
     id: 'bag-generator-manual',
@@ -27,6 +29,7 @@ export const baggage: Card[] = [
       en: 'A diesel generator manual in Korean, with pictures',
     },
     tags: ['power'],
+    art: 'A thick instruction booklet open beside a diesel generator, with a confused tangle of arrows and diagrams.',
   },
   {
     id: 'bag-accordion',
@@ -36,6 +39,7 @@ export const baggage: Card[] = [
       en: 'An accordion that can only play waltzes',
     },
     tags: ['morale'],
+    art: 'An accordion with waltzing couples in silhouette dancing out of its bellows.',
   },
   {
     id: 'bag-sprats',
@@ -45,6 +49,7 @@ export const baggage: Card[] = [
       en: '200 cans of sprats. No can opener',
     },
     tags: ['food'],
+    art: 'A towering pyramid of sealed tin cans with a single tiny fish perched on top, looking smug.',
   },
   {
     id: 'bag-goat',
@@ -54,6 +59,7 @@ export const baggage: Card[] = [
       en: 'Margaret the goat. Gives milk and judgemental looks',
     },
     tags: ['food', 'chaos'],
+    art: 'A goat in a tiny scarf giving a flat, unimpressed side-eye while standing by a milk pail.',
   },
   {
     id: 'bag-water-barrel',
@@ -63,6 +69,7 @@ export const baggage: Card[] = [
       en: 'A blue barrel with 200 litres of drinking water',
     },
     tags: ['water'],
+    art: 'A big round water barrel with a tap and a ladder, with a fish swimming in a bowl on its lid.',
   },
   {
     id: 'bag-first-aid',
@@ -72,6 +79,7 @@ export const baggage: Card[] = [
       en: 'An army first-aid kit with bandages, a tourniquet and one mysterious vial',
     },
     tags: ['medic'],
+    art: 'A military first-aid case spilling bandages and a tourniquet, with one glowing vial marked by a question mark ribbon.',
   },
   {
     id: 'bag-crossbow',
@@ -81,6 +89,7 @@ export const baggage: Card[] = [
       en: 'A crossbow and 12 bolts, each named after an ex',
     },
     tags: ['defense'],
+    art: 'A crossbow with a quiver of twelve bolts, each wrapped in a tiny heart-shaped ribbon.',
   },
   {
     id: 'bag-ham-radio',
@@ -90,6 +99,7 @@ export const baggage: Card[] = [
       en: 'A ham radio and a notebook full of call signs',
     },
     tags: ['comms'],
+    art: 'A bulky radio transceiver beside an open notebook scribbled with lines and an antenna wire.',
   },
   {
     id: 'bag-solar-panels',
@@ -99,6 +109,7 @@ export const baggage: Card[] = [
       en: 'Two folding solar panels. There is no more sun, mind you',
     },
     tags: ['power'],
+    art: 'Two folding solar panels propped up under a dark sky with a small sad cloud above.',
   },
   {
     id: 'bag-microscope',
@@ -108,6 +119,7 @@ export const baggage: Card[] = [
       en: 'A school microscope and a set of sample slides',
     },
     tags: ['science'],
+    art: 'A school microscope with a glass slide, a lens and a tiny monster peeking back from the eyepiece.',
   },
   {
     id: 'bag-karaoke',
@@ -117,6 +129,7 @@ export const baggage: Card[] = [
       en: 'A karaoke system with 3,000 songs and two microphones',
     },
     tags: ['morale'],
+    art: 'A karaoke machine with two microphones crossed like swords and a tall stack of songbooks.',
   },
   {
     id: 'bag-fireworks',
@@ -126,6 +139,7 @@ export const baggage: Card[] = [
       en: 'A sack of New Year fireworks, "just in case"',
     },
     tags: ['chaos', 'defense'],
+    art: 'A bulging sack of rockets and fireworks with a wick sticking out and a note tied around it.',
   },
   {
     id: 'bag-water-filter',
@@ -135,6 +149,7 @@ export const baggage: Card[] = [
       en: 'A camping water filter and 40 spare cartridges',
     },
     tags: ['water'],
+    art: 'A tube-shaped camping water filter with a heap of spare cartridges piled around it like ammunition.',
   },
   {
     id: 'bag-chickens',
@@ -144,6 +159,7 @@ export const baggage: Card[] = [
       en: 'A cage with three hens and a psychopathic rooster',
     },
     tags: ['food', 'chaos'],
+    art: 'A wooden cage with three calm hens and one wild-eyed rooster rattling the bars.',
   },
   {
     id: 'bag-encyclopedia',
@@ -153,6 +169,7 @@ export const baggage: Card[] = [
       en: 'A 30-volume encyclopaedia. Volume 14 is missing',
     },
     tags: ['science', 'morale'],
+    art: 'A bookshelf of thirty thick volumes with one conspicuous gap in the row and a bookmark lying nearby.',
   },
   {
     id: 'bag-sewing-machine',
@@ -162,6 +179,7 @@ export const baggage: Card[] = [
       en: 'A treadle sewing machine and five rolls of fabric',
     },
     tags: ['craft'],
+    art: 'A treadle sewing machine with a large wheel and a tall stack of fabric rolls beside it.',
   },
   {
     id: 'bag-car-battery',
@@ -171,6 +189,7 @@ export const baggage: Card[] = [
       en: 'Three car batteries and a coil of wire',
     },
     tags: ['power'],
+    art: 'Three car batteries side by side joined by a thick coil of wire.',
   },
   {
     id: 'bag-mannequin',
@@ -180,6 +199,7 @@ export const baggage: Card[] = [
       en: 'A mannequin called Gerald. Good listener',
     },
     tags: ['chaos', 'morale'],
+    art: 'A shop mannequin in a scarf and hat sitting on a crate, tilting its head as if listening.',
   },
   {
     id: 'bag-antibiotics',
@@ -189,6 +209,7 @@ export const baggage: Card[] = [
       en: 'A shoebox of antibiotics that are about to expire',
     },
     tags: ['medic'],
+    art: 'A shoebox full of pill packets with a tiny hourglass on its lid, running out of sand.',
   },
   {
     id: 'bag-honey',
@@ -198,6 +219,7 @@ export const baggage: Card[] = [
       en: 'A beehive with bees. The bees are unhappy about the move',
     },
     tags: ['food', 'chaos'],
+    art: 'A wooden beehive on a trolley with angry bees buzzing in a swirling cloud around it.',
   },
   {
     id: 'bag-walkie-talkies',
@@ -207,6 +229,7 @@ export const baggage: Card[] = [
       en: 'Four kids\' walkie-talkies with dinosaurs, 2 km range',
     },
     tags: ['comms'],
+    art: 'Four toy walkie-talkies decorated with cartoon dinosaurs lined up like soldiers.',
   },
   {
     id: 'bag-board-games',
@@ -216,6 +239,7 @@ export const baggage: Card[] = [
       en: 'A box of board games, each missing exactly one piece',
     },
     tags: ['morale'],
+    art: 'A stack of board-game boxes with an open box spilling pieces and one empty slot in the tray.',
   },
   {
     id: 'bag-chemistry-set',
@@ -225,6 +249,7 @@ export const baggage: Card[] = [
       en: 'A "Junior Chemist" set with "18+" added in marker',
     },
     tags: ['science', 'chaos'],
+    art: 'A junior chemistry set with colourful test tubes, goggles and a skull-and-crossbones sticker added with a marker.',
   },
   {
     id: 'bag-potatoes',
@@ -234,6 +259,7 @@ export const baggage: Card[] = [
       en: 'A sack of potatoes that have already sprouted',
     },
     tags: ['food'],
+    art: 'A burlap sack of potatoes with long pale sprouts growing out and waving like tentacles.',
   },
   {
     id: 'bag-welding-kit',
@@ -243,6 +269,7 @@ export const baggage: Card[] = [
       en: 'A welding kit and a mask with a unicorn sticker',
     },
     tags: ['craft'],
+    art: 'A welding machine with a mask decorated with a unicorn sticker and a small shower of sparks.',
   },
   {
     id: 'bag-dog',
@@ -252,6 +279,7 @@ export const baggage: Card[] = [
       en: 'Biscuit the shepherd dog, trained to guard and fetch slippers',
     },
     tags: ['defense', 'morale'],
+    art: 'A sturdy shepherd dog holding a pair of slippers in its mouth and wearing a guard badge.',
   },
   {
     id: 'bag-vodka',
@@ -261,6 +289,7 @@ export const baggage: Card[] = [
       en: 'A crate of vodka. Disinfectant, currency and therapy in one',
     },
     tags: ['medic', 'chaos'],
+    art: 'A wooden crate of clear bottles with a bandage, a coin and a heart icon tied around its neck.',
   },
   {
     id: 'bag-bicycle-dynamo',
@@ -270,6 +299,7 @@ export const baggage: Card[] = [
       en: 'An exercise bike rewired into a generator',
     },
     tags: ['power', 'craft'],
+    art: 'An exercise bike with a belt driving a generator and cables running to a glowing lightbulb.',
   },
   {
     id: 'bag-tarot',
@@ -279,6 +309,7 @@ export const baggage: Card[] = [
       en: 'A tarot deck. Everyone has already drawn the Tower',
     },
     tags: ['chaos'],
+    art: 'A tarot deck fanned out, with one card showing a lightning-struck tower on top.',
   },
   {
     id: 'bag-baseball-bat',
@@ -288,6 +319,7 @@ export const baggage: Card[] = [
       en: 'A baseball bat signed by an athlete nobody has heard of',
     },
     tags: ['defense'],
+    art: 'A baseball bat with a scribbled autograph leaning on a crate of dented cans.',
   },
   {
     id: 'bag-satellite-phone',
@@ -297,6 +329,7 @@ export const baggage: Card[] = [
       en: 'A satellite phone on 4% battery',
     },
     tags: ['comms'],
+    art: 'A chunky satellite phone with a tall antenna and a tiny battery icon blinking nearly empty.',
   },
   {
     id: 'bag-pickles',
@@ -306,6 +339,7 @@ export const baggage: Card[] = [
       en: 'Forty three-litre jars of pickled cucumbers',
     },
     tags: ['food', 'morale'],
+    art: 'A tall shelf of huge three-litre jars crowded with pickled cucumbers.',
   },
   {
     id: 'bag-rain-collector',
@@ -315,6 +349,7 @@ export const baggage: Card[] = [
       en: 'A homemade rainwater collector made of umbrellas and a hose',
     },
     tags: ['water', 'craft'],
+    art: 'A cluster of upside-down umbrellas funnelling rain through a hose into a big barrel.',
   },
   {
     id: 'bag-surgical-kit',
@@ -324,6 +359,7 @@ export const baggage: Card[] = [
       en: 'A surgical kit stolen from a vet clinic',
     },
     tags: ['medic'],
+    art: 'A set of shiny surgical tools laid out on a cloth next to a dog-shaped bandage and a paw print.',
   },
   {
     id: 'bag-glitter',
@@ -333,6 +369,7 @@ export const baggage: Card[] = [
       en: 'Five kilos of glitter. Nobody will ever get rid of it',
     },
     tags: ['chaos'],
+    art: 'A huge open tub of glitter exploding into sparkling dust across a table and a shocked cat.',
   },
   {
     id: 'bag-telescope',
@@ -342,6 +379,7 @@ export const baggage: Card[] = [
       en: 'A telescope and a star chart from 1987',
     },
     tags: ['science'],
+    art: 'A long brass telescope on a tripod with a crumpled star chart unfurling beneath it.',
   },
   {
     id: 'bag-megaphone',
@@ -351,6 +389,7 @@ export const baggage: Card[] = [
       en: 'A megaphone with a siren that switches itself on',
     },
     tags: ['comms', 'chaos'],
+    art: 'A megaphone with a siren on top blaring on its own with zigzag sound waves.',
   },
   {
     id: 'bag-mushroom-spores',
@@ -360,5 +399,6 @@ export const baggage: Card[] = [
       en: 'A jar of oyster mushroom spawn: "grows even in the dark"',
     },
     tags: ['food', 'science'],
+    art: 'A glass jar of oyster mushroom spawn with pale mushrooms growing inside, set in a dark cellar corner.',
   },
 ]

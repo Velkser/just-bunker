@@ -9,11 +9,12 @@ export const events: EventCard[] = [
       en: 'Knock on the Hatch',
     },
     text: {
-      ru: 'Кто-то трижды постучал в люк и ушёл. Ничего не меняется, но спать теперь сложно.',
-      sk: 'Niekto trikrát zaklopal na poklop a odišiel. Nič sa nemení, ale spať sa teraz bude ťažko.',
+      ru: 'В люк трижды постучали, и стук затих. Ничего не меняется, но спать теперь сложно.',
+      sk: 'Na poklop trikrát zaklopali a ticho sa vrátilo. Nič sa nemení, ale spať sa teraz bude ťažko.',
       en: 'Someone knocked on the hatch three times and left. Nothing changes, but sleeping just got harder.',
     },
     effect: { kind: 'none' },
+    art: 'A bunker hatch with a single raised knuckle-shaped knocker and three small echo rings.',
   },
   {
     id: 'event-cat',
@@ -28,6 +29,7 @@ export const events: EventCard[] = [
       en: 'There is a cat living in the vents. Whose it is and how it got there is a mystery. No rules change, just so you know.',
     },
     effect: { kind: 'none' },
+    art: 'A cat peeking out of a ventilation grille with a surprised look.',
   },
   {
     id: 'event-birthday',
@@ -42,6 +44,7 @@ export const events: EventCard[] = [
       en: 'It\'s somebody\'s birthday. There\'s no cake, but everyone sang. The round goes on as usual.',
     },
     effect: { kind: 'none' },
+    art: 'A single candle stuck in a tin can, with party streamers hanging from a pipe.',
   },
   {
     id: 'event-strange-smell',
@@ -56,6 +59,7 @@ export const events: EventCard[] = [
       en: 'Something sour smells from the pantry. Everyone eyes each other. No rules change.',
     },
     effect: { kind: 'none' },
+    art: 'A pantry door with green wavy smell lines and a pinched nose peg hanging on the handle.',
   },
   {
     id: 'event-old-tv',
@@ -70,6 +74,7 @@ export const events: EventCard[] = [
       en: 'You found a TV that only shows the 2009 weather forecast. Sunshine expected. The round is unchanged.',
     },
     effect: { kind: 'none' },
+    art: 'An old boxy TV showing a smiling sun and a cloud with an umbrella.',
   },
   {
     id: 'event-radio',
@@ -79,11 +84,12 @@ export const events: EventCard[] = [
       en: 'A Voice on the Radio',
     },
     text: {
-      ru: 'По радио сообщили: в соседней долине есть ещё одно убежище. Тот, кого изгонят в этом раунде, получает +1 очко.',
-      sk: 'Rádio ohlásilo, že v susednom údolí je ďalší kryt. Ten, koho v tomto kole vyhostia, získa +1 bod.',
+      ru: 'По радио сообщили: в соседней долине есть ещё одно убежище. Игрок, изгнанный в этом раунде, получает +1 очко.',
+      sk: 'Rádio ohlásilo, že v susednom údolí je ďalší kryt. Hráč vyhostený v tomto kole získa +1 bod.',
       en: 'The radio says there\'s another shelter in the next valley. Whoever is exiled this round gets +1 point.',
     },
     effect: { kind: 'exileBonus', points: 1 },
+    art: 'A radio with a tiny hand-drawn valley and a flag on a hill on its dial.',
   },
   {
     id: 'event-map',
@@ -93,11 +99,12 @@ export const events: EventCard[] = [
       en: 'Treasure Map',
     },
     text: {
-      ru: 'За шкафом нашлась карта с крестиком снаружи. Тот, кого изгонят в этом раунде, уходит её проверить и получает +1 очко.',
-      sk: 'Za skriňou sa našla mapa s krížikom niekde vonku. Ten, koho v tomto kole vyhostia, ide to overiť a získa +1 bod.',
+      ru: 'За шкафом нашлась карта с крестиком снаружи. Игрок, изгнанный в этом раунде, уходит её проверить и получает +1 очко.',
+      sk: 'Za skriňou sa našla mapa s krížikom niekde vonku. Hráč vyhostený v tomto kole ide to overiť a získa +1 bod.',
       en: 'A map with an X marked outside was found behind a cupboard. Whoever is exiled this round goes to check it and gets +1 point.',
     },
     effect: { kind: 'exileBonus', points: 1 },
+    art: 'An old treasure map with a big X, tucked half out from behind a cupboard.',
   },
   {
     id: 'event-caravan',
@@ -107,11 +114,12 @@ export const events: EventCard[] = [
       en: 'The Caravan',
     },
     text: {
-      ru: 'Мимо люка проходит караван торговцев, и им нужен попутчик. Тот, кого изгонят в этом раунде, получает +1 очко.',
-      sk: 'Okolo poklopu ide karavána obchodníkov a hľadá spolucestujúceho. Ten, koho v tomto kole vyhostia, získa +1 bod.',
+      ru: 'Мимо люка проходит караван торговцев, и им нужна компания в дорогу. Игрок, изгнанный в этом раунде, получает +1 очко.',
+      sk: 'Okolo poklopu ide karavána obchodníkov a hľadá spoločnosť na cestu. Hráč vyhostený v tomto kole získa +1 bod.',
       en: 'A trader caravan is passing the hatch and needs a fellow traveller. Whoever is exiled this round gets +1 point.',
     },
     effect: { kind: 'exileBonus', points: 1 },
+    art: 'A camel loaded with crates and pots walking past a bunker hatch.',
   },
   {
     id: 'event-pipe-burst',
@@ -126,6 +134,7 @@ export const events: EventCard[] = [
       en: 'A pipe has burst and everyone is running around with buckets. This round each speech is only 30 seconds.',
     },
     effect: { kind: 'speechSeconds', seconds: 30 },
+    art: 'A geyser of water from a burst pipe with several buckets and a mop floating.',
   },
   {
     id: 'event-low-oxygen',
@@ -140,6 +149,7 @@ export const events: EventCard[] = [
       en: 'The oxygen sensor is blinking yellow. Talk less: this round each speech is 45 seconds.',
     },
     effect: { kind: 'speechSeconds', seconds: 45 },
+    art: 'A wall gauge with a yellow blinking light and a deflated balloon beneath.',
   },
   {
     id: 'event-alarm',
@@ -154,6 +164,7 @@ export const events: EventCard[] = [
       en: 'A siren is wailing and nobody knows how to turn it off. Shouting over it is hard: this round each speech is 30 seconds.',
     },
     effect: { kind: 'speechSeconds', seconds: 30 },
+    art: 'A giant siren horn with sound waves and two hands pressed over ears.',
   },
   {
     id: 'event-power-cut',
@@ -168,6 +179,7 @@ export const events: EventCard[] = [
       en: 'The lights went out and arguing in the dark is awkward. This round the group discussion lasts only 60 seconds.',
     },
     effect: { kind: 'discussSeconds', seconds: 60 },
+    art: 'A candle lit in a dark room beside an unplugged lamp.',
   },
   {
     id: 'event-tea-party',
@@ -182,6 +194,7 @@ export const events: EventCard[] = [
       en: 'Someone found a pack of real tea! Everyone relaxes and gets chatty: this round the discussion lasts 180 seconds.',
     },
     effect: { kind: 'discussSeconds', seconds: 180 },
+    art: 'A teapot pouring a steaming cup, with a single tea bag on a saucer and a tiny cake slice.',
   },
   {
     id: 'event-tribunal',
@@ -191,11 +204,12 @@ export const events: EventCard[] = [
       en: 'The Tribunal',
     },
     text: {
-      ru: 'Кто-то достал судейский молоток и потребовал полноценных прений. В этом раунде на обсуждение — 180 секунд.',
-      sk: 'Niekto vytiahol sudcovské kladivko a žiada poriadne pojednávanie. V tomto kole má diskusia 180 sekúnd.',
+      ru: 'Нашёлся судейский молоток, и теперь требуются полноценные прения. В этом раунде на обсуждение — 180 секунд.',
+      sk: 'Objavilo sa sudcovské kladivko a žiada sa poriadne pojednávanie. V tomto kole má diskusia 180 sekúnd.',
       en: 'Someone produced a judge\'s gavel and demanded a proper hearing. This round the discussion lasts 180 seconds.',
     },
     effect: { kind: 'discussSeconds', seconds: 180 },
+    art: 'A judge gavel striking a bunker table, with a stack of papers flying up.',
   },
   {
     id: 'event-panic',
@@ -205,11 +219,12 @@ export const events: EventCard[] = [
       en: 'Panic',
     },
     text: {
-      ru: 'Кто-то крикнул «Стены сдвигаются!». В суматохе каждый игрок раскрывает одну случайную закрытую карту.',
-      sk: 'Niekto zakričal „Steny sa hýbu!“. V zmätku každý hráč odkryje jednu náhodnú zatvorenú kartu.',
+      ru: 'Раздался крик «Стены сдвигаются!». В суматохе каждый игрок раскрывает одну случайную закрытую карту.',
+      sk: 'Ozval sa výkrik „Steny sa hýbu!“. V zmätku každý hráč odkryje jednu náhodnú zatvorenú kartu.',
       en: 'Someone yelled "The walls are closing in!" In the chaos, every player reveals one random closed card.',
     },
     effect: { kind: 'randomReveal' },
+    art: 'A wall with cracks while a bucket and a tin can leap into the air in alarm.',
   },
   {
     id: 'event-truth-serum',
@@ -220,10 +235,11 @@ export const events: EventCard[] = [
     },
     text: {
       ru: 'В аптечке была ампула без подписи, и её зачем-то добавили в суп. Каждый игрок раскрывает одну случайную закрытую карту.',
-      sk: 'V lekárničke bola ampulka bez nápisu a niekto ju prilial do polievky. Každý hráč odkryje jednu náhodnú zatvorenú kartu.',
+      sk: 'V lekárničke bola ampulka bez nápisu a nejako sa dostala do polievky. Každý hráč odkryje jednu náhodnú zatvorenú kartu.',
       en: 'An unlabelled vial from the first-aid kit somehow ended up in the soup. Every player reveals one random closed card.',
     },
     effect: { kind: 'randomReveal' },
+    art: 'A bowl of soup with a small unlabelled vial floating on its surface.',
   },
   {
     id: 'event-earthquake',
@@ -238,6 +254,7 @@ export const events: EventCard[] = [
       en: 'The bunker shook and everything spilled across the floor. Every player reveals one random closed card.',
     },
     effect: { kind: 'randomReveal' },
+    art: 'A cracked floor with shelves tilting and cans tumbling across the room.',
   },
   {
     id: 'event-medical-check',
@@ -252,6 +269,7 @@ export const events: EventCard[] = [
       en: 'The automatic scanner at the entrance demands a check-up. All players reveal their health card.',
     },
     effect: { kind: 'revealTrait', trait: 'health' },
+    art: 'A scanner arch with an oversized stethoscope and a thermometer hanging from it.',
   },
   {
     id: 'event-customs',
@@ -266,6 +284,7 @@ export const events: EventCard[] = [
       en: 'Something bleated inside someone\'s bag. Everyone gets searched: all players reveal their baggage card.',
     },
     effect: { kind: 'revealTrait', trait: 'baggage' },
+    art: 'A suitcase with a bleating sheep head poking out of the half-open lid.',
   },
   {
     id: 'event-confession',
@@ -280,5 +299,6 @@ export const events: EventCard[] = [
       en: 'Candles, dim light and a bottle from someone\'s baggage. All players reveal their fact card.',
     },
     effect: { kind: 'revealTrait', trait: 'fact' },
+    art: 'Two candles and a bottle on a bunker table, with a heart-shaped hole in the tablecloth.',
   },
 ]

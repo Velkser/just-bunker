@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Posledný poklop",
-    "description": "Hra pre partiu 4–8 ľudí: odhaľ, kto si, hádaj sa a hlasuj, kto obsadí tri miesta v bunkri."
+    "description": "Hra pre partiu 4–8 ľudí: odhaľ, kto si, hádaj sa a hlasuj, kto obsadí miesta v bunkri."
   },
   "common": {
     "loading": "Otvárame poklop…"
@@ -25,7 +25,6 @@
     "not-your-turn": "Teraz nie si na rade.",
     "already-revealed": "V tomto ťahu si už kartu otvoril.",
     "already-open": "Táto karta je už otvorená.",
-    "profession-first": "V prvom kole všetci najprv otvoria povolanie.",
     "reveal-first": "Najprv otvor kartu.",
     "not-voting": "Teraz sa nehlasuje.",
     "no-self-vote": "Za seba hlasovať nemôžeš.",
@@ -39,38 +38,38 @@
     "last-round": "V poslednom kole sa rušiť nedá.",
     "not-now": "Teraz nie: vo svojom ťahu, v diskusii alebo pri hlasovaní.",
     "target-self": "Vyber niekoho iného než seba.",
-    "not-finale": "Kontrola bunkra ešte nebola."
+    "not-finale": "Kontrola bunkra ešte nebola.",
+    "too-many-seats": "Miest v bunkri musí byť menej ako hráčov.",
+    "votes-pending": "Nehlasovali všetci: počkaj na nich alebo na časovač.",
+    "epilogue-off": "Vedúci vypol príbeh.",
+    "realtime-failed": "Spojenie sa stratilo. Obnov stránku.",
+    "offline": "Bez siete. Keď sa spojenie vráti, všetko sa obnoví samo.",
+    "epilogue-failed": "Príbeh sa nepodarilo napísať. Skús to znova.",
+    "will-off": "Hostiteľ vypol závet."
   },
   "join": {
-    "started": "Hra už beží. Stôl môžeš sledovať.",
+    "started": "Hra už beží. Môžeš sledovať stôl.",
     "watch": "Sledovať stôl",
     "title": "Sadni si",
-    "lead": "{count, plural, =0 {Zatiaľ tu nikto nie je.} one {Pri stole je # človek.} few {Pri stole sú # ľudia.} other {Pri stole je # ľudí.}}",
+    "lead": "{count, plural, =0 {Zatiaľ nikto.} one {Pri stole je # človek.} few {Pri stole sú # ľudia.} other {Pri stole je # ľudí.}}",
     "name": "Tvoje meno",
     "submit": "Sadnúť si"
   },
   "lobby": {
-    "title": "Pri stole",
-    "host": "hostiteľ",
-    "need": "Hostiteľ začne, keď vás bude aspoň {min}.",
-    "start": "Začať hru",
-    "waitHost": "Čakáme, kým hostiteľ začne.",
-    "invite": "Ostatní naskenujú a pridajú sa",
-    "openTable": "Otvoriť spoločnú obrazovku"
-  },
-  "tabs": {
-    "me": "Moja zložka",
-    "table": "Stôl"
-  },
-  "bar": {
-    "skip": "Preskočiť",
-    "speak": "Hovor: prečo ťa potrebujú?",
-    "revealOne": "Si na rade: otvor jednu kartu nižšie",
-    "professionFirst": "Prvé kolo: najprv povolanie.",
-    "endTurn": "Dohovoril som",
-    "revote": "Nové hlasovanie medzi lídrami",
-    "vote": "Kto zostane vonku?",
-    "fromBehindDoor": "(tvoj hlas spoza dverí)"
+    "code": "Kód miestnosti",
+    "copied": "Skopírované",
+    "table": "Otvoriť stôl",
+    "players": "Hráči",
+    "free": "voľné",
+    "host": "vedúci",
+    "you": "ty",
+    "invite": "Ostatní naskenujú QR alebo napíšu kód.",
+    "start": "Začať hru · {count, plural, one {# hráč} few {# hráči} other {# hráčov}}",
+    "waitHost": "Čakáme na vedúceho",
+    "count": "{count, plural, one {# hráč} few {# hráči} other {# hráčov}}",
+    "need": "Treba ešte {count, plural, one {# hráča} few {# hráčov} other {# hráčov}}",
+    "tooManySeats": "Miest v bunkri ({seats}) musí byť menej ako hráčov",
+    "rules": "Pravidlá"
   },
   "phase": {
     "reveal": "Hovorí {name}",
@@ -82,11 +81,30 @@
     "over": "Epilóg"
   },
   "will": {
+    "stamp": "Zamietnuté",
     "title": "Si vonku",
-    "lead": "Povedz posledné slovo. Potom zanechaj závet: daj niekomu akčnú kartu, alebo zaklop a otvor jednu jeho kartu.",
-    "give": "Dať „{card}“",
-    "knock": "Zaklopať: otvoriť {trait}",
-    "done": "Zavrieť dvere"
+    "step": "Krok {n} z {total}",
+    "lead": "Povedz posledné slovo nahlas. Potom zanechaj závet.",
+    "next": "Ďalej",
+    "chooseTitle": "Závet",
+    "give": "Odovzdať akčnú kartu",
+    "giveHint": "Dostane ju ten, koho vyberieš.",
+    "noActions": "Akčné karty došli",
+    "knock": "Zaklopať",
+    "knockHint": "Otvoriť jednu zatvorenú kartu iného hráča.",
+    "none": "Nič nezanechať",
+    "whichCard": "Ktorú kartu?",
+    "toWhom": "Komu?",
+    "whose": "Čiu kartu?",
+    "whichTrait": "Ktorú kartu hráča {name} otvoriť?",
+    "confirmGive": "Drž, aby si odovzdal",
+    "confirmKnock": "Drž, aby si zaklopal",
+    "written": "Závet je zapísaný.",
+    "behindDoor": "Za dverami hlasuješ až do konca hry.",
+    "closeDoor": "Zavrieť dvere",
+    "back": "Späť",
+    "leadNoWill": "Povedz posledné slovo nahlas.",
+    "done": "Hotovo"
   },
   "finale": {
     "held": "Bunker vydržal.",
@@ -97,16 +115,9 @@
     "base": "Miesto",
     "goal": "Cieľ",
     "bonus": "Bonus",
-    "total": "Spolu"
-  },
-  "file": {
-    "open": "otvorená",
-    "tapToOpen": "ťukni a otvor",
-    "closed": "zatvorená",
-    "actions": "Akčné karty",
-    "noActions": "Nezostali žiadne karty.",
-    "goal": "Tajný cieľ",
-    "use": "Zahrať"
+    "total": "Spolu",
+    "allWon": "Bunker prežil, vyhrali všetci preživší: {names}",
+    "nobodyWon": "Bunker padol, nevyhral nikto"
   },
   "trait": {
     "profession": "Povolanie",
@@ -118,6 +129,8 @@
   },
   "table": {
     "round": "Kolo {round} z {total}",
+    "threats": "Hrozby",
+    "threatClosed": "Hrozba {n}?",
     "seats": "Miest: {seats}",
     "radio": "V rádiu",
     "rooms": "Otvorené miestnosti: {open} z {total}",
@@ -130,19 +143,433 @@
     "refused": "Zamietnutý",
     "admitted": "Prijatý"
   },
-  "tableScreen": {
-    "scan": "Naskenuj telefónom alebo otvor stránku a zadaj kód."
-  },
   "home": {
-    "plate": "Miest: {seats}",
-    "lead": "Vonku sa niečo stalo. Poklop sa zavrie o 40 minút a miesta sú tri. Presvedč stôl, že jedno patrí tebe.",
-    "fact1": "4 až 8 hráčov, asi 40 minút",
-    "fact2": "Každý telefón má tajnú zložku; notebook alebo TV môže byť stolom",
-    "fact3": "Vyhostení hlasujú spoza dverí až do konca",
+    "kicker": "Hra na večer, 4 až 8 ľudí",
+    "lead": "Vonku sa niečo stalo. Poklop sa zatvorí o 40 minút a miest je málo. Presvedč stôl, že jedno je tvoje.",
+    "burst": "{seats, plural, one {# miesto} few {# miesta} other {# miest}}",
     "create": "Otvoriť miestnosť",
-    "createHint": "Dostaneš kód a QR pre ostatných.",
+    "creating": "Otvárame…",
     "haveCode": "Máš kód?",
     "join": "Vstúpiť",
-    "footer": "Pôvodná spoločenská hra. Texty a pravidlá sú naše."
+    "codeLabel": "Kód miestnosti",
+    "codeDigit": "Znak {n} zo 4",
+    "langLabel": "Jazyk",
+    "chooserTitle": "Miestnosť je otvorená",
+    "chooserLead": "Kde bude spoločný stôl?",
+    "tableOption": "Táto obrazovka je stôl",
+    "tableHint": "Notebook alebo TV, všetci pozerajú sem. Telefóny sa pripoja cez QR.",
+    "phoneOption": "Hrám z telefónu",
+    "phoneHint": "Bez stola: všetko je vidieť na telefónoch.",
+    "footer": "Pôvodná hra v žánri. Texty a pravidlá sú naše.",
+    "rules": "Pravidlá"
+  },
+  "scene": {
+    "mark": "Značka",
+    "seats": "Miest: {seats}",
+    "exileSingle": "Jeden hlas a von",
+    "exileTwo": "Dve značky a von",
+    "speech": "Reč {seconds} s",
+    "discuss": "Spor {seconds} s",
+    "actionsOn": "Akčné karty",
+    "epilogueOn": "Epilóg",
+    "scan": "Naskenuj telefónom alebo otvor web a zadaj kód.",
+    "host": "vedúci",
+    "free": "voľné",
+    "need": "Začneme, keď sa zíde aspoň {min}.",
+    "choosing": "Vyberá, ktorú kartu otvorí…",
+    "discussTitle": "Spor",
+    "closedCount": "zatvorené: {count}",
+    "voteTitle": "Hlasujeme",
+    "revote": "Opakované hlasovanie.",
+    "stakesExile": "Kto prehrá, ide za dvere.",
+    "stakesMark": "Kto prehrá, dostane značku.",
+    "progress": "{voted} z {total}",
+    "tieTitle": "Remíza",
+    "tieLead": "Obhajoby tých, ktorí majú rovnako hlasov.",
+    "willDone": "Závet je napísaný. Dvere sú zatvorené.",
+    "willWriting": "Posledné slovo a závet…",
+    "tally": "Sčítavame hlasy",
+    "byLot": "Žreb: {name}",
+    "goesOut": "{name} je za dverami",
+    "gotMark": "{name} dostáva značku",
+    "finaleTitle": "Kontrola",
+    "winner": "Víťaz",
+    "winners": "Víťazi",
+    "noStory": "Vedúci vypol príbeh.",
+    "askPhone": "Povedzte, čo bolo ďalej: tlačidlo je na každom telefóne.",
+    "covered": "Pokrytá",
+    "uncovered": "Nepokrytá",
+    "lastWord": "Posledné slovo…",
+    "goalsOn": "Tajné ciele",
+    "willOn": "Závet",
+    "eventsOn": "Z rádia"
+  },
+  "deck": {
+    "profession": "Povolanie",
+    "health": "Zdravie",
+    "biology": "Pohlavie a vek",
+    "hobby": "Záľuba",
+    "baggage": "Batožina",
+    "fact": "Fakt",
+    "catastrophe": "Katastrofa",
+    "room": "Miestnosť",
+    "event": "Udalosť",
+    "action": "Akcia",
+    "goal": "Cieľ",
+    "threat": "Hrozba"
+  },
+  "card": {
+    "open": "Otvorená pre všetkých",
+    "spent": "Použitá",
+    "flip": "Otočiť kartu"
+  },
+  "settings": {
+    "title": "Pravidlá miestnosti",
+    "readonly": "Pravidlá volí vedúci.",
+    "preset": "Tempo",
+    "quick": "Rýchla",
+    "classic": "Klasika",
+    "long": "Dlhá",
+    "customShort": "Vlastná",
+    "custom": "Vlastné časovače",
+    "presetLine": "Reč {speech} s, spor {discuss}",
+    "seats": "Miest v bunkri",
+    "seatsHint": "Koľko hráčov prejde do poklopu. Menej miest, tvrdší boj.",
+    "seatsLess": "Menej miest",
+    "seatsMore": "Viac miest",
+    "exile": "Vylúčenie",
+    "exileSingle": "Hneď",
+    "exileTwo": "Dve značky",
+    "exileSingleHint": "Najviac hlasov a si hneď za dverami.",
+    "exileTwoHint": "Prvýkrát značka, druhýkrát von. So značkou si v ďalšom hlasovaní v bezpečí.",
+    "speech": "Reč",
+    "speechHint": "Ako dlho hráč hovorí vo svojom ťahu.",
+    "discuss": "Rozprava",
+    "discussHint": "Ako dlho trvá spoločná rozprava pred hlasovaním.",
+    "sec": "{n} s",
+    "min": "{n} min",
+    "actions": "Akčné karty",
+    "actionsHint": "Každý má dve: výmeny, zrušenie hlasovania a podobne.",
+    "epilogue": "AI epilóg",
+    "epilogueHint": "Na konci AI povie, čo sa stalo s bunkrom. Vypnuté: len výsledky.",
+    "events": "Z rádia",
+    "eventsHint": "Každé kolo prinesie rádio správu; niektoré odkryjú karty všetkým. Vypnuté: žiadne udalosti, žiadne prekvapenia.",
+    "goals": "Tajné ciele",
+    "goalsHint": "Každý má cieľ za +2 a počítajú sa bonusy za vyhnanie. Vypnuté: ak bunker prežije, vyhrajú všetci, čo zostali; ak padne, nikto.",
+    "will": "Závet",
+    "willHint": "Vyhnaný môže nechať kartu alebo zaklopať. Vypnuté: len posledné slovo."
+  },
+  "phone": {
+    "round": "Kolo {round} z {total}",
+    "threats": "Hrozby",
+    "threatClosed": "Hrozba {n}: zatiaľ zatvorená",
+    "radio": "Z rádia",
+    "outside": "Vonku",
+    "marks": "Značka ×{n}",
+    "immune": "Ochrana",
+    "out": "Vonku",
+    "actionsLeft": "{count, plural, one {# akčná karta} few {# akčné karty} other {# akčných kariet}}",
+    "tabs": {
+      "dossier": "Spis",
+      "table": "Stôl",
+      "log": "Denník"
+    },
+    "hand": {
+      "label": "Tvoje karty",
+      "action": "Akčná karta",
+      "goal": "Tajný cieľ",
+      "isOpen": "otvorená"
+    },
+    "trait": {
+      "profession": "Povolanie",
+      "health": "Zdravie",
+      "biology": "Pohlavie a vek",
+      "hobby": "Záľuba",
+      "baggage": "Batožina",
+      "fact": "Fakt"
+    }
+  },
+  "now": {
+    "openCard": "Otvor kartu a presvedč",
+    "openAction": "Otvoriť kartu",
+    "speak": "Hovor: prečo ťa potrebujú?",
+    "endTurn": "Hotovo",
+    "listen": "Počúvaj: {name}",
+    "turnOf": "Hovorí {name}",
+    "discuss": "Rozprava",
+    "discussStatus": "Beží spor",
+    "vote": "Hlasuj",
+    "voteDoor": "Hlasuj spoza dverí",
+    "votePick": "Hlasovať",
+    "voteChange": "Zmeniť",
+    "voted": "Hlas prijatý",
+    "tiebreak": "Remíza: obhajoby",
+    "exileOther": "{name} sa lúči",
+    "behindDoor": "Si vonku: hlasuj",
+    "finale": "Kontrola bunkra",
+    "tellStory": "Epilóg",
+    "telling": "Rádio praská…",
+    "over": "Koniec hry",
+    "stageChoose": "Vyber kartu",
+    "stageSpeak": "Hovorí"
+  },
+  "phoneScene": {
+    "yourTurn": "Tvoj ťah",
+    "yourTurnOpen": "Otvor jednu kartu všetkým a povedz, v čom si užitočný.",
+    "yourTurnSpeak": "Karta je otvorená. Hovor, kým beží čas.",
+    "thinking": "Ešte vyberá kartu…",
+    "discuss": "Spoločný spor",
+    "whoLook": "Čie karty pozrieť",
+    "openOf": "Otvorené karty: {name}",
+    "nothingOpen": "Zatiaľ nič nie je otvorené.",
+    "voting": "Hlasujeme",
+    "counted": "Hlasovali {voted} z {total}",
+    "waiting": "rozmýšľa",
+    "tie": "Remíza",
+    "tieLead": "Obhajobné reči od tých, čo majú najviac hlasov.",
+    "refused": "Zamietnuté",
+    "exiled": "{name} je vonku",
+    "exiledLead": "Posledné slovo a závet. Potom ešte hlasuje, ale bez kariet.",
+    "skip": "Preskočiť fázu",
+    "exiledLeadNoWill": "Posledné slovo. Potom ešte hlasuje, ale bez kariet."
+  },
+  "sheet": {
+    "title": "Karta",
+    "flipHint": "Ťukni na kartu, aby si ju otočil",
+    "reveal": "Otvoriť pre všetkých",
+    "isOpen": "Táto karta je otvorená pre všetkých.",
+    "notYourTurn": "Karty otváraš vo svojom ťahu.",
+    "alreadyRevealed": "V tomto ťahu si už kartu otvoril.",
+    "secretNote": "Zatiaľ ju vidíš len ty.",
+    "goalNote": "Tajný cieľ: vidíš ho len ty.",
+    "used": "Už použitá.",
+    "exiledNoPlay": "Spoza dverí sa akčné karty nehrajú.",
+    "onlyVoting": "Hrá sa len počas hlasovania.",
+    "notNow": "Hrá sa vo svojom ťahu, v spore alebo v hlasovaní.",
+    "pickTarget": "Na koho?",
+    "pickTrait": "Ktorú kartu hráča {name} otvoriť?",
+    "holdToUse": "Drž, aby si zahral"
+  },
+  "vote": {
+    "title": "Hlasovanie",
+    "revote": "Opakované hlasovanie",
+    "stakesMark": "Porazený dostane značku, ale zostane.",
+    "stakesExile": "Porazený odíde za dvere.",
+    "fromDoor": "Tvoj hlas spoza dverí.",
+    "select": "Vybrať",
+    "marks": "Značka ×{n}",
+    "immune": "Ochrana",
+    "out": "Vonku",
+    "openCards": "{count, plural, one {# otvorená karta} few {# otvorené karty} other {# otvorených kariet}}",
+    "confirmTitle": "Hlasuješ proti: {name}",
+    "confirmLead": "Je to tajné. Rozmyslieť sa môžeš, kým nie je rozhodnuté.",
+    "hold": "Drž, aby si hlasoval",
+    "holdHint": "Stlač a drž pol sekundy",
+    "back": "Späť",
+    "accepted": "Hlas prijatý",
+    "target": "Hlasuješ proti: {name}",
+    "counted": "Hlasovali {voted} z {total}",
+    "change": "Zmeniť hlas",
+    "close": "Zavrieť"
+  },
+  "log": {
+    "empty": "Zatiaľ sa nič nestalo.",
+    "round": "Kolo {round}"
+  },
+  "finalePhone": {
+    "held": "Bunker obstál",
+    "fell": "Bunker padol",
+    "threats": "Hrozby",
+    "covered": "pokrytá",
+    "uncovered": "nepokrytá",
+    "you": "Tvoje skóre",
+    "points": "{n, plural, one {# bod} few {# body} other {# bodov}}",
+    "survivor": "v bunkri",
+    "out": "vonku",
+    "goalMet": "Cieľ splnený",
+    "goalMissed": "Cieľ nesplnený",
+    "youWon": "Výhra je tvoja",
+    "winners": "{count, plural, one {Víťaz} other {Víťazi}}",
+    "story": "Čo bolo ďalej",
+    "storyAsk": "Dole stlač „Epilóg“.",
+    "storyOff": "Vedúci vypol príbeh.",
+    "again": "Hrať znova",
+    "leave": "Odísť",
+    "allWon": "Bunker prežil — vyhrali všetci preživší: {names}",
+    "nobodyWon": "Bunker padol — nevyhral nikto"
+  },
+  "coach": {
+    "label": "Tip",
+    "of": "{n} z {total}",
+    "skip": "Jasné",
+    "next": "Ďalej",
+    "ok": "Hráme",
+    "s1": "Toto je tvoj spis. Karty vidíš len ty. Ťukni na kartu, aby si si ju prezrel.",
+    "s2": "Vo svojom ťahu do 30 sekúnd vyberieš jednu kartu a otvoríš ju všetkým, potom hovoríš. V prvom kole sa povolanie otvorí samo.",
+    "s3": "Dole je vždy jedna hlavná akcia a čas na ňu."
+  },
+  "theme": {
+    "label": "Téma",
+    "auto": "Podľa systému",
+    "light": "Svetlá",
+    "dark": "Tmavá"
+  },
+  "announce": {
+    "youNom": "Ty si",
+    "youAcc": "teba",
+    "youDat": "tebe",
+    "youIns": "tebou",
+    "youShort": "ty",
+    "ownerYou": "u teba",
+    "ownerOther": "hráča {name}",
+    "round": "Kolo {round}",
+    "roundEvent": "Kolo {round} · Z rádia: {title} — {text}",
+    "roundThreat": "Kolo {round} · Nová hrozba: {threat}",
+    "roundThreatEvent": "Kolo {round} · Nová hrozba: {threat} · Z rádia: {title} — {text}",
+    "round1": "Kolo 1: všetkým sa otvorila karta „{trait}“",
+    "event": "Z rádia: {title}. Otvorené: {list}",
+    "timeout": "Čas na výber vypršal: hráčovi {name} sa otvorila karta „{trait}“",
+    "timeoutMine": "Čas na výber vypršal: tvoja karta „{trait}“ bola odkrytá",
+    "opened": "Odkrytá karta „{trait}“ {owner}",
+    "actReveal": "{actor} použil „{card}“ na {target}: odkrytá karta „{trait}“",
+    "actSwap": "{actor} použil „{card}“: výmena karty „{trait}“ s {target}",
+    "actShuffle": "{actor} použil „{card}“: karty „{trait}“ sa všetkým pomiešali",
+    "actDouble": "{actor} použil „{card}“: hlas sa počíta dvakrát",
+    "actCancel": "{actor} použil „{card}“: hlasovanie je zrušené",
+    "willGive": "{actor} odovzdal „{card}“ — {to}",
+    "willKnock": "{actor} zaklopal na odchode: {opened}",
+    "voteMark": "{name} dostáva značku{votes, plural, =0 {} other { ({votes})}}",
+    "voteMarkMe": "Dostal si značku{votes, plural, =0 {} other { ({votes})}}",
+    "voteExile": "{name} odchádza za dvere{votes, plural, =0 {} other { ({votes})}}",
+    "voteExileMe": "Odchádzaš za dvere{votes, plural, =0 {} other { ({votes})}}",
+    "voteTie": "Remíza medzi {names}: obhajoba a nové hlasovanie",
+    "voteCancelled": "Hlasovanie bolo zrušené",
+    "voteNobody": "Nikto nehlasoval, rozhoduje žreb:",
+    "byLot": "(žrebom)"
+  },
+  "rules": {
+    "title": "Ako sa hrá",
+    "lead": "Hra pre 4 až 8 ľudí na jeden večer. Stačí prečítať toto a môžete začať: nikto nemusí nič vysvetľovať.",
+    "actionsTitle": "Akčné karty (každý dostane dve)",
+    "idea": {
+      "title": "Myšlienka a cieľ",
+      "items": [
+        "Vonku sa stala katastrofa a v bunkri je málo miest. Všetci ste hráči aj porota: presvedčte stôl, že bunker potrebuje práve vás.",
+        "Hrá sa 5 kôl. Každé kolo ukáže jednu kartu o každom hráčovi a končí hlasovaním, kto ide von.",
+        "Vyhráva ten, kto na konci získa najviac bodov, nie nutne ten, kto zostane v bunkri. Vyhnaní body zbierajú ďalej: za tajný cieľ a za bonus udalosti. Bez cieľov (nastavenie miestnosti) vyhrajú spolu všetci preživší, ak bunker prežije, a nikto, ak padne.",
+        "Na konci sa bunker preverí: ak ho preživší nepokryjú, hrozí aj im strata bodov."
+      ]
+    },
+    "need": {
+      "title": "Čo potrebujete",
+      "items": [
+        "Každý hráč svoj telefón. Spis, karty a hlasy sú len na telefóne.",
+        "Spoločná obrazovka (TV alebo notebook) je voliteľná: na hlavnej stránke dáte „Otvoriť miestnosť“ a vyberiete „Táto obrazovka je stôl“. Ukazuje kód, QR, kto hovorí, rádio, hlasovanie a výsledky.",
+        "Ostatní naskenujú QR z obrazovky (alebo zadajú 4-znakový kód na hlavnej stránke), napíšu meno a sadnú si. Prvý je hostiteľ, ten nastaví pravidlá a spustí hru. Najmenej 4, najviac 8 hráčov."
+      ]
+    },
+    "dossier": {
+      "title": "Tvoj spis",
+      "items": [
+        "Šesť kariet o tebe: povolanie, zdravie, biológia (pohlavie a vek), koníček, batožina a fakt. Spočiatku sú zavreté a vidíš ich len ty.",
+        "Dve akčné karty: výmena karty s iným hráčom, zdvojený hlas, zrušené hlasovanie a podobne (zoznam nižšie). Použiješ ich v správny moment.",
+        "Tajný cieľ za +2 body (ak sú ciele zapnuté), napríklad „bunker padne“ alebo „preživší má povolanie lekára“. Neprezraď ho, ale hraj podľa neho.",
+        "Zavreté karty sa otvárajú len v tvojom ťahu. Čo je otvorené, vidia všetci."
+      ]
+    },
+    "round": {
+      "title": "Kolo krok za krokom",
+      "items": [
+        "Rádio: na začiatku kola príde správa („Z rádia“). Niektoré len dotvárajú atmosféru, iné skracujú reč, menia diskusiu, dajú +1 bod vyhnanému v tomto kole alebo otvoria karty všetkým. Otváracie udalosti prídu najviac raz za hru, nikdy v 1. kole, a nahradia vlastné odkrytie kola.",
+        "Hrozby: katastrofa ich má tri, po jednej sa otvorí v kolách 1, 2 a 3 spolu s miestnosťou bunkra. Pri diskusii všetci vedia, čo musí bunker prežiť; vo finále musia byť všetky tri pokryté kartami preživších alebo otvorenými miestnosťami.",
+        "Ťah každého hráča: najprv 30 sekúnd na výber karty, potom reč (štandardne 60 s). Skončíš skôr tlačidlom „Hotovo“. Ak nevyberieš, karta sa otvorí sama.",
+        "Kolo 1 je pokojné: povolanie sa otvorí všetkým samo, v ťahu len hovoríš.",
+        "Po všetkých rečiach nasleduje spoločná diskusia (štandardne 2 minúty). Potom hlasovanie.",
+        "Všetko, čo sa stane (otvorená karta, rádio, akčná karta, závet, hlasovanie), sa oznámi nápisom hore aj v zázname udalostí, takže vždy viete, čo sa stalo."
+      ]
+    },
+    "vote": {
+      "title": "Hlasovanie",
+      "items": [
+        "Hlasuje sa tajne, 60 sekúnd. Za seba hlasovať nemôžeš. Kto nestihne, sa zdrží. Kto za koho hlasoval, ukáže stôl až keď hlasujú všetci.",
+        "Dva režimy (nastaví hostiteľ). Dve značky (štandardne pri 4 až 5 hráčoch): od 2. kola dostane najviac hlasov značku, druhá značka znamená von. Hráč so značkou je v ďalšom hlasovaní chránený (imunita).",
+        "Jedna hra (štandardne od 6 hráčov): kto má najviac hlasov, je hneď von. V 1. kole sa nevylučuje; po 2. kole musí odísť polovica prebytočných, po 4. kole všetci.",
+        "Po poslednom kole, ak je v bunkri stále viac ľudí než miest, odídu najprv hráči s najviac značkami; remíza medzi nimi sa rozhodne hlasovaním.",
+        "Remíza: remízoví kandidáti dostanú po 30 s na obhajobu a hlasuje sa znova. Ak je znova remíza, rozhodne žreb. Ak nehlasoval nikto, žreb rozhodne hneď."
+      ]
+    },
+    "exile": {
+      "title": "Vyhnanie",
+      "items": [
+        "Vyhnaný hráč má 30 sekúnd na posledné slovo a všetky jeho karty sa otvoria.",
+        "Napíše závet (ak je zapnutý): odovzdá jednu akčnú kartu niekomu, kto zostal, alebo zaklope (otvorí jednu zavretú kartu iného hráča), alebo nenechá nič. Bez závetu sa ťah končí po poslednom slove: časovačom alebo tlačidlom „Hotovo“.",
+        "Hlasovať môže ďalej spoza dverí až do konca. Body zbiera tiež: cieľ a bonus udalosti sú stále v hre (ak sú ciele zapnuté)."
+      ]
+    },
+    "finale": {
+      "title": "Finále: tri hrozby",
+      "items": [
+        "Katastrofa prináša tri hrozby. Hrozba je pokrytá, ak ju vyrieši karta niektorého preživšieho alebo otvorená miestnosť bunkra (každé kolo odkryje jednu).",
+        "Bunker prežije, len ak sú pokryté všetky tri hrozby. Potom (ak je zapnutý) AI napíše epilóg: čo sa s bunkrom stalo.",
+        "Vyhráva ten s najviac bodmi; pri remíze vyhrajú všetci s rovnakým počtom. Bez cieľov: ak bunker prežije, vyhrajú všetci preživší; ak padne, nikto."
+      ],
+      "scoring": [
+        [
+          "Preživší, bunker prežil",
+          "3"
+        ],
+        [
+          "Preživší, bunker padol",
+          "1"
+        ],
+        [
+          "Splnený tajný cieľ",
+          "+2"
+        ],
+        [
+          "Vyhnaný v kole s bonusom z rádia",
+          "+1"
+        ],
+        [
+          "Vyhnaný hráč (základ)",
+          "0"
+        ]
+      ]
+    },
+    "settings": {
+      "title": "Nastavenie miestnosti",
+      "items": [
+        "Miesta v bunkri: koľko hráčov prežije. Štandardne 2 pri 4 až 5 hráčoch, 3 pri 6 až 7, 4 pri 8. Menej miest, tvrdší boj.",
+        "Vyhnanie: dve značky alebo jedna hra (pozri hlasovanie).",
+        "Tempo: rýchle (reč 45 s, diskusia 1 min), klasické (60 s, 2 min), dlhé (90 s, 3 min), alebo vlastné časy.",
+        "Akčné karty: po dve každému. Vypnuté = čistá hra bez prekvapení.",
+        "Z rádia: správy kola. Vypnuté = žiadne udalosti.",
+        "Epilóg AI: na konci rozpráva, čo sa stalo. Vypnutý = len výsledky.",
+        "Tajné ciele: po +2 body, plus bonus za vyhnanie. Vypnuté = ak bunker prežije, vyhrajú spolu všetci preživší; ak padne, nikto.",
+        "Závet: závet vyhnaného. Vypnutý = len posledné slovo, potom „Hotovo“ alebo časovač."
+      ]
+    },
+    "tips": {
+      "title": "Tipy na veselú hru",
+      "items": [
+        "Hovor v príbehoch, nie v zozname: „som kuchár a zaobstarám jedlo na rok“ pôsobí viac než „kuchár“.",
+        "Neotváraj najlepšiu kartu hneď. Nechaj si ju na moment, keď ťa budú obviňovať.",
+        "Sledujte tajné ciele ostatných: kto sa správa zvláštne, môže mať cieľ, čo mu pomáha, keď vy padnete.",
+        "Dohovorte sa, že telefóny počas reči ležia na stole a hovorí sa ľuďom do očí."
+      ]
+    },
+    "shots": {
+      "table-round": "Spoločná obrazovka: kolo, kto hovorí, otvorená karta a časovač",
+      "table-lobby": "Spoločná obrazovka pred hrou: kód a QR na pripojenie",
+      "phone-lobby": "Telefón v predsieni: kód, hráči a pravidlá",
+      "phone-dossier": "Tvoj spis: karty a akčné karty",
+      "phone-turn": "Tvoj ťah: vyber kartu, potom hovor a „Hotovo“",
+      "phone-log": "Záznam udalostí: každá zmena je napísaná",
+      "phone-vote": "Tajné hlasovanie na telefóne",
+      "table-vote": "Sčítanie hlasov: kto za koho a nápis, čo sa stalo",
+      "phone-will": "Vyhnaný hráč píše závet",
+      "table-finale": "Finále: body všetkých hráčov",
+      "phone-settings": "Nastavenie miestnosti v predsieni"
+    }
   }
 }

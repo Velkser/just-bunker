@@ -1,6 +1,6 @@
 # The Last Hatch · Последний люк · Posledný poklop
 
-An original online party game for 4–8 people (best with 5): something happened outside, the bunker has three seats, and the table decides who gets them. Everyone plays on their own phone; a laptop or TV can show the shared table. Russian, Slovak and English.
+An original online party game for 4–8 people (best with 5): something happened outside, the bunker has room for about half of the table (2 of 5), and the table decides who gets in. Everyone plays on their own phone; a laptop or TV can show the shared table. Russian, Slovak and English.
 
 It is a game in the "bunker" genre (reveal traits, argue, vote someone out) with its own name, rules, card texts and look. No text or art from any published game.
 
@@ -14,7 +14,7 @@ It is a game in the "bunker" genre (reveal traits, argue, vote someone out) with
 
 ## Stack
 
-Next.js 16 (App Router) on Bun · TypeScript strict · UnoCSS + `@justanarthur/modo-ui` · Postgres + Drizzle · Ably (server publishes, clients only subscribe) · next-intl · Anthropic SDK (`claude-haiku-5-5`) for the epilogue · Vercel.
+Next.js 16 (App Router) on Bun · TypeScript strict · UnoCSS + `@justanarthur/modo-ui` · Postgres + Drizzle · Ably (server publishes, clients only subscribe) · next-intl · Anthropic SDK through Vercel AI Gateway (`anthropic/claude-haiku-5.5`) for the epilogue · Vercel.
 
 ```text
 game/       the rules: a pure engine, applyAction(state, action, actor, now, rng) and viewFor(state, seat)
@@ -38,7 +38,7 @@ bun install
 cp .env.example .env.local
 ```
 
-Fill in `DATABASE_URL`, `ABLY_API_KEY`, `ANTHROPIC_API_KEY` and `CRON_SECRET`, then:
+Fill in `DATABASE_URL`, `ABLY_API_KEY` and `CRON_SECRET`. The epilogue goes through Vercel AI Gateway with the project's OIDC token: `vercel link` and `vercel env pull` put `VERCEL_OIDC_TOKEN` in `.env.local` (it lasts 12 hours; pull again to renew). Then:
 
 ```bash
 bun run db:migrate
