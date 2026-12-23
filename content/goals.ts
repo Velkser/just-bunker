@@ -102,4 +102,44 @@ export const goals: GoalCard[] = [
     check: { kind: 'selfExiled' },
     art: 'A cheerful traveller with a bundle on a stick stepping out of a bunker hatch toward a sunrise over the horizon.',
   },
+  {
+    id: 'goal-same-fate',
+    text: {
+      ru: 'Вы в одной лодке. Ваш человек: {name}. Цель: вы оба внутри или оба снаружи.',
+      sk: 'Ste na jednej lodi. Váš človek: {name}. Cieľ: obaja ste vnútri alebo obaja vonku.',
+      en: 'You are in the same boat. Your person: {name}. Goal: you are both inside or both outside.',
+    },
+    check: { kind: 'sameFate' },
+    art: 'Two figures sharing one tiny rowing boat, each holding one oar and looking at the other.',
+  },
+  {
+    id: 'goal-grudge',
+    text: {
+      ru: 'Старые счёты. Ваш враг: {name}. Цель: этот игрок изгнан.',
+      sk: 'Staré účty. Váš nepriateľ: {name}. Cieľ: tento hráč je vyhnaný.',
+      en: 'An old grudge. Your enemy: {name}. Goal: this player is exiled.',
+    },
+    check: { kind: 'targetExiled' },
+    art: 'A figure crossing out a stick-figure portrait on a wall with a fat brush.',
+  },
+  {
+    id: 'goal-guardian',
+    text: {
+      ru: 'Вы дали слово. Ваш подопечный: {name}. Цель: этот игрок остаётся в бункере.',
+      sk: 'Dali ste slovo. Váš chránenec: {name}. Cieľ: tento hráč zostane v bunkri.',
+      en: 'You gave your word. In your care: {name}. Goal: this player stays in the bunker.',
+    },
+    check: { kind: 'targetSurvives' },
+    art: 'A figure holding a big umbrella over a smaller figure under falling bricks.',
+  },
+  {
+    id: 'goal-outlast',
+    text: {
+      ru: 'Вечное соперничество. Ваш соперник: {name}. Цель: этот игрок вылетает раньше вас.',
+      sk: 'Večné súperenie. Váš súper: {name}. Cieľ: tento hráč vypadne skôr ako vy.',
+      en: 'A lifelong rivalry. Your rival: {name}. Goal: this player is out before you are.',
+    },
+    check: { kind: 'outlast' },
+    art: 'Two snails racing toward a bunker hatch, one a nose ahead and very smug.',
+  },
 ]

@@ -56,12 +56,15 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
   const phaseKind = game.phase.kind
   useEffect(() => {
     if (phaseKind !== 'vote') setVoting(false)
+    // These two are answered in the dossier, and only while the clock runs.
+    if (phaseKind === 'choice' || phaseKind === 'defence') setTab('dossier')
   }, [phaseKind])
 
   const phase = game.phase
   const rule = revealRule(view, game)
-  const event = game.event ? eventCard(game.event) : null
   const decided = phase.kind === 'finale' || phase.kind === 'over'
+  // The round is over by the defence: its news would only push the choice off the screen.
+  const event = game.event && !decided && phase.kind !== 'defence' ? eventCard(game.event) : null
 
   if (phase.kind === 'exile' && phase.seat === view.me) return <WillFlow view={view} game={game} phase={phase} room={room} />
 
@@ -115,7 +118,13 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
       <div className="flex-1 px-4 pb-4">
         {tab === 'dossier' && (
           <div className="grid gap-4">
-            {decided ? <PhoneFinale view={view} game={game} /> : <PhoneScene view={view} game={game} room={room} />}
+            {game.mine?.saboteur && !decided && (
+              <section className="panel grid gap-1 border-accent p-4">
+                <h2 className="title m-0 text-[20px]">{t('saboteurTitle')}</h2>
+                <p className="m-0 text-[15px]">{t('saboteurText')}</p>
+              </section>
+            )}
+            {decided ? <PhoneFinale view={view} game={game} room={room} /> : <PhoneScene view={view} game={game} room={room} />}
             {game.round === 1 && !decided && <Coach />}
           </div>
         )}
@@ -135,7 +144,7 @@ export function PhoneGame({ view, game, room, code, theme }: { view: View; game:
       </div>
 
       <CardSheet picked={picked} onClose={() => setPicked(null)} view={view} game={game} room={room} rule={rule} />
-      {phase.kind === 'vote' && <VoteSheet open={voting} onClose={() => setVoting(false)} view={view} game={game} phase={phase} room={room} />}
+      {phase.kind === 'vote' && <VoteSheet key={`${game.votes.length}:${phase.attempt}`} open={voting} onClose={() => setVoting(false)} view={view} game={game} phase={phase} room={room} />}
     </div>
   )
 }

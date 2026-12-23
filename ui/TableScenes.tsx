@@ -30,6 +30,8 @@ export function LobbyScene({ code, view }: { code: string; view: View }) {
     ...(settings.events ? [t('scene.eventsOn')] : []),
     ...(settings.goals ? [t('scene.goalsOn')] : []),
     ...(settings.will ? [t('scene.willOn')] : []),
+    ...(settings.outside ? [t('scene.outsideOn')] : []),
+    ...(settings.saboteur ? [t('scene.saboteurOn')] : []),
     ...(settings.epilogue ? [t('scene.epilogueOn')] : []),
   ]
   return (
@@ -180,7 +182,7 @@ export function DiscussScene({ game, phase, clockOffset }: Clock & { game: GameV
           return (
             <section key={player.id} className="grid gap-[10px] min-w-0 content-start" style={{ opacity: isOut(player) ? 0.6 : 1 }}>
               <div className="flex items-center gap-[16px] min-w-0">
-                <NameTag player={player} number={index + 1} immune={game.immune.includes(player.id)} stamp />
+                <NameTag player={player} number={index + 1} immune={game.immune.includes(player.id) || game.shielded.includes(player.id)} stamp />
                 <span className="text-[22px] text-muted shrink-0">{t('scene.closedCount', { count: 6 - open.length })}</span>
               </div>
               <ul className={`m-0 grid list-none p-0 ${big ? 'gap-[8px]' : 'gap-[4px]'}`}>

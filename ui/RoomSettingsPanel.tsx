@@ -105,6 +105,8 @@ export function RoomSettingsPanel({ view, room }: { view: View; room: RoomView }
       <Switch label={t('events')} description={t('eventsHint')} trackSide="end" checked={settings.events} disabled={disabled} onCheckedChange={events => set({ events })} />
       <Switch label={t('goals')} description={t('goalsHint')} trackSide="end" checked={settings.goals} disabled={disabled} onCheckedChange={goals => set({ goals })} />
       <Switch label={t('will')} description={t('willHint')} trackSide="end" checked={settings.will} disabled={disabled} onCheckedChange={will => set({ will })} />
+      <Switch label={t('outside')} description={t('outsideHint')} trackSide="end" checked={settings.outside} disabled={disabled} onCheckedChange={outside => set({ outside })} />
+      <Switch label={t('saboteur')} description={t('saboteurHint')} trackSide="end" checked={settings.saboteur} disabled={disabled} onCheckedChange={saboteur => set({ saboteur })} />
       <Switch label={t('epilogue')} description={t('epilogueHint')} trackSide="end" checked={settings.epilogue} disabled={disabled} onCheckedChange={epilogue => set({ epilogue })} />
     </section>
   )

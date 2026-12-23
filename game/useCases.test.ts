@@ -4,6 +4,7 @@ import { actionCard, actionCards, catastropheCard, events, goals } from '../cont
 import type { Action } from './Action.ts'
 import { applyAction } from './applyAction.ts'
 import { createRng, type Rng } from './createRng.ts'
+import { autoDefence, threatsOf } from './defence.ts'
 import { GameRuleError } from './GameRuleError.ts'
 import { createLobby, type Game, type GameState, type SeatId } from './GameState.ts'
 import type { RoomSettings } from './RoomSettings.ts'
@@ -11,6 +12,8 @@ import { resolveFinale } from './resolveFinale.ts'
 import { viewFor } from './viewFor.ts'
 
 // Helpers
+
+const finale = (game: Game) => resolveFinale(game, autoDefence(game))
 
 let counter = 0
 const fresh = () => createRng(`uc:${counter++}`)
@@ -21,7 +24,19 @@ function lobby(players: number, chosen: Partial<RoomSettings> = {}, seed = 'uc')
   return applyAction(s, { type: 'configure', settings: chosen }, 's0', 0, fresh())
 }
 
+/** A started game whose radio asks nothing, so round one opens with a turn and rounds follow each other; `dealt` keeps the questions. */
 function started(players = 5, chosen: Partial<RoomSettings> = {}, seed = 'uc'): GameState {
+  const s = dealt(players, chosen, seed)
+  const asked = s.game!.phase.kind === 'choice'
+  const quiet = asked ? tick(s) : s
+  const game = quiet.game!
+  game.events = game.events.map(id => (events.find(event => event.id === id)!.effect.kind === 'choice' ? 'event-radio' : id))
+  if (asked) Object.assign(game, { stock: 0, discussSeconds: null, peek: 0, phase: { ...game.phase, deadline: 1000 + game.settings.speechSeconds * 1000 } })
+  if (asked) for (const player of game.players) player.revealed = ['profession']
+  return quiet
+}
+
+function dealt(players = 5, chosen: Partial<RoomSettings> = {}, seed = 'uc'): GameState {
   return applyAction(lobby(players, chosen, seed), { type: 'start' }, 's0', 1000, createRng(`${seed}:start`))
 }
 
@@ -91,7 +106,8 @@ function noisyMove(s: GameState, rng: Rng): [SeatId, Action] {
       [anyone.id, { type: 'endTurn' }],
       [anyone.id, { type: 'vote', target }],
       [anyone.id, { type: 'skip' }],
-      [anyone.id, { type: 'useAction', card, target, trait }],
+      [anyone.id, { type: 'outside', move: rng.pick([{ do: 'supply' }, { do: 'storm' }, { do: 'spy', target }] as const) }],
+      [anyone.id, { type: 'useAction', card, target, trait, threat: rng.pick(catastropheCard(game.catastrophe).threats) }],
       [anyone.id, { type: 'will', will: { kind: 'knock', target, trait } }],
       [anyone.id, { type: 'will', will: { kind: 'give', card, to: target } }],
     ])
@@ -109,6 +125,10 @@ function noisyMove(s: GameState, rng: Rng): [SeatId, Action] {
       }
       return [me.id, { type: 'endTurn' }]
     }
+    case 'choice':
+      return [anyone.id, { type: 'answer', answer: rng.pick(['yes', 'no'] as const) }]
+    case 'defence':
+      return [anyone.id, { type: 'offer', threat: threatsOf(game)[phase.results.length]!, trait: rng.next() < 0.3 ? null : rng.pick(TRAITS) }]
     case 'vote': {
       const waiting = players.filter(player => phase.ballots[player.id] === undefined)
       const voter = waiting.length > 0 ? rng.pick(waiting) : anyone
@@ -135,7 +155,7 @@ function noisyMove(s: GameState, rng: Rng): [SeatId, Action] {
 
 function playNoisy(players: number, chosen: Partial<RoomSettings>, seed: string) {
   const rng = createRng(`noisy:${seed}`)
-  let s = started(players, chosen, seed)
+  let s = dealt(players, chosen, seed)
   let now = 1000
   let version = 0
   for (let step = 0; step < 4000; step++) {
@@ -181,7 +201,7 @@ describe('2. every timed phase advances on its deadline when nobody acts', () =>
   test('nobody ever acts: ticks alone carry a game to the finale, in both modes', () => {
     for (const exile of ['single', 'twoMarks'] as const) {
       for (const players of [4, 6, 8]) {
-        let s = started(players, { exile, seats: 2 }, `idle-${exile}-${players}`)
+        let s = dealt(players, { exile, seats: 2 }, `idle-${exile}-${players}`)
         for (let step = 0; step < 500 && !['finale', 'over'].includes(s.game!.phase.kind); step++) s = tick(s)
         expect(['finale', 'over']).toContain(s.game!.phase.kind)
         expect(s.game!.players.filter(player => player.exiledInRound === null).length).toBe(2)
@@ -364,7 +384,7 @@ describe('4. action cards', () => {
 
   test('every action card exists with a known effect and the deck is big enough to deal 8 players two each', () => {
     expect(actionCards.length).toBeGreaterThanOrEqual(16)
-    for (const card of actionCards) expect(['swap', 'shuffle', 'reveal', 'doubleVote', 'cancelVote']).toContain(card.effect.kind)
+    for (const card of actionCards) expect(['swap', 'shuffle', 'reveal', 'doubleVote', 'cancelVote', 'steal', 'immunity', 'probe', 'swapRoom']).toContain(card.effect.kind)
   })
 
   test('swap: only on your turn, in discussion or while voting; swaps the exact trait; single use', () => {
@@ -591,7 +611,7 @@ describe('5. the will', () => {
 // 6. Events
 
 describe('6. events', () => {
-  const plain = () => events.find(event => event.effect.kind === 'none')!.id
+  const plain = () => events.find(event => event.effect.kind === 'exileBonus')!.id
 
   for (const event of events) {
     test(`${event.id} (${event.effect.kind}): applies in round 2 and is gone in round 3`, () => {
@@ -625,7 +645,7 @@ describe('6. events', () => {
     let s = started(5, { exile: 'twoMarks', speechSeconds: 60 }, 'speech')
     s = structuredClone(s)
     s.game!.events[1] = ev.id
-    s.game!.events[2] = events.find(event => event.effect.kind === 'none')!.id
+    s.game!.events[2] = events.find(event => event.effect.kind === 'exileBonus')!.id
     while (s.game!.round === 1) s = tick(s)
     // round 2, first speaker
     let at = deadlineOf(s)
@@ -648,7 +668,7 @@ describe('6. events', () => {
     let s = started(5, { exile: 'twoMarks', discussSeconds: 120 }, 'disc')
     s = structuredClone(s)
     s.game!.events[1] = ev.id
-    s.game!.events[2] = events.find(event => event.effect.kind === 'none')!.id
+    s.game!.events[2] = events.find(event => event.effect.kind === 'exileBonus')!.id
     const discussEnds: Record<number, number> = {}
     while (s.game!.round <= 3) {
       const phase = s.game!.phase
@@ -681,10 +701,10 @@ describe('6. events', () => {
     const ev = events.find(event => event.effect.kind === 'exileBonus')!
     const s = started(5, { exile: 'twoMarks' }, 'bonus')
     const game = structuredClone(s.game!)
-    game.events = [events.find(event => event.effect.kind === 'none')!.id, ev.id, ...game.events.slice(2)]
+    game.events = [events.find(event => event.effect.kind === 'speechSeconds')!.id, ev.id, ...game.events.slice(2)]
     P(game, 's0').exiledInRound = 2
     P(game, 's1').exiledInRound = 1
-    const result = resolveFinale({ ...game, round: 5 })
+    const result = finale({ ...game, round: 5 })
     const points = (ev.effect as { points: number }).points
     expect(result.scores.find(score => score.seat === 's0')!.eventBonus).toBe(points)
     expect(result.scores.find(score => score.seat === 's1')!.eventBonus).toBe(0)
@@ -754,7 +774,7 @@ describe('7. finale', () => {
       const game = finaleGame(6, 3, `goals-${i}`)
       for (const goal of goals) {
         for (const player of game.players) player.goal = goal.id
-        const result = resolveFinale(game)
+        const result = finale(game)
         expect(result.scores.length).toBe(6)
         for (const score of result.scores) expect(typeof score.goalMet).toBe('boolean')
       }
@@ -764,11 +784,11 @@ describe('7. finale', () => {
   test('scores: survivor 3 when the bunker holds, 1 when it falls; +2 for the goal; exiled 0 base; total adds up', () => {
     for (let i = 0; i < 60; i++) {
       const game = finaleGame(5, 3, `scores-${i}`)
-      const result = resolveFinale(game)
+      const result = finale(game)
       for (const score of result.scores) {
         expect(score.base).toBe(score.survivor ? (result.bunkerSurvives ? 3 : 1) : 0)
         expect(score.goalPoints).toBe(score.goalMet ? 2 : 0)
-        expect(score.total).toBe(score.base + score.goalPoints + score.eventBonus)
+        expect(score.total).toBe(score.base + score.goalPoints + score.eventBonus + score.outsidePoints)
       }
       expect(result.winners.length).toBeGreaterThan(0)
     }
@@ -777,16 +797,16 @@ describe('7. finale', () => {
   test('winners on a tie: everyone with the best score, nobody else', () => {
     const game = finaleGame(5, 3, 'ties')
     for (const player of game.players) player.goal = 'goal-see-the-world'
-    const result = resolveFinale(game)
+    const result = finale(game)
     const best = Math.max(...result.scores.map(score => score.total))
     expect([...result.winners].sort()).toEqual(result.scores.filter(score => score.total === best).map(score => score.seat).sort())
   })
 
   test('a threat is covered by a survivor tag or an open room; exiled players cover nothing', () => {
     const game = finaleGame(5, 3, 'cover')
-    const result = resolveFinale(game)
+    const result = finale(game)
     const exiledIds = game.players.filter(player => player.exiledInRound !== null).map(player => player.id)
-    for (const threat of result.threats) for (const id of threat.by) expect(exiledIds).not.toContain(id)
+    for (const threat of result.threats) for (const card of threat.cards) expect(exiledIds).not.toContain(card.seat)
     expect(result.threats.length).toBe(3)
   })
 
@@ -870,7 +890,7 @@ describe('8. viewFor never leaks', () => {
     expect([1, 2, 3, 4, 5].map(open)).toEqual([1, 2, 3, 3, 3])
     const s = inPhase({ kind: 'discuss', deadline: 1 }, { round: 1 })
     expect(viewFor(s, 'table', 0).game!.threats).toEqual(catastropheCard(s.game!.catastrophe).threats.slice(0, 1))
-    expect(resolveFinale(s.game!).threats.length).toBe(3)
+    expect(finale(s.game!).threats.length).toBe(3)
   })
 
   test('the lobby shows names only, and the event of a round not yet reached is not shown', () => {
@@ -969,18 +989,19 @@ describe('room settings goals and will', () => {
     for (let i = 0; i < 20; i++) {
       const game = finaleOf({ goals: false }, 3)
       game.events[2] = events.find(event => event.effect.kind === 'exileBonus')!.id
-      const result = resolveFinale(game)
+      const result = finale(game)
       for (const score of result.scores) expect(score).toMatchObject({ goalMet: false, goalPoints: 0, eventBonus: 0 })
       const survivors = game.players.filter(player => player.exiledInRound === null).map(player => player.id)
-      expect(result.winners).toEqual(result.bunkerSurvives ? survivors : [])
+      const exiled = game.players.filter(player => player.exiledInRound !== null).map(player => player.id)
+      expect(result.winners).toEqual([...(result.bunkerSurvives ? survivors : []), ...(result.outside?.met ? exiled : [])])
     }
   })
 
-  test('goals off and the bunker falls: nobody wins', () => {
-    const game = finaleOf({ goals: false }, 3)
+  test('goals off and the bunker falls: nobody wins without an outside team', () => {
+    const game = finaleOf({ goals: false, outside: false }, 3)
     game.rooms = []
     for (const player of game.players) player.exiledInRound = 3
-    expect(resolveFinale(game)).toMatchObject({ bunkerSurvives: false, winners: [] })
+    expect(finale(game)).toMatchObject({ bunkerSurvives: false, winners: [] })
   })
 
   test('will off: the will is refused, the last word ends on a tap and on the deadline', () => {

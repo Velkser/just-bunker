@@ -8,7 +8,9 @@ import { FinaleScene } from './TableFinale.tsx'
 import { TableFrame } from './TableFrame.tsx'
 import { DiscussScene, ExileScene, LobbyScene, RevealScene, TiebreakScene, VoteScene } from './TableScenes.tsx'
 import { Announcement, useAnnouncement } from './Announcement.tsx'
+import { ChoiceScene, DefenceScene } from './TableExtras.tsx'
 import { TableStage } from './TableStage.tsx'
+import { useTableSound } from './useTableSound.ts'
 import { VoteRevealScene } from './TableVoteReveal.tsx'
 import { useNewlyOpened, useVoteReveal } from './tableBits.tsx'
 import { useErrorText } from './useErrorText.ts'
@@ -18,9 +20,11 @@ export function TableScreen({ code }: { code: string }) {
   const t = useTranslations()
   const errorText = useErrorText()
   const { view, error, clockOffset } = useRoomView(code, true)
-  const recent = useNewlyOpened(view?.game ?? null)
-  const reveal = useVoteReveal(view?.game ?? null)
-  const announcement = useAnnouncement(view ? view.game : undefined, null)
+  const game = view ? view.game : undefined
+  const recent = useNewlyOpened(game)
+  const reveal = useVoteReveal(game)
+  const announcement = useAnnouncement(game, null)
+  const sound = useTableSound(game, clockOffset)
 
   return (
     <TableStage>
@@ -32,6 +36,11 @@ export function TableScreen({ code }: { code: string }) {
           <Scene game={view.game} settings={view.settings} clockOffset={clockOffset} recent={recent} reveal={reveal} />
           <Announcement line={announcement} size="table" />
         </TableFrame>
+      )}
+      {view && (
+        <button type="button" className="tsticker absolute bottom-[12px] right-[64px] z-[60] cursor-pointer" data-sound onClick={sound.toggle}>
+          {t(sound.on ? 'scene.soundOff' : 'scene.soundOn')}
+        </button>
       )}
     </TableStage>
   )
@@ -54,6 +63,10 @@ function Scene({
   if (reveal && phase.kind !== 'finale' && phase.kind !== 'over') return <VoteRevealScene record={reveal} game={game} />
   const common = { game, clockOffset }
   switch (phase.kind) {
+    case 'choice':
+      return <ChoiceScene {...common} phase={phase} />
+    case 'defence':
+      return <DefenceScene {...common} phase={phase} />
     case 'reveal':
       return <RevealScene {...common} phase={phase} recent={recent} />
     case 'discuss':

@@ -301,4 +301,124 @@ export const actionCards: ActionCard[] = [
     effect: { kind: 'cancelVote' },
     art: 'A red fire alarm pull lever with a ballot slip burning on top.',
   },
+  {
+    id: 'act-steal-pockets',
+    title: {
+      ru: 'Ловкие руки',
+      sk: 'Šikovné prsty',
+      en: 'Light Fingers',
+    },
+    text: {
+      ru: 'Заберите у выбранного игрока случайную неиспользованную карту действия.',
+      sk: 'Vezmite vybranému hráčovi náhodnú nepoužitú akčnú kartu.',
+      en: 'Take a random unused action card from a player of your choice.',
+    },
+    effect: { kind: 'steal' },
+    art: 'A gloved hand sneaking a playing card out of an oversized coat pocket.',
+  },
+  {
+    id: 'act-steal-inspection',
+    title: {
+      ru: 'Внезапная проверка',
+      sk: 'Náhla kontrola',
+      en: 'Surprise Inspection',
+    },
+    text: {
+      ru: 'Вы из комиссии. Заберите у выбранного игрока случайную неиспользованную карту действия.',
+      sk: 'Ste z komisie. Vezmite vybranému hráčovi náhodnú nepoužitú akčnú kartu.',
+      en: 'You are from the committee. Take a random unused action card from a player of your choice.',
+    },
+    effect: { kind: 'steal' },
+    art: 'A stern clipboard with legs marching off with a playing card under its arm.',
+  },
+  {
+    id: 'act-immunity-certificate',
+    title: {
+      ru: 'Справка с печатью',
+      sk: 'Potvrdenie s pečiatkou',
+      en: 'Stamped Certificate',
+    },
+    text: {
+      ru: 'В ближайшем голосовании за вас нельзя голосовать. Играйте до его начала.',
+      sk: 'V najbližšom hlasovaní za vás nemožno hlasovať. Zahrajte ju pred jeho začiatkom.',
+      en: 'Nobody can vote for you in the next vote. Play it before the vote begins.',
+    },
+    effect: { kind: 'immunity' },
+    art: 'A huge ornate rubber stamp standing guard in front of a small nervous figure.',
+  },
+  {
+    id: 'act-immunity-pillar',
+    title: {
+      ru: 'Держу потолок',
+      sk: 'Držím strop',
+      en: 'Holding Up the Ceiling',
+    },
+    text: {
+      ru: 'Если вас выгнать, всё рухнет. В ближайшем голосовании за вас нельзя голосовать. Играйте до его начала.',
+      sk: 'Ak vás vyhodia, všetko spadne. V najbližšom hlasovaní za vás nemožno hlasovať. Zahrajte ju pred jeho začiatkom.',
+      en: 'If you go, it all comes down. Nobody can vote for you in the next vote. Play it before the vote begins.',
+    },
+    effect: { kind: 'immunity' },
+    art: 'A figure heroically holding up a cracked concrete ceiling with both hands.',
+  },
+  {
+    id: 'act-probe-polygraph',
+    title: {
+      ru: 'Полиграф',
+      sk: 'Detektor lži',
+      en: 'Polygraph',
+    },
+    text: {
+      ru: 'Выберите игрока и открытую угрозу. Игра честно ответит всем: есть ли среди его закрытых карт та, что против неё поможет.',
+      sk: 'Vyberte hráča a otvorenú hrozbu. Hra všetkým pravdivo odpovie, či má medzi zatvorenými kartami takú, čo proti nej pomôže.',
+      en: 'Choose a player and an open threat. The game tells everyone the truth: whether one of their closed cards helps against it.',
+    },
+    effect: { kind: 'probe' },
+    art: 'A lie detector machine with a wildly jumping needle strapped to a sweating potato.',
+  },
+  {
+    id: 'act-probe-grandma',
+    title: {
+      ru: 'Бабушкин взгляд',
+      sk: 'Babičkin pohľad',
+      en: 'Grandma\'s Stare',
+    },
+    text: {
+      ru: 'Соврать невозможно. Выберите игрока и открытую угрозу. Игра честно ответит всем: есть ли среди его закрытых карт та, что против неё поможет.',
+      sk: 'Klamať sa nedá. Vyberte hráča a otvorenú hrozbu. Hra všetkým pravdivo odpovie, či má medzi zatvorenými kartami takú, čo proti nej pomôže.',
+      en: 'Lying is impossible. Choose a player and an open threat. The game tells everyone the truth: whether one of their closed cards helps against it.',
+    },
+    effect: { kind: 'probe' },
+    art: 'A pair of huge round spectacles on knitting wool, staring straight ahead.',
+  },
+  {
+    id: 'act-swap-room-blueprint',
+    title: {
+      ru: 'План вверх ногами',
+      sk: 'Plán hore nohami',
+      en: 'Blueprint Upside Down',
+    },
+    text: {
+      ru: 'Последняя открытая комната заменяется случайной другой.',
+      sk: 'Naposledy otvorená miestnosť sa vymení za náhodnú inú.',
+      en: 'The newest open room is replaced with a random other one.',
+    },
+    effect: { kind: 'swapRoom' },
+    art: 'A bunker blueprint held upside down with a tiny door falling off its edge.',
+  },
+  {
+    id: 'act-swap-room-wrecking-ball',
+    title: {
+      ru: 'Перепланировка',
+      sk: 'Prestavba',
+      en: 'Renovation',
+    },
+    text: {
+      ru: 'Последняя открытая комната заменяется случайной другой.',
+      sk: 'Naposledy otvorená miestnosť sa vymení za náhodnú inú.',
+      en: 'The newest open room is replaced with a random other one.',
+    },
+    effect: { kind: 'swapRoom' },
+    art: 'A wrecking ball with a polite bow tie swinging at a brick wall.',
+  },
 ]

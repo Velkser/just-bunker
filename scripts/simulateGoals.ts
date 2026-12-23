@@ -3,6 +3,7 @@ import { createRng } from '../game/createRng.ts'
 import { dealGame } from '../game/dealGame.ts'
 import { ROUNDS, type Game } from '../game/GameState.ts'
 import { defaultSettings } from '../game/RoomSettings.ts'
+import { autoDefence } from '../game/defence.ts'
 import { resolveFinale } from '../game/resolveFinale.ts'
 
 /** Plays seeded random games (random exiles, random ballots) and counts how often each goal is met by its holder. */
@@ -30,7 +31,7 @@ export function goalHitRates(gamesPerSize: number, sizes = [4, 5, 5, 6, 7, 8]) {
           byLot: false,
         })
       }
-      const result = resolveFinale(game)
+      const result = resolveFinale(game, autoDefence(game))
       for (const score of result.scores) {
         const goal = game.players.find(player => player.id === score.seat)!.goal!
         dealt.set(goal, dealt.get(goal)! + 1)

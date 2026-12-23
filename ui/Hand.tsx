@@ -5,7 +5,7 @@ import { Fragment, useEffect, useState } from 'react'
 import { TRAITS } from '../content/Card.ts'
 import type { GameView } from '../game/viewFor.ts'
 import { Card } from './Card.tsx'
-import type { Picked } from './phoneKit.ts'
+import { type Picked, playerName } from './phoneKit.ts'
 
 /** Shows true only on the first look at this room's cards on this device: they fly in once. */
 function useDealtOnce(code: string) {
@@ -29,7 +29,7 @@ export function Hand({ game, code, onPick }: { game: GameView; code: string; onP
   const items: { key: string; picked: Picked; open?: boolean; spent?: boolean; label: string }[] = [
     ...TRAITS.map(trait => ({ key: trait, picked: { deck: trait, id: mine.character[trait], trait } satisfies Picked, open: mine.revealed.includes(trait), label: t(`trait.${trait}`) })),
     ...mine.actions.map(action => ({ key: action.id, picked: { deck: 'action', id: action.id } satisfies Picked, spent: action.used, label: t('hand.action') })),
-    ...(mine.goal ? [{ key: 'goal', picked: { deck: 'goal', id: mine.goal } satisfies Picked, label: t('hand.goal') }] : []),
+    ...(mine.goal ? [{ key: 'goal', picked: { deck: 'goal', id: mine.goal, about: mine.goalTarget ? playerName(game, mine.goalTarget) : undefined } satisfies Picked, label: t('hand.goal') }] : []),
   ]
   const gaps = new Set(['fact', mine.actions.at(-1)?.id])
 
@@ -46,7 +46,7 @@ export function Hand({ game, code, onPick }: { game: GameView; code: string; onP
             style={{ '--i': index } as React.CSSProperties}
             onClick={() => onPick(item.picked)}
           >
-            <Card deck={item.picked.deck} id={item.picked.id} size="hand" width="clamp(136px, 40vw, 168px)" open={item.open} spent={item.spent} />
+            <Card deck={item.picked.deck} id={item.picked.id} size="hand" width="clamp(136px, 40vw, 168px)" open={item.open} spent={item.spent} about={item.picked.about} />
           </button>
           {gaps.has(item.key) && <span className="gap" aria-hidden />}
         </Fragment>

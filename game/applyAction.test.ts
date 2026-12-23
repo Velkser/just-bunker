@@ -4,6 +4,7 @@ import { actionCard } from '../content/decks.ts'
 import type { Action } from './Action.ts'
 import { applyAction, CHOOSE_SECONDS } from './applyAction.ts'
 import { createRng, type Rng } from './createRng.ts'
+import { fittingTraits, threatsOf } from './defence.ts'
 import { GameRuleError } from './GameRuleError.ts'
 import { createLobby, roomSettings, type Game, type GameState, type SeatId } from './GameState.ts'
 import { defaultSettings, type RoomSettings } from './RoomSettings.ts'
@@ -45,7 +46,26 @@ function botMove(s: GameState, bot: Rng): [SeatId, Action] | null {
       }
       return [me.id, { type: 'endTurn' }]
     }
-    case 'discuss':
+    case 'choice': {
+      const waiting = alive.filter(player => !phase.ballots[player.id])
+      return bot.next() < 0.1 ? [host, { type: 'tick' }] : [bot.pick(waiting).id, { type: 'answer', answer: bot.pick(['yes', 'no'] as const) }]
+    }
+    case 'defence': {
+      if (bot.next() < 0.1) return [host, { type: 'tick' }]
+      const me = bot.pick(alive.filter(player => phase.offers[player.id] === undefined))
+      const threat = threatsOf(game)[phase.results.length]!
+      const fits = fittingTraits(me, threat, phase.results)
+      return [me.id, { type: 'offer', threat, trait: fits.length > 0 && bot.next() < 0.85 ? bot.pick(fits) : null }]
+    }
+    case 'discuss': {
+      const outsider = game.players.find(player => player.exiledInRound !== null && !game.outside?.ballots[player.id])
+      if (outsider && game.outside && bot.next() < 0.8) {
+        const target = alive.find(player => player.revealed.length < TRAITS.length)
+        if (target && bot.next() < 0.3) return [outsider.id, { type: 'outside', move: { do: 'spy', target: target.id } }]
+        return [outsider.id, { type: 'outside', move: { do: game.outside.goal === 'hold' ? 'supply' : 'storm' } }]
+      }
+      return bot.next() < 0.5 ? [host, { type: 'skip' }] : [host, { type: 'tick' }]
+    }
     case 'tiebreak':
       return bot.next() < 0.5 ? [host, { type: 'skip' }] : [host, { type: 'tick' }]
     case 'vote': {
@@ -140,9 +160,9 @@ describe('a full game', () => {
 
         const { result } = game.phase
         expect(result.threats.length).toBe(3)
-        expect(result.bunkerSurvives).toBe(result.threats.every(threat => threat.covered))
+        expect(result.bunkerSurvives).toBe(result.threats.filter(threat => threat.covered).length >= 2)
         for (const score of result.scores) {
-          expect(score.total).toBe(score.base + score.goalPoints + score.eventBonus)
+          expect(score.total).toBe(score.base + score.goalPoints + score.eventBonus + score.outsidePoints)
           expect(score.survivor).toBe(survivors.some(player => player.id === score.seat))
         }
         const best = Math.max(...result.scores.map(score => score.total))
@@ -172,7 +192,8 @@ describe('a full game', () => {
 })
 
 describe('rules', () => {
-  const started = () => applyAction(lobby(5), { type: 'start' }, 's0', 0, createRng('deal'))
+  // Without radio events: a question before the first turn would be in the way here.
+  const started = () => applyAction(lobby(5, 'seed', { events: false }), { type: 'start' }, 's0', 0, createRng('deal'))
   const speaker = (s: GameState) => {
     const phase = s.game!.phase
     if (phase.kind !== 'reveal') throw new Error('not in reveal')
@@ -355,6 +376,7 @@ describe('viewFor', () => {
               if (!player.revealed.includes(trait)) expect(text).not.toContain(`"${player.character[trait]}"`)
             }
             expect(text).not.toContain(player.goal)
+            expect(text).not.toContain('saboteur')
           }
           if (game.phase.kind === 'vote') {
             const phase = view.game!.phase

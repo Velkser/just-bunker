@@ -25,7 +25,8 @@ export async function POST(request: Request, { params }: RouteContext<'/api/room
     const code = roomCode((await params).code)
     const { name } = Body.parse(await request.json())
     const [held, room] = await Promise.all([readSeat(code), loadRoom(code)])
-    if (held) return Response.json({ seat: held })
+    // A seat the host has freed leaves its cookie behind: that player may sit down again.
+    if (held && room.state.seats.some(other => other.id === held)) return Response.json({ seat: held })
 
     const seat = newSeat(code)
     // The cookie goes first: if the commit lands but the publish after it fails, the player still holds the seat on retry.

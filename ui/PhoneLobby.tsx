@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useState } from 'react'
-import { MAX_PLAYERS, MIN_PLAYERS } from '../game/GameState.ts'
+import { MAX_PLAYERS, MIN_PLAYERS, SABOTEUR_MIN_PLAYERS } from '../game/GameState.ts'
 import type { View } from '../game/viewFor.ts'
 import type { RoomView } from '../realtime/useRoomView.ts'
 import { Block } from './Block.tsx'
@@ -55,7 +55,7 @@ export function Lobby({ view, room, code }: { view: View; room: RoomView; code: 
   const count = view.seats.length
   const tooFew = count < MIN_PLAYERS
   const tooManySeats = view.settings.seats >= count
-  const blocked = tooFew ? t('need', { count: MIN_PLAYERS - count }) : tooManySeats ? t('tooManySeats', { seats: view.settings.seats }) : null
+  const blocked = tooFew ? t('need', { count: MIN_PLAYERS - count }) : tooManySeats ? t('tooManySeats', { seats: view.settings.seats }) : view.settings.saboteur && count < SABOTEUR_MIN_PLAYERS ? t('saboteurNeeds', { min: SABOTEUR_MIN_PLAYERS }) : null
   const empties = Math.max(0, MIN_PLAYERS - count)
 
   const copy = async () => {
@@ -103,6 +103,11 @@ export function Lobby({ view, room, code }: { view: View; room: RoomView; code: 
               <span className="flex-1 truncate font-600">{seat.name}</span>
               {seat.id === view.hostId && <span className="sticker" data-tone="accent">{t('host')}</span>}
               {seat.id === view.me && <span className="sticker">{t('you')}</span>}
+              {isHost && seat.id !== view.me && (
+                <button type="button" className="min-h-11 px-2 text-[14px] font-600 underline underline-offset-4" aria-label={t('kickLabel', { name: seat.name })} disabled={room.busy} onClick={() => void room.act({ type: 'kick', seat: seat.id })}>
+                  {t('kick')}
+                </button>
+              )}
             </li>
           ))}
           {Array.from({ length: empties }, (_, index) => (

@@ -13,6 +13,10 @@ export const RoomSettingsSchema = z.object({
   goals: z.boolean(),
   /** The exiled player's will; off, they only say a last word. */
   will: z.boolean(),
+  /** Exiled players act together from outside and share a goal. */
+  outside: z.boolean(),
+  /** One player wants the bunker to fall. */
+  saboteur: z.boolean(),
 })
 export type RoomSettings = z.infer<typeof RoomSettingsSchema>
 
@@ -33,10 +37,14 @@ export function defaultSettings(playerCount: number): RoomSettings {
     seats: playerCount >= 8 ? 4 : playerCount >= 6 ? 3 : 2,
     exile: playerCount <= 5 ? 'twoMarks' : 'single',
     ...SETTINGS_PRESETS.classic,
+    // A round of seven speeches is long enough at 45 seconds each.
+    ...(playerCount >= 7 && { speechSeconds: 45 as const }),
     actionCards: true,
     epilogue: true,
     events: true,
     goals: true,
     will: true,
+    outside: true,
+    saboteur: false,
   }
 }

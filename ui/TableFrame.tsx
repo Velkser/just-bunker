@@ -35,7 +35,7 @@ export function TableFrame({ code, game, children }: { code: string; game: GameV
           </div>
           <div className="flex gap-[8px] overflow-hidden">
             {game.players.map((player, index) => (
-              <NameTag key={player.id} player={player} number={index + 1} speaking={player.id === speaker} immune={game.immune.includes(player.id)} />
+              <NameTag key={player.id} player={player} number={index + 1} speaking={player.id === speaker} immune={game.immune.includes(player.id) || game.shielded.includes(player.id)} />
             ))}
           </div>
         </div>

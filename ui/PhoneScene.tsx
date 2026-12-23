@@ -7,6 +7,9 @@ import type { RoomView } from '../realtime/useRoomView.ts'
 import { Block } from './Block.tsx'
 import { Card } from './Card.tsx'
 import { Icon } from './Icon.tsx'
+import { PhoneChoice } from './PhoneChoice.tsx'
+import { PhoneDefence } from './PhoneDefence.tsx'
+import { PhoneOutside } from './PhoneOutside.tsx'
 import { isOut, newestOpen, playerName } from './phoneKit.ts'
 import { Stamp } from './Stamp.tsx'
 
@@ -20,6 +23,10 @@ export function PhoneScene({ view, game, room }: { view: View; game: GameView; r
 
   const scene = (() => {
     switch (phase.kind) {
+      case 'choice':
+        return <PhoneChoice view={view} game={game} phase={phase} room={room} />
+      case 'defence':
+        return <PhoneDefence view={view} game={game} phase={phase} room={room} />
       case 'reveal': {
         if (phase.speaker === view.me) {
           return (
@@ -81,7 +88,7 @@ export function PhoneScene({ view, game, room }: { view: View; game: GameView; r
       case 'vote':
         return (
           <div className="grid gap-3">
-            <h2 className="display m-0 text-[40px]">{t('voting')}</h2>
+            <h2 className="display m-0 text-[40px]">{t(phase.attempt === 2 ? 'revote' : 'voting')}</h2>
             <p className="mono m-0 text-[28px]">{t('counted', { voted: phase.voted.length, total: game.players.length })}</p>
             <ul className="m-0 grid list-none gap-2 p-0">
               {game.players.map(player => (
@@ -122,8 +129,9 @@ export function PhoneScene({ view, game, room }: { view: View; game: GameView; r
 
   return (
     <div className="grid gap-4">
+      {phase.kind !== 'defence' && phase.kind !== 'exile' && <PhoneOutside view={view} game={game} room={room} />}
       {scene}
-      {isHost && 'deadline' in phase && phase.kind !== 'vote' && (
+      {isHost && 'deadline' in phase && phase.kind !== 'vote' && phase.kind !== 'choice' && phase.kind !== 'defence' && (
         <Block tone="ghost" className="justify-self-start" disabled={room.busy} onClick={() => void room.act({ type: 'skip' })}>
           {t('skip')}
         </Block>

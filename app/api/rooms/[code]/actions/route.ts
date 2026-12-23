@@ -14,7 +14,9 @@ export async function POST(request: Request, { params }: RouteContext<'/api/room
     // The shared table holds no seat, and a seated phone may be asleep: a tick only moves a phase whose deadline has passed,
     // so anyone may send one. The engine wants a player as the actor and ignores which; the table borrows the first.
     if (action.type === 'tick') {
-      const actor = seat ?? (await loadRoom(code)).state.game?.players[0]?.id
+      const players = (await loadRoom(code)).state.game?.players ?? []
+      // A seat the host has freed may still have its cookie here.
+      const actor = (players.find(player => player.id === seat) ?? players[0])?.id
       if (!actor) throw new GameRuleError('not-started')
       try {
         return Response.json({ version: await commitAction(code, actor, action), moved: true })

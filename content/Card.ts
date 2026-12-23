@@ -44,8 +44,24 @@ export type Catastrophe = {
   art: Art
 }
 
+/** What a radio vote brings, for a yes or for a no. */
+export type Outcome =
+  | { kind: 'nothing' }
+  /** Moves the stock the finale draws on. */
+  | { kind: 'stock'; by: 1 | -1 }
+  /** A coin toss: one up or one down. */
+  | { kind: 'gamble' }
+  /** One random player inside opens a random closed card. */
+  | { kind: 'openOne' }
+  /** Everyone inside draws an action card. */
+  | { kind: 'drawCards' }
+  /** The next room opens a round early. */
+  | { kind: 'peekRoom' }
+  | { kind: 'discussSeconds'; seconds: number }
+
 export type EventEffect =
-  | { kind: 'none' }
+  /** Those inside vote before the round's turns; a tie or silence is a no. */
+  | { kind: 'choice'; question: Text; yes: Outcome[]; no: Outcome[] }
   | { kind: 'exileBonus'; points: number }
   | { kind: 'speechSeconds'; seconds: number }
   | { kind: 'discussSeconds'; seconds: number }
@@ -60,6 +76,14 @@ export type ActionEffect =
   | { kind: 'reveal' }
   | { kind: 'doubleVote' }
   | { kind: 'cancelVote' }
+  /** Takes a random unused action card from a player. */
+  | { kind: 'steal' }
+  /** Off the ballot in the next vote. */
+  | { kind: 'immunity' }
+  /** The app says truthfully whether a player's closed cards can help against a threat. */
+  | { kind: 'probe' }
+  /** The newest room is replaced by one from the deck. */
+  | { kind: 'swapRoom' }
 
 export type ActionCard = { id: string; title: Text; text: Text; effect: ActionEffect; art: Art }
 
@@ -73,5 +97,10 @@ export type GoalCheck =
   | { kind: 'bunkerFalls' }
   | { kind: 'selfSurvives' }
   | { kind: 'selfExiled' }
+  // About another player, drawn when the game is dealt; the text names them with {name}.
+  | { kind: 'sameFate' }
+  | { kind: 'targetExiled' }
+  | { kind: 'targetSurvives' }
+  | { kind: 'outlast' }
 
 export type GoalCard = { id: string; text: Text; check: GoalCheck; art: Art }

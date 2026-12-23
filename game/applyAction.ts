@@ -1,12 +1,13 @@
-import { TRAITS, type Trait } from '../content/Card.ts'
-import { actionCard, eventCard } from '../content/decks.ts'
+import { type Outcome, TRAITS, type Trait } from '../content/Card.ts'
+import { actionCard, actionCards, eventCard, rooms } from '../content/decks.ts'
 import type { Action, ClientAction } from './Action.ts'
 import type { RoomSettings } from './RoomSettings.ts'
 import type { Rng } from './createRng.ts'
 import { dealGame } from './dealGame.ts'
+import { covers, defaultOffer, fittingTraits, settleThreat, threatsOf } from './defence.ts'
 import { GameRuleError } from './GameRuleError.ts'
-import type { Game, GameState, Phase, Player, SeatId, VoteStakes } from './GameState.ts'
-import { MAX_PLAYERS, MIN_PLAYERS, ROUNDS, roomSettings } from './GameState.ts'
+import type { Answer, Game, GameState, OutsideMove, Phase, Player, RevealCause, SeatId, VoteStakes } from './GameState.ts'
+import { MAX_PLAYERS, MIN_PLAYERS, openRoomCount, ROUNDS, roomSettings, SABOTEUR_MIN_PLAYERS } from './GameState.ts'
 import { resolveFinale } from './resolveFinale.ts'
 
 const SECOND = 1000
@@ -15,6 +16,8 @@ export const CHOOSE_SECONDS = 30
 const VOTE_SECONDS = 60
 const DEFENCE_SECONDS = 30
 const LAST_WORD_SECONDS = 30
+const CHOICE_SECONDS = 30
+const DEFENCE_OFFER_SECONDS = 45
 const MARKS_TO_EXILE = 2
 const NAME_MAX = 24
 const ROUND_ONE_TRAIT: Trait = 'profession'
@@ -32,6 +35,8 @@ export function applyAction(s: GameState, a: Action, actor: SeatId, now: number,
   if (a.type === 'join') return join(next, actor, a.name)
   if (a.type === 'configure') return configure(next, actor, a.settings)
   if (a.type === 'start') return start(next, actor, now, rng)
+  if (a.type === 'kick') return kick(next, actor, a.seat)
+  if (a.type === 'rematch') return rematch(next, actor)
 
   const game = next.game
   if (!game) throw new GameRuleError('not-started')
@@ -56,6 +61,8 @@ export function applyAction(s: GameState, a: Action, actor: SeatId, now: number,
       if (actor !== next.hostId) throw new GameRuleError('host-only')
       if (!('deadline' in game.phase)) throw new GameRuleError('nothing-to-skip')
       if (game.phase.kind === 'vote' && turn.votesPending(game.phase)) throw new GameRuleError('votes-pending')
+      // These two end by themselves once everyone has answered: skipping would only take someone's say away.
+      if (game.phase.kind === 'choice' || game.phase.kind === 'defence') throw new GameRuleError('votes-pending')
       turn.advance()
       break
     case 'reveal':
@@ -66,6 +73,15 @@ export function applyAction(s: GameState, a: Action, actor: SeatId, now: number,
       break
     case 'vote':
       turn.vote(me, a.target)
+      break
+    case 'answer':
+      turn.answer(me, a.answer)
+      break
+    case 'offer':
+      turn.offer(me, a.threat, a.trait)
+      break
+    case 'outside':
+      turn.moveOutside(me, a.move)
       break
     case 'useAction':
       turn.useAction(me, a)
@@ -88,6 +104,25 @@ function join(s: GameState, seat: SeatId, rawName: string): GameState {
   return s
 }
 
+/** The host frees a seat in the lobby: someone who left, or who will not play the rematch. */
+function kick(s: GameState, actor: SeatId, seat: SeatId): GameState {
+  if (s.game) throw new GameRuleError('already-started')
+  if (actor !== s.hostId) throw new GameRuleError('host-only')
+  if (seat === actor) throw new GameRuleError('target-self')
+  if (!s.seats.some(other => other.id === seat)) throw new GameRuleError('unknown-player')
+  s.seats = s.seats.filter(other => other.id !== seat)
+  return s
+}
+
+/** Back to the lobby with the same people and rules. Whoever asks becomes the host: the old one may have left. */
+function rematch(s: GameState, actor: SeatId): GameState {
+  if (!s.game || (s.game.phase.kind !== 'finale' && s.game.phase.kind !== 'over')) throw new GameRuleError('not-finale')
+  if (!s.seats.some(seat => seat.id === actor)) throw new GameRuleError('not-a-player')
+  s.game = null
+  s.hostId = actor
+  return s
+}
+
 function configure(s: GameState, actor: SeatId, settings: Partial<RoomSettings>): GameState {
   if (s.game) throw new GameRuleError('already-started')
   if (actor !== s.hostId) throw new GameRuleError('host-only')
@@ -101,13 +136,14 @@ function start(s: GameState, actor: SeatId, now: number, rng: Rng): GameState {
   if (s.seats.length < MIN_PLAYERS) throw new GameRuleError('too-few-players')
   const settings = roomSettings(s)
   if (settings.seats >= s.seats.length) throw new GameRuleError('too-many-seats')
+  if (settings.saboteur && s.seats.length < SABOTEUR_MIN_PLAYERS) throw new GameRuleError('saboteur-needs-six')
   const game: Game = { ...dealGame(s.seats, settings, rng), round: 0, phase: { kind: 'discuss', deadline: now } }
   s.game = game
   new Turn(game, now, rng).startRound(1)
   return s
 }
 
-type Why = { cause: 'round1' | 'event' | 'timeout'; event?: string }
+type Why = { cause: RevealCause; event?: string }
 type UseAction = Extract<ClientAction, { type: 'useAction' }>
 type Will = Extract<ClientAction, { type: 'will' }>['will']
 
@@ -143,6 +179,8 @@ class Turn {
   startRound(round: number) {
     const game = this.game
     game.round = round
+    game.peek = Math.max(0, game.peek - 1)
+    game.discussSeconds = null
     const effect = this.event
     const eventId = game.events[round - 1]
     game.log.push({ kind: 'round', round, ...(eventId ? { event: eventId } : {}) })
@@ -158,7 +196,136 @@ class Turn {
         this.logReveal(player, effect.trait, { cause: 'event', event: eventId })
       }
     }
+    if (effect.kind === 'choice' && eventId) {
+      game.phase = { kind: 'choice', event: eventId, ballots: {}, deadline: this.seconds(CHOICE_SECONDS) }
+      return
+    }
     this.giveTurn(this.alive[0]!.id)
+  }
+
+  // Radio votes
+
+  answer(me: Player, answer: Answer) {
+    const phase = this.game.phase
+    if (phase.kind !== 'choice') throw new GameRuleError('not-voting')
+    if (me.exiledInRound !== null) throw new GameRuleError('exiled')
+    phase.ballots[me.id] = answer
+    if (this.alive.every(player => phase.ballots[player.id])) this.resolveChoice(phase)
+  }
+
+  private resolveChoice(phase: Extract<Phase, { kind: 'choice' }>) {
+    const effect = eventCard(phase.event).effect
+    if (effect.kind !== 'choice') throw new Error(`event ${phase.event} asks nothing`)
+    const count = (answer: Answer) => Object.values(phase.ballots).filter(given => given === answer).length
+    const answer: Answer = count('yes') > count('no') ? 'yes' : 'no'
+    const outcomes = effect[answer]
+    const gamble = outcomes.some(outcome => outcome.kind === 'gamble') ? (this.rng.next() < 0.5 ? 1 : -1) : undefined
+    this.game.log.push({ kind: 'choice', round: this.game.round, event: phase.event, answer, ...(gamble && { gamble }) })
+    for (const outcome of outcomes) this.apply(outcome, phase.event, gamble ?? 0)
+    this.giveTurn(this.alive[0]!.id)
+  }
+
+  private apply(outcome: Outcome, event: string, gamble: number) {
+    const game = this.game
+    switch (outcome.kind) {
+      case 'nothing':
+        return
+      case 'stock':
+        game.stock += outcome.by
+        return
+      case 'gamble':
+        game.stock += gamble
+        return
+      case 'openOne': {
+        const withClosed = this.alive.filter(player => closedTraits(player).length > 0)
+        if (withClosed.length > 0) this.revealRandom(this.rng.pick(withClosed), { cause: 'event', event })
+        return
+      }
+      case 'drawCards': {
+        const held = new Set(game.players.flatMap(player => player.actions.map(action => action.id)))
+        const deck = this.rng.shuffle(actionCards.filter(card => !held.has(card.id)))
+        this.alive.forEach((player, i) => {
+          const card = deck[i]
+          if (card) player.actions.push({ id: card.id, used: false })
+        })
+        return
+      }
+      case 'peekRoom':
+        game.peek++
+        return
+      case 'discussSeconds':
+        game.discussSeconds = outcome.seconds
+        return
+    }
+  }
+
+  // The team outside
+
+  moveOutside(me: Player, move: OutsideMove) {
+    const outside = this.game.outside
+    if (!outside) throw new GameRuleError('outside-off')
+    if (me.exiledInRound === null) throw new GameRuleError('not-outside')
+    const phase = this.game.phase.kind
+    if (phase !== 'choice' && phase !== 'reveal' && phase !== 'discuss') throw new GameRuleError('not-now')
+    if (move.do === 'spy') {
+      const target = this.player(move.target)
+      if (target.exiledInRound !== null) throw new GameRuleError('target-exiled')
+      if (closedTraits(target).length === 0) throw new GameRuleError('already-open')
+    }
+    outside.ballots[me.id] = move
+  }
+
+  private resolveOutside() {
+    const outside = this.game.outside
+    if (!outside) return
+    const moves = Object.values(outside.ballots)
+    outside.ballots = {}
+    if (moves.length === 0) return
+    const count = (kind: OutsideMove['do']) => moves.filter(move => move.do === kind).length
+    const most = Math.max(...moves.map(move => count(move.do)))
+    // Picking among the ballots of the leading moves also picks whom to spy on.
+    const chosen = this.rng.pick(moves.filter(move => count(move.do) === most))
+    this.game.log.push({ kind: 'outside', round: this.game.round, did: chosen.do })
+    if (chosen.do === 'spy') this.revealRandom(this.player(chosen.target), { cause: 'spy' })
+    else this.game.stock += chosen.do === 'supply' ? 1 : -1
+  }
+
+  // The defence
+
+  private startDefence() {
+    this.game.phase = { kind: 'defence', offers: {}, results: [], deadline: this.seconds(DEFENCE_OFFER_SECONDS) }
+  }
+
+  offer(me: Player, threat: string, trait: Trait | null) {
+    const phase = this.game.phase
+    if (phase.kind !== 'defence') throw new GameRuleError('not-now')
+    if (me.exiledInRound !== null) throw new GameRuleError('exiled')
+    // A choice made as the time ran out must not land on the threat that came after.
+    if (threat !== threatsOf(this.game)[phase.results.length]) throw new GameRuleError('threat-passed')
+    if (trait && !fittingTraits(me, threat, phase.results).includes(trait)) throw new GameRuleError('does-not-help')
+    phase.offers[me.id] = trait
+    if (this.alive.every(player => phase.offers[player.id] !== undefined)) this.resolveOffers(phase)
+  }
+
+  /** Opens the offers together. A player who said nothing gives a fitting card: a sleeping phone must not sink the bunker. */
+  private resolveOffers(phase: Extract<Phase, { kind: 'defence' }>) {
+    const game = this.game
+    const threat = threatsOf(game)[phase.results.length]!
+    const offers: Record<SeatId, Trait | null> = {}
+    for (const player of this.alive) {
+      const given = phase.offers[player.id]
+      const trait = given === undefined ? defaultOffer(game, player, phase.results) : given
+      offers[player.id] = trait
+      if (trait) openTrait(player, trait)
+      else if (fittingTraits(player, threat, phase.results).length > 0) game.withheld.push(player.id)
+    }
+    const results = [...phase.results, settleThreat(game, phase.results, offers)]
+    if (results.length < threatsOf(game).length) {
+      game.phase = { kind: 'defence', offers: {}, results, deadline: this.seconds(DEFENCE_OFFER_SECONDS) }
+      return
+    }
+    const result = resolveFinale(game, results)
+    game.phase = game.settings.epilogue ? { kind: 'finale', result } : { kind: 'over', result, epilogue: null }
   }
 
   private get speechSeconds() {
@@ -209,7 +376,7 @@ class Turn {
       this.giveTurn(next.id)
       return
     }
-    const seconds = this.event.kind === 'discussSeconds' ? this.event.seconds : this.game.settings.discussSeconds
+    const seconds = this.event.kind === 'discussSeconds' ? this.event.seconds : (this.game.discussSeconds ?? this.game.settings.discussSeconds)
     this.game.phase = { kind: 'discuss', deadline: this.seconds(seconds) }
   }
 
@@ -217,6 +384,12 @@ class Turn {
   advance() {
     const phase = this.game.phase
     switch (phase.kind) {
+      case 'choice':
+        this.resolveChoice(phase)
+        return
+      case 'defence':
+        this.resolveOffers(phase)
+        return
       case 'reveal': {
         const speaker = this.player(phase.speaker)
         // The time to choose ran out: a card opens by itself and the speech begins; only the speech timer ends the turn.
@@ -230,6 +403,7 @@ class Turn {
         return
       }
       case 'discuss':
+        this.resolveOutside()
         this.afterRound()
         return
       case 'vote':
@@ -305,11 +479,13 @@ class Turn {
       this.startRound(this.game.round + 1)
       return
     }
-    const result = resolveFinale(this.game)
-    this.game.phase = this.game.settings.epilogue ? { kind: 'finale', result } : { kind: 'over', result, epilogue: null }
+    this.startDefence()
   }
 
-  private startVote(candidates: SeatId[], attempt: 1 | 2, stakes: VoteStakes) {
+  private startVote(standing: SeatId[], attempt: 1 | 2, stakes: VoteStakes) {
+    // An immunity card takes its player off the ballot, as long as there is still a choice to make.
+    const open = standing.filter(id => !this.game.shielded.includes(id))
+    const candidates = open.length >= 2 ? open : standing
     this.game.phase = {
       kind: 'vote',
       candidates,
@@ -357,6 +533,7 @@ class Turn {
       }
       return
     }
+    this.game.shielded = []
     const byLot = leaders.length > 1
     const loser = this.player(byLot ? this.rng.pick(leaders) : leaders[0]!)
 
@@ -416,6 +593,10 @@ class Turn {
     const round = this.game.round
     const myTurn = phase.kind === 'reveal' && phase.speaker === me.id
     const voting = phase.kind === 'vote'
+    const extra: { answer?: boolean; rooms?: { from: string; to: string } } = {}
+    const talking = () => {
+      if (!myTurn && !voting && phase.kind !== 'discuss') throw new GameRuleError('not-now')
+    }
 
     switch (effect.kind) {
       case 'doubleVote':
@@ -438,28 +619,63 @@ class Turn {
         this.nextRoundOrFinale()
         break
       case 'swap': {
-        if (!myTurn && !voting && phase.kind !== 'discuss') throw new GameRuleError('not-now')
+        talking()
         const target = this.aliveOther(me, a.target)
         ;[me.character[effect.trait], target.character[effect.trait]] = [target.character[effect.trait], me.character[effect.trait]]
         break
       }
       case 'shuffle': {
-        if (!myTurn && !voting && phase.kind !== 'discuss') throw new GameRuleError('not-now')
+        talking()
         const players = this.alive
         const cards = this.rng.shuffle(players.map(player => player.character[effect.trait]))
         players.forEach((player, i) => (player.character[effect.trait] = cards[i]!))
         break
       }
       case 'reveal': {
-        if (!myTurn && !voting && phase.kind !== 'discuss') throw new GameRuleError('not-now')
+        talking()
         const target = this.aliveOther(me, a.target)
         if (!a.trait || target.revealed.includes(a.trait)) throw new GameRuleError('already-open')
         openTrait(target, a.trait)
         break
       }
+      case 'steal': {
+        talking()
+        const target = this.aliveOther(me, a.target)
+        const unused = target.actions.filter(action => !action.used)
+        if (unused.length === 0) throw new GameRuleError('nothing-to-steal')
+        const stolen = this.rng.pick(unused)
+        target.actions = target.actions.filter(action => action !== stolen)
+        me.actions.push(stolen)
+        break
+      }
+      case 'immunity': {
+        // Once the ballot is out it is too late to leave it.
+        if (!myTurn && phase.kind !== 'discuss') throw new GameRuleError('before-the-vote')
+        const off = [...this.game.immune, ...this.game.shielded, me.id]
+        if (this.alive.filter(player => !off.includes(player.id)).length < 2) throw new GameRuleError('too-few-candidates')
+        this.game.shielded.push(me.id)
+        break
+      }
+      case 'probe': {
+        talking()
+        const target = this.aliveOther(me, a.target)
+        const threat = a.threat
+        if (!threat || !threatsOf(this.game).slice(0, this.game.round).includes(threat)) throw new GameRuleError('no-such-threat')
+        extra.answer = closedTraits(target).some(trait => covers(trait, target.character[trait], threat))
+        break
+      }
+      case 'swapRoom': {
+        talking()
+        const newest = openRoomCount(this.game) - 1
+        const from = this.game.rooms[newest]!
+        const to = this.rng.pick(rooms.filter(room => !this.game.rooms.includes(room.id))).id
+        this.game.rooms[newest] = to
+        extra.rooms = { from, to }
+        break
+      }
     }
     owned.used = true
-    this.game.log.push({ kind: 'action', round, seat: me.id, card: owned.id, target: a.target, trait: a.trait })
+    this.game.log.push({ kind: 'action', round, seat: me.id, card: owned.id, target: a.target, trait: a.trait, threat: a.threat, ...extra })
   }
 
   private aliveOther(me: Player, id: SeatId | undefined) {

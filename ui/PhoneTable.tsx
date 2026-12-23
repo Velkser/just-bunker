@@ -48,7 +48,7 @@ export function PhoneTable({ view, game, onPick }: { view: View; game: GameView;
                 <span className="mono text-muted">{seat}</span>
                 <span className="flex-1 text-[17px] font-800">{player.name}</span>
                 {player.marks > 0 && <span className="sticker" data-tone="accent">{t('marks', { n: player.marks })}</span>}
-                {game.immune.includes(player.id) && <span className="sticker">{t('immune')}</span>}
+                {(game.immune.includes(player.id) || game.shielded.includes(player.id)) && <span className="sticker">{t('immune')}</span>}
                 {isOut(player) && <Stamp>{t('out')}</Stamp>}
               </div>
               <div className="strip !px-0 !py-1">

@@ -9,11 +9,20 @@ export const events: EventCard[] = [
       en: 'Knock on the Hatch',
     },
     text: {
-      ru: 'В люк трижды постучали, и стук затих. Ничего не меняется, но спать теперь сложно.',
-      sk: 'Na poklop trikrát zaklopali a ticho sa vrátilo. Nič sa nemení, ale spať sa teraz bude ťažko.',
-      en: 'Someone knocked on the hatch three times and left. Nothing changes, but sleeping just got harder.',
+      ru: 'В люк трижды постучали, и кто-то вежливо попросился внутрь. С рюкзаком.',
+      sk: 'Na poklop trikrát zaklopali a niekto slušne poprosil, či môže dnu. S batohom.',
+      en: 'Three knocks on the hatch, and a polite voice asks to come in. It has a backpack.',
     },
-    effect: { kind: 'none' },
+    effect: {
+      kind: 'choice',
+      question: {
+        ru: 'Впустить незнакомца?',
+        sk: 'Pustíme neznámeho dnu?',
+        en: 'Let the stranger in?',
+      },
+      yes: [{ kind: 'gamble' }],
+      no: [{ kind: 'nothing' }],
+    },
     art: 'A bunker hatch with a single raised knuckle-shaped knocker and three small echo rings.',
   },
   {
@@ -24,11 +33,20 @@ export const events: EventCard[] = [
       en: 'Cat in the Vents',
     },
     text: {
-      ru: 'В вентиляции живёт кот. Чей он и как туда попал — загадка. Никаких правил не меняется, просто знайте.',
-      sk: 'Vo vetraní žije mačka. Čia je a ako sa tam dostala, je záhada. Pravidlá sa nemenia, len aby ste vedeli.',
-      en: 'There is a cat living in the vents. Whose it is and how it got there is a mystery. No rules change, just so you know.',
+      ru: 'В вентиляции живёт кот. Он ловит мышей, но поймать его самого — дело долгое.',
+      sk: 'Vo vetraní žije mačka. Chytá myši, ale chytiť ju samu potrvá.',
+      en: 'A cat lives in the vents. It catches mice, but catching the cat takes a while.',
     },
-    effect: { kind: 'none' },
+    effect: {
+      kind: 'choice',
+      question: {
+        ru: 'Ловить кота вместо разговоров?',
+        sk: 'Budeme chytať mačku namiesto debaty?',
+        en: 'Chase the cat instead of talking?',
+      },
+      yes: [{ kind: 'stock', by: 1 }, { kind: 'discussSeconds', seconds: 60 }],
+      no: [{ kind: 'nothing' }],
+    },
     art: 'A cat peeking out of a ventilation grille with a surprised look.',
   },
   {
@@ -39,11 +57,20 @@ export const events: EventCard[] = [
       en: 'Birthday',
     },
     text: {
-      ru: 'У кого-то сегодня день рождения. Торта нет, но спели все. Раунд идёт как обычно.',
-      sk: 'Niekto má dnes narodeniny. Torta nie je, ale zaspievali všetci. Kolo prebieha normálne.',
-      en: 'It\'s somebody\'s birthday. There\'s no cake, but everyone sang. The round goes on as usual.',
+      ru: 'У кого-то сегодня день рождения. Торта нет, но на складе ещё есть чем отпраздновать.',
+      sk: 'Niekto má dnes narodeniny. Torta nie je, ale v sklade sa ešte nájde, čím osláviť.',
+      en: 'It is somebody\'s birthday. There is no cake, but the stores could still make a party.',
     },
-    effect: { kind: 'none' },
+    effect: {
+      kind: 'choice',
+      question: {
+        ru: 'Устроить праздник из запасов?',
+        sk: 'Urobíme oslavu zo zásob?',
+        en: 'Throw a party with the supplies?',
+      },
+      yes: [{ kind: 'drawCards' }, { kind: 'stock', by: -1 }],
+      no: [{ kind: 'nothing' }],
+    },
     art: 'A single candle stuck in a tin can, with party streamers hanging from a pipe.',
   },
   {
@@ -54,11 +81,20 @@ export const events: EventCard[] = [
       en: 'A Strange Smell',
     },
     text: {
-      ru: 'Из кладовой пахнет чем-то кислым. Все косятся друг на друга. Правила не меняются.',
-      sk: 'Zo špajze cítiť niečo kyslé. Všetci po sebe zazerajú. Pravidlá sa nemenia.',
-      en: 'Something sour smells from the pantry. Everyone eyes each other. No rules change.',
+      ru: 'Из кладовой пахнет чем-то кислым. Все косятся друг на друга.',
+      sk: 'Z komory cítiť niečo kyslé. Všetci po sebe pokukujú.',
+      en: 'Something in the pantry smells sour. Everyone eyes each other.',
     },
-    effect: { kind: 'none' },
+    effect: {
+      kind: 'choice',
+      question: {
+        ru: 'Обыскать кладовую и вещи?',
+        sk: 'Prehľadáme komoru aj veci?',
+        en: 'Search the pantry and the bags?',
+      },
+      yes: [{ kind: 'openOne' }, { kind: 'openOne' }],
+      no: [{ kind: 'stock', by: -1 }],
+    },
     art: 'A pantry door with green wavy smell lines and a pinched nose peg hanging on the handle.',
   },
   {
@@ -69,11 +105,20 @@ export const events: EventCard[] = [
       en: 'The Old TV',
     },
     text: {
-      ru: 'Нашли телевизор, который показывает только прогноз погоды на 2009 год. Обещают солнце. Раунд без изменений.',
-      sk: 'Našli ste televízor, ktorý ukazuje iba predpoveď počasia na rok 2009. Hlásia slnko. Kolo bez zmien.',
-      en: 'You found a TV that only shows the 2009 weather forecast. Sunshine expected. The round is unchanged.',
+      ru: 'Нашёлся телевизор. Если всем вместе подержать антенну, он ловит камеру из соседней комнаты бункера.',
+      sk: 'Našiel sa televízor. Ak budú všetci držať anténu, chytí kameru z vedľajšej miestnosti bunkra.',
+      en: 'You found a TV. If everyone holds the aerial, it picks up a camera in the bunker\'s next room.',
     },
-    effect: { kind: 'none' },
+    effect: {
+      kind: 'choice',
+      question: {
+        ru: 'Держать антенну?',
+        sk: 'Podržíme anténu?',
+        en: 'Hold the aerial?',
+      },
+      yes: [{ kind: 'peekRoom' }, { kind: 'discussSeconds', seconds: 60 }],
+      no: [{ kind: 'discussSeconds', seconds: 180 }],
+    },
     art: 'An old boxy TV showing a smiling sun and a cloud with an umbrella.',
   },
   {

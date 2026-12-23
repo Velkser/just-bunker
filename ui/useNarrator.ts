@@ -2,10 +2,11 @@
 
 import { useTranslations } from 'next-intl'
 import type { Trait } from '../content/Card.ts'
-import { actionCard, catastropheCard, eventCard, threatCard } from '../content/decks.ts'
+import { actionCard, catastropheCard, eventCard, roomCard, threatCard } from '../content/decks.ts'
 import type { LogEntry, VoteRecord } from '../game/GameState.ts'
-import type { GameView } from '../game/viewFor.ts'
+import type { GameView, LogEntryView } from '../game/viewFor.ts'
 import { playerName } from './phoneKit.ts'
+import { useOutcomes } from './useOutcomes.ts'
 import { useText } from './useText.ts'
 
 type RevealEntry = Extract<LogEntry, { kind: 'reveal' }>
@@ -16,6 +17,8 @@ export function useNarrator(game: GameView, me: string | null) {
   const t = useTranslations('announce')
   const traitName = useTranslations('trait')
   const text = useText()
+  const outcomes = useOutcomes()
+  const threatName = (id: string) => text(threatCard(id).text).split(':')[0]!
   const name = (id: string) => (id === me ? t('youShort') : playerName(game, id))
   const form = (id: string, you: 'youAcc' | 'youDat' | 'youIns') => (id === me ? t(you) : playerName(game, id))
 
@@ -40,6 +43,14 @@ export function useNarrator(game: GameView, me: string | null) {
         return t('actDouble', base)
       case 'cancelVote':
         return t('actCancel', base)
+      case 'steal':
+        return t('actSteal', { ...base, target: playerName(game, entry.target!) })
+      case 'immunity':
+        return t('actImmunity', base)
+      case 'probe':
+        return t(entry.answer ? 'actProbeYes' : 'actProbeNo', { ...base, target: playerName(game, entry.target!), threat: threatName(entry.threat!) })
+      case 'swapRoom':
+        return t('actSwapRoom', { ...base, from: text(roomCard(entry.rooms!.from).text), to: text(roomCard(entry.rooms!.to).text) })
     }
   }
 
@@ -56,6 +67,7 @@ export function useNarrator(game: GameView, me: string | null) {
       const list = group.map(entry => `${name(entry.seat)} · ${traitName(entry.trait)}`).join(', ')
       return t('event', { title: text(eventCard(first.event!).title), list })
     }
+    if (first.cause === 'spy') return first.seat === me ? t('spyMine', { trait: traitName(first.trait) }) : t('spy', { name: playerName(game, first.seat), trait: traitName(first.trait) })
     return first.seat === me ? t('timeoutMine', { trait: traitName(first.trait) }) : t('timeout', { name: playerName(game, first.seat), trait: traitName(first.trait) })
   }
 
@@ -68,21 +80,46 @@ export function useNarrator(game: GameView, me: string | null) {
     return threat ? t('roundThreatEvent', { ...radio, threat }) : t('roundEvent', radio)
   }
 
+  const choice = (entry: Extract<LogEntry, { kind: 'choice' }>) => {
+    const effect = eventCard(entry.event).effect
+    if (effect.kind !== 'choice') throw new Error(`event ${entry.event} asks nothing`)
+    return t(entry.answer === 'yes' ? 'choiceYes' : 'choiceNo', { question: text(effect.question), what: outcomes(effect[entry.answer], entry.gamble) })
+  }
+
+  /** null when another line already says it: a spy shows up as the card it opened. */
+  const say = (entry: Exclude<LogEntryView, { kind: 'reveal' }>): string | null => {
+    switch (entry.kind) {
+      case 'action':
+        return action(entry)
+      case 'will':
+        return will(entry)
+      case 'round':
+        return round(entry)
+      case 'choice':
+        return choice(entry)
+      case 'outside':
+        return entry.did === 'spy' ? null : t(entry.did === 'secret' ? 'outsideSecret' : entry.did === 'supply' ? 'outsideSupply' : 'outsideStorm')
+    }
+  }
+
   /** One line per entry, except that the cards a single event or round opened for everyone read as one. */
-  const entries = (list: LogEntry[]): Line[] => {
+  const entries = (list: LogEntryView[]): Line[] => {
     const lines: Line[] = []
     for (let i = 0; i < list.length; i++) {
       const entry = list[i]!
       if (entry.kind === 'reveal') {
         const group = [entry]
-        while (entry.cause !== 'timeout') {
+        while (entry.cause === 'round1' || entry.cause === 'event') {
           const following = list[i + 1]
           if (following?.kind !== 'reveal' || following.cause !== entry.cause || following.event !== entry.event || following.round !== entry.round) break
           group.push(following)
           i++
         }
         lines.push({ round: entry.round, line: reveal(group) })
-      } else lines.push({ round: entry.round, line: entry.kind === 'action' ? action(entry) : entry.kind === 'will' ? will(entry) : round(entry) })
+      } else {
+        const line = say(entry)
+        if (line) lines.push({ round: entry.round, line })
+      }
     }
     return lines
   }

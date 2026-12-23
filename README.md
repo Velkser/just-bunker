@@ -9,8 +9,11 @@ It is a game in the "bunker" genre (reveal traits, argue, vote someone out) with
 - Each player gets a secret file: profession, health, sex and age, hobby, baggage and a fact, plus two one-use action cards and a secret goal.
 - Five rounds. Each round opens a bunker room and brings a radio event. Players take turns opening one card and talking for 60 seconds, then everyone argues for two minutes.
 - Votes after rounds 2 and 4 are secret and simultaneous. A tie leads to defence speeches and a revote; a second tie is drawn by lot.
-- The exiled stay at the table: last words, a will (hand over an action card or knock to open someone's card), and they keep voting from behind the door. Their goal still scores.
-- Finale: the catastrophe brings three threats, checked against the survivors' cards and the open rooms. The bunker holds only if all three are covered. Survivors score 3 (1 if the bunker fell), each met goal 2, some events give bonuses. Then Claude tells the epilogue; the engine has already decided the outcome.
+- The exiled stay at the table: last words, a will (hand over an action card or knock to open someone's card), and they keep voting from behind the door. Together they make one move a round (send supplies, raise a storm, or spy) toward a secret goal they share, and their own goals still score.
+- Some radio events ask the bunker a yes-or-no question, and each answer has a price.
+- Finale: three threats come one by one. A threat needs two points: a fitting room gives one, and every survivor secretly gives up one fitting card or nothing. The bunker holds if two of three are closed. Survivors score 3 (1 if the bunker fell), each met goal 2, some events give bonuses. Then Claude tells the epilogue; the engine has already decided the outcome.
+- Optional, from six players: a saboteur who wins alone if the bunker falls. Then all three threats must be closed.
+- "Play again" takes the same group back to the lobby.
 
 ## Stack
 
